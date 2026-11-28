@@ -36,7 +36,6 @@ const raw: Project[] = [
     featured: true,
     personalBest: true,
     confirm: [
-      'status: shipped? (not stated in handoff)',
       'media: gameplay clip, terminal screenshot and CRT poster pending from V',
     ],
   },
@@ -67,10 +66,7 @@ const raw: Project[] = [
       { type: 'gif', src: '', alt: 'CSV Import Engine live import status' },
     ],
     featured: true,
-    confirm: [
-      'status: shipped? (not stated in handoff)',
-      'media: GIF pending from V',
-    ],
+    confirm: ['media: GIF pending from V'],
   },
   {
     slug: 'xauusd-breakout-systems',
@@ -104,6 +100,8 @@ const raw: Project[] = [
     tagline:
       'One-button Mute and Reverb for a Yamaha AG03MK2 on Windows, from Stream Deck, Ulanzi or macro keys.',
     status: 'shipped',
+    period: '2026',
+    role: 'Solo project',
     stack: [
       'Python 3.12',
       'mido',
@@ -127,12 +125,7 @@ const raw: Project[] = [
       { type: 'image', src: '', alt: 'AG03MK2 Deck Toggle on a Stream Deck' },
     ],
     featured: true,
-    confirm: [
-      'status: shipped? (not stated in the repo)',
-      'year',
-      'role',
-      'media: screenshot pending from V',
-    ],
+    confirm: ['media: screenshot pending from V'],
   },
 ]
 
