@@ -24,7 +24,7 @@ export function Hero() {
         <div className="home-hero-copy">
           <p className="home-intro">
             CS graduate-to-be building software with AI, from game systems to
-            trading engines. <span className="home-flag">Draft</span>
+            trading engines.
           </p>
           <nav aria-label="Portfolio actions" className="home-actions">
             <Button href="#work">View work</Button>

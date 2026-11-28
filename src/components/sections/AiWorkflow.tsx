@@ -1,7 +1,6 @@
 import { CircuitMotion } from '@/components/motion/CircuitMotion'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { s4Links } from '@/content/s4-links'
-import { ConfirmNote } from './ConfirmNote'
 
 const steps = [
   { label: 'Claude PM', evidence: 'Requirement:' },
@@ -58,10 +57,10 @@ export function AiWorkflow() {
       <ul className="home-grid home-principles" role="list">
         <li>AI writes, I verify: tests and review before merge.</li>
         <li>
-          <ConfirmNote />
+          Cross-review: Claude reviews Codex’s work, Codex reviews Claude’s.
         </li>
         <li>
-          <ConfirmNote />
+          Nothing invented ships: a confirm gate blocks unverified content.
         </li>
       </ul>
     </section>
