@@ -13,7 +13,11 @@ This is my YoPrint Laravel assignment: a CSV import that handles large files rel
 
 ## Hard parts
 
-<Confirm>Hard parts are not written up yet. Waiting on V.</Confirm>
+- **Flat memory:** league/csv reads one record at a time, so memory does not grow with file size.
+- **Bulk upserts:** one `INSERT ... ON CONFLICT DO UPDATE` per chunk. The default chunk is 1000 rows, capped at 2978 to stay under SQLite's 32,766 bind-parameter limit.
+- **Resuming, not replaying:** each chunk commits the products, row-error samples, totals and offset in one transaction, so a resume skips committed records. The checkpoint replaced the original reset-and-replay plan.
+- **Encoding repair:** cells that are not valid UTF-8 are converted from Windows-1252, and only bytes that are still invalid get dropped.
+- **Live status:** Reverb broadcasts have short timeouts (1 s connect, 2 s total). With Reverb down, a 2-row import took about 13 s because each broadcast waited out the connect timeout, and the short timeouts fixed it. If the socket goes offline, polling starts after 5 s and then runs every 3 s.
 
 ## Results
 
@@ -22,4 +26,9 @@ This is my YoPrint Laravel assignment: a CSV import that handles large files rel
 
 ## Next
 
-<Confirm>Next steps are not written up yet. Waiting on V.</Confirm>
+- tus or S3 presigned uploads, so files skip PHP
+- Splitting work across workers with `Bus::batch`, which needs Postgres or MySQL
+- Postgres and MySQL support
+- Private channels once there is auth
+- A product search page and a row-error download UI
+- Pruning old uploads and rate limiting beyond the honeypot

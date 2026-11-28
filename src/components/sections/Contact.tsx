@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { emailAddress } from '@/content/email'
 import { profile } from '@/content/profile'
 import { ConfirmNote } from './ConfirmNote'
 import { CopyEmail } from './CopyEmail'
@@ -17,9 +18,7 @@ export function Contact() {
       <ul className="home-contact" role="list">
         {profile.socials.map(({ id, label, url, confirm }) => {
           const isEmail = id === 'email'
-          const address = isEmail
-            ? /^mailto:([^?\s]+@[^?\s]+)$/i.exec(url)?.[1]
-            : undefined
+          const address = isEmail ? emailAddress(url) : undefined
           const href = isEmail
             ? address
               ? url

@@ -75,6 +75,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
       <header className="work-header">
         <div className="work-meta">
           <StatusChip status={project.status} />
+          {project.period && <Chip>{project.period}</Chip>}
           {project.personalBest && <PBMark />}
         </div>
         <h1 className="work-title">{project.title}</h1>

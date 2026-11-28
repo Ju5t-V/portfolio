@@ -87,3 +87,36 @@ for (const width of [375, 1440]) {
     expect(documentWidth).toBeLessThanOrEqual(width)
   })
 }
+
+test.describe('contact and hero actions', () => {
+  test('the hero offers no CV download', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByText('Download CV')).toHaveCount(0)
+  })
+
+  test('the email link uses the real address', async ({ page }) => {
+    await page.goto('/')
+    const contact = page.locator('#contact')
+    await expect(
+      contact.getByRole('link', { name: 'jerry.voonsz@gmail.com' }),
+    ).toHaveAttribute('href', 'mailto:jerry.voonsz@gmail.com')
+  })
+})
+
+test.describe('copy email with JavaScript', () => {
+  test.use({
+    javaScriptEnabled: true,
+    permissions: ['clipboard-read', 'clipboard-write'],
+  })
+
+  test('copies jerry.voonsz@gmail.com', async ({ page }) => {
+    await page.goto('/')
+    const copy = page.getByRole('button', { name: 'Copy email' })
+    await expect(copy).toBeEnabled()
+    await copy.click()
+    await expect(page.getByText('Copied ✓')).toBeVisible()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      'jerry.voonsz@gmail.com',
+    )
+  })
+})

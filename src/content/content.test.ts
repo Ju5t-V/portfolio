@@ -5,7 +5,12 @@ import { isGateActive } from './confirm'
 import { lab } from './lab'
 import { profile } from './profile'
 import { projects } from './projects'
-import { projectSchema, profileSchema, s4LinkSchema } from './schema'
+import {
+  projectSchema,
+  profileSchema,
+  s4LinkSchema,
+  socialLinkSchema,
+} from './schema'
 import { s4Links } from './s4-links'
 import { timeline } from './timeline'
 
@@ -80,5 +85,22 @@ describe('confirm gate', () => {
     expect(isGateActive({ CONFIRM_GATE: '1' })).toBe(true)
     expect(isGateActive({ VERCEL_ENV: 'production' })).toBe(true)
     expect(isGateActive({ VERCEL_ENV: 'preview' })).toBe(false)
+  })
+})
+
+describe('social links', () => {
+  const base = { id: 'email', label: 'Email' }
+
+  it('accepts a placeholder or a mailto url for email', () => {
+    expect(socialLinkSchema.safeParse({ ...base, url: '#' }).success).toBe(true)
+    expect(
+      socialLinkSchema.safeParse({ ...base, url: 'mailto:a@b.co' }).success,
+    ).toBe(true)
+  })
+
+  it('rejects other email urls', () => {
+    for (const url of ['javascript:alert(1)', 'https://a.b', 'mailto:nope']) {
+      expect(socialLinkSchema.safeParse({ ...base, url }).success).toBe(false)
+    }
   })
 })

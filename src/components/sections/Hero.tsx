@@ -9,8 +9,6 @@ import '@/styles/hero-motion.css'
 
 export function Hero() {
   const current = timeline.find(({ id }) => id === 'now')
-  const cv = profile.socials.find(({ id }) => id === 'cv')
-  const cvHref = cv?.url && cv.url !== '#' ? cv.url : '#contact'
 
   return (
     <section
@@ -30,13 +28,6 @@ export function Hero() {
           </p>
           <nav aria-label="Portfolio actions" className="home-actions">
             <Button href="#work">View work</Button>
-            <Button
-              href={cvHref}
-              variant="secondary"
-              download={cvHref === '#contact' ? undefined : true}
-            >
-              Download CV
-            </Button>
             <Button href="#contact" variant="secondary">
               Contact
             </Button>

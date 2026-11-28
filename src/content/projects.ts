@@ -7,7 +7,7 @@ const raw: Project[] = [
     tagline:
       'Answer C programming questions in an in-game terminal to fight zombies.',
     status: 'shipped',
-    year: 2025,
+    period: '2025–early 2026',
     role: 'UTHM final year project',
     stack: ['Unreal Engine 5', 'Blueprints', 'Gemini API', 'VaRest'],
     problem:
@@ -19,7 +19,10 @@ const raw: Project[] = [
       'Zombie AI (PawnSensing)',
       'Rich-text HUD',
     ],
-    results: ['SUS 77.67 (B+, n=30)', 'Report and journal article for AITCS'],
+    results: [
+      'SUS 77.67 (B+, n=30)',
+      'Final-year report and a journal article written for AITCS',
+    ],
     links: {},
     media: [
       { type: 'video', src: '', alt: 'Coding Survival gameplay clip' },
@@ -33,7 +36,6 @@ const raw: Project[] = [
     featured: true,
     personalBest: true,
     confirm: [
-      'publication wording (report + journal article for AITCS)',
       'status: shipped? (not stated in handoff)',
       'media: gameplay clip, terminal screenshot and CRT poster pending from V',
     ],
@@ -43,6 +45,7 @@ const raw: Project[] = [
     title: 'CSV Import Engine',
     tagline: 'A Laravel CSV import built for the YoPrint assignment.',
     status: 'shipped',
+    period: '2026',
     role: 'PM directing Claude and Codex agents',
     stack: ['Laravel', 'PHP', 'Horizon', 'Reverb', 'Docker'],
     problem:
@@ -66,7 +69,6 @@ const raw: Project[] = [
     featured: true,
     confirm: [
       'status: shipped? (not stated in handoff)',
-      'year',
       'media: GIF pending from V',
     ],
   },
@@ -119,7 +121,7 @@ const raw: Project[] = [
       'A standalone Windows app with on, off and toggle commands for macro pads and hotkeys',
       'A small control window when the app opens without arguments',
       'A build script that produces the three downloads',
-      'A GitHub release published from a version tag',
+      'A GitHub release, built and published when a tag like v1.0.1 is pushed',
     ],
     results: [],
     links: { repo: 'https://github.com/Ju5t-V/ag03mk2-deck-toggle' },
@@ -131,7 +133,6 @@ const raw: Project[] = [
       'status: shipped? (not stated in the repo)',
       'year',
       'role',
-      'results',
       'media: screenshot pending from V',
     ],
   },

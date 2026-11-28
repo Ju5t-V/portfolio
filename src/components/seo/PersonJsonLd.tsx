@@ -5,9 +5,7 @@ import { SITE_URL } from '@/lib/site'
 const JOB_TITLE = 'Computer Science student and Infrastructure IT intern'
 
 const sameAs = profile.socials
-  .filter(
-    (s) => s.id !== 'email' && s.id !== 'cv' && /^https?:\/\//.test(s.url),
-  )
+  .filter((s) => /^https?:\/\//.test(s.url))
   .map((s) => s.url)
 
 const data = {

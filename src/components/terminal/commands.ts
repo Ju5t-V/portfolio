@@ -1,12 +1,12 @@
-import { profile } from '@/content/profile'
-import { projects } from '@/content/projects'
+import { emailAddress as parseEmail } from '../../content/email'
+import { profile } from '../../content/profile'
+import { projects } from '../../content/projects'
 
 const commands = [
   ['help', 'List commands'],
   ['whoami', 'Show the profile'],
   ['projects', 'List project titles and slugs'],
   ['open <slug>', 'Open a case study'],
-  ['cv', 'Find the CV'],
   ['contact', 'Find the contact details'],
   ['socials', 'List social profiles'],
   ['clear', 'Clear the terminal'],
@@ -14,8 +14,7 @@ const commands = [
 ] as const
 
 const email = profile.socials.find(({ id }) => id === 'email')?.url
-const emailAddress = email && /^mailto:([^?\s]+@[^?\s]+)$/i.exec(email)?.[1]
-const cv = profile.socials.find(({ id }) => id === 'cv')
+const emailAddress = parseEmail(email)
 
 export type TerminalLine = { text: string; href?: string }
 
@@ -47,14 +46,6 @@ export function runCommand(command: string): Result {
           text: `${title} · ${slug}`,
           href: `/work/${slug}`,
         })),
-      }
-    case 'cv':
-      return {
-        lines: [
-          cv && cv.url !== '#'
-            ? { text: cv.label, href: cv.url }
-            : { text: 'CV pending · Contact', href: '/#contact' },
-        ],
       }
     case 'contact':
       return {

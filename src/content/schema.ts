@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { emailAddress } from './email'
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'kebab-case slug')
 const confirm = z.array(z.string().min(1)).optional()
@@ -23,7 +24,7 @@ export const projectSchema = z.object({
   title: z.string().min(1),
   tagline: z.string().min(1),
   status: projectStatusSchema,
-  year: z.number().int().optional(),
+  period: z.string().min(1).optional(),
   role: z.string().min(1).optional(),
   stack: z.array(z.string().min(1)),
   problem: z.string().min(1),
@@ -49,13 +50,24 @@ export const labItemSchema = z.object({
   confirm,
 })
 
-export const socialLinkSchema = z.object({
-  id: z.enum(['email', 'github', 'linkedin', 'cv']),
-  label: z.string().min(1),
-  // "#" = placeholder until V supplies the real value.
-  url: z.string().min(1),
-  confirm,
-})
+const PLACEHOLDER_URL = '#'
+
+export const socialLinkSchema = z
+  .object({
+    id: z.enum(['email', 'github', 'linkedin']),
+    label: z.string().min(1),
+    // "#" = placeholder until V supplies the real value.
+    url: z.string().min(1),
+    confirm,
+  })
+  .refine(
+    ({ id, url }) =>
+      id !== 'email' || url === PLACEHOLDER_URL || Boolean(emailAddress(url)),
+    {
+      message: 'email social must be "#" or a valid mailto: url',
+      path: ['url'],
+    },
+  )
 
 export const profileSchema = z.object({
   name: z.string().min(1),

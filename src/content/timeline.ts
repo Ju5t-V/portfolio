@@ -9,8 +9,8 @@ const raw: TimelineEntry[] = [
   {
     id: 'fyp',
     title: 'Final year project and journal article',
-    detail: 'Coding Survival: report and journal article for AITCS.',
-    confirm: ['publication wording'],
+    detail:
+      'Coding Survival: final-year report and a journal article written for AITCS.',
   },
   {
     id: 'celestica',

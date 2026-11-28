@@ -16,22 +16,44 @@ const raw: Profile = {
   },
   certifications: ['Microsoft Azure Administrator (AZ-104)'],
   skills: [
+    // Languages
     'Python',
+    'PHP',
     'MQL5',
-    'UE5 Blueprints',
-    'Unity',
+    'Dart',
+    'TypeScript',
+    'JavaScript',
+    'Pine Script',
+    // Frameworks
+    'Laravel (Horizon, Reverb)',
     'Flutter',
-    'Laravel/PHP',
-    'TypeScript/React',
-    'Azure',
-    'AI tooling (Claude Code, Codex, MCP, n8n)',
+    'Next.js/React',
+    'Tailwind CSS',
+    // Game and 3D
+    'Unreal Engine 5 (Blueprints)',
+    'Unity (XR)',
+    'Blender',
+    // Trading
+    'MetaTrader 5 / MQL5 EAs',
+    'Backtesting (backtesting.py, NautilusTrader)',
+    'Alpaca API',
+    // Cloud and infra
+    'Microsoft Azure (AZ-104)',
+    'Docker',
+    'Redis',
+    'GitHub Actions',
+    // AI tooling
+    'Claude Code',
+    'Codex',
+    'MCP',
+    'Gemini API',
+    'n8n',
   ],
   socials: [
     {
       id: 'email',
       label: 'Email',
-      url: '#',
-      confirm: ['email address pending from V'],
+      url: 'mailto:jerry.voonsz@gmail.com',
     },
     { id: 'github', label: 'GitHub', url: 'https://github.com/Ju5t-V' },
     {
@@ -40,9 +62,8 @@ const raw: Profile = {
       url: '#',
       confirm: ['LinkedIn URL pending from V'],
     },
-    { id: 'cv', label: 'CV', url: '#', confirm: ['CV PDF pending from V'] },
   ],
-  confirm: ['show CGPA 3.65?', 'skills list'],
+  confirm: ['show CGPA 3.65?'],
 }
 
 export const profile: Profile = profileSchema.parse(raw)
