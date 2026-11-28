@@ -1,10 +1,13 @@
+import { profile } from './profile'
 import { timelineEntrySchema, type TimelineEntry } from './schema'
+
+const { degree, cgpa } = profile.education
 
 const raw: TimelineEntry[] = [
   {
     id: 'uthm',
     title: 'UTHM',
-    detail: 'BSc Computer Science (Multimedia Computing)',
+    detail: cgpa ? `${degree} · CGPA ${cgpa}` : degree,
   },
   {
     id: 'fyp',

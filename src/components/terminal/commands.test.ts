@@ -28,6 +28,10 @@ describe('runCommand', () => {
     })
   })
 
+  it('whoami shows the CGPA', () => {
+    expect(texts('whoami').join('\n')).toContain('CGPA 3.65')
+  })
+
   it('sudo hire-v opens the real mailto', () => {
     const result = runCommand('sudo hire-v')
     expect('mailto' in result && result.mailto).toBe(MAILTO)

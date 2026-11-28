@@ -6,6 +6,7 @@ const raw: Profile = {
     institution: 'UTHM',
     degree: 'BSc Computer Science (Multimedia Computing)',
     stage: 'Final year',
+    cgpa: '3.65',
   },
   internship: {
     company: 'Celestica',
@@ -57,7 +58,6 @@ const raw: Profile = {
     },
     { id: 'github', label: 'GitHub', url: 'https://github.com/Ju5t-V' },
   ],
-  confirm: ['show CGPA 3.65?'],
 }
 
 export const profile: Profile = profileSchema.parse(raw)

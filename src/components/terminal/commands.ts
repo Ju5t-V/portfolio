@@ -39,6 +39,7 @@ export function runCommand(command: string): Result {
       return print(
         profile.name,
         `${profile.education.stage}, ${profile.education.degree} · ${profile.education.institution}`,
+        ...(profile.education.cgpa ? [`CGPA ${profile.education.cgpa}`] : []),
       )
     case 'projects':
       return {
