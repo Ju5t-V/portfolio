@@ -24,20 +24,9 @@ const raw: Project[] = [
       'Final-year report and a journal article written for AITCS',
     ],
     links: {},
-    media: [
-      { type: 'video', src: '', alt: 'Coding Survival gameplay clip' },
-      {
-        type: 'image',
-        src: '',
-        alt: 'Coding Survival in-game terminal screenshot',
-      },
-      { type: 'image', src: '', alt: 'Coding Survival CRT poster' },
-    ],
+    media: [],
     featured: true,
     personalBest: true,
-    confirm: [
-      'media: gameplay clip, terminal screenshot and CRT poster pending from V',
-    ],
   },
   {
     slug: 'csv-import-engine',
@@ -62,11 +51,8 @@ const raw: Project[] = [
       'Re-import gives 0 inserted, all updated',
     ],
     links: { repo: 'https://github.com/Ju5t-V/laravel-csv-import' },
-    media: [
-      { type: 'gif', src: '', alt: 'CSV Import Engine live import status' },
-    ],
+    media: [],
     featured: true,
-    confirm: ['media: GIF pending from V'],
   },
   {
     slug: 'xauusd-breakout-systems',
@@ -92,7 +78,6 @@ const raw: Project[] = [
     links: { repo: 'https://github.com/Ju5t-V/mt5-expert-advisors' },
     media: [],
     featured: true,
-    confirm: ['media: EA screenshot pending from V'],
   },
   {
     slug: 'ag03mk2-deck-toggle',
@@ -121,11 +106,8 @@ const raw: Project[] = [
     ],
     results: [],
     links: { repo: 'https://github.com/Ju5t-V/ag03mk2-deck-toggle' },
-    media: [
-      { type: 'image', src: '', alt: 'AG03MK2 Deck Toggle on a Stream Deck' },
-    ],
+    media: [],
     featured: true,
-    confirm: ['media: screenshot pending from V'],
   },
 ]
 
