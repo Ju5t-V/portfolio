@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isGateActive } from './confirm'
 import { lab } from './lab'
@@ -9,7 +11,7 @@ import { timeline } from './timeline'
 
 describe('content schema', () => {
   it('loads validated content', () => {
-    expect(projects).toHaveLength(5)
+    expect(projects).toHaveLength(4)
     expect(lab.length).toBeGreaterThan(0)
     expect(timeline.length).toBeGreaterThan(0)
     expect(profile.socials.find((s) => s.id === 'github')?.url).toBe(
@@ -30,6 +32,19 @@ describe('content schema', () => {
       const slugs = list.map((i) => i.slug)
       expect(new Set(slugs).size).toBe(slugs.length)
     }
+  })
+
+  it('has an MDX case study for every featured project', () => {
+    for (const { slug } of projects.filter((p) => p.featured)) {
+      expect(existsSync(join(__dirname, 'work', `${slug}.mdx`))).toBe(true)
+    }
+  })
+
+  it('no longer lists removed projects', () => {
+    const slugs = projects.map((p) => p.slug)
+    expect(slugs).not.toContain('assetto-corsa-telemetry-rl')
+    expect(slugs).not.toContain('trading-survival-agent')
+    expect(slugs).toContain('ag03mk2-deck-toggle')
   })
 
   it('rejects invalid data', () => {

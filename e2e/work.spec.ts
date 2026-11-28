@@ -37,9 +37,14 @@ test('every featured case study returns 200', async ({ request }) => {
   for (const slug of [
     'csv-import-engine',
     'xauusd-breakout-systems',
-    'assetto-corsa-telemetry-rl',
-    'trading-survival-agent',
+    'ag03mk2-deck-toggle',
   ]) {
     expect((await request.get('/work/' + slug)).status()).toBe(200)
+  }
+})
+
+test('removed project slugs return 404', async ({ request }) => {
+  for (const slug of ['assetto-corsa-telemetry-rl', 'trading-survival-agent']) {
+    expect((await request.get('/work/' + slug)).status()).toBe(404)
   }
 })

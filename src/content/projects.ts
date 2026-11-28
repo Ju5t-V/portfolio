@@ -7,6 +7,7 @@ const raw: Project[] = [
     tagline:
       'Answer C programming questions in an in-game terminal to fight zombies.',
     status: 'shipped',
+    year: 2025,
     role: 'UTHM final year project',
     stack: ['Unreal Engine 5', 'Blueprints', 'Gemini API', 'VaRest'],
     problem:
@@ -34,7 +35,6 @@ const raw: Project[] = [
     confirm: [
       'publication wording (report + journal article for AITCS)',
       'status: shipped? (not stated in handoff)',
-      'year',
       'media: gameplay clip, terminal screenshot and CRT poster pending from V',
     ],
   },
@@ -99,41 +99,41 @@ const raw: Project[] = [
     ],
   },
   {
-    slug: 'assetto-corsa-telemetry-rl',
-    title: 'Assetto Corsa telemetry + RL agent',
-    tagline: 'Shared-memory telemetry and a SAC agent spec.',
-    status: 'design',
-    stack: ['Python'],
-    problem:
-      'Shared-memory telemetry via Windows memory-mapped files, with tyre-temperature spreads for camber analysis, and a full SAC agent spec.',
-    built: [], // unconfirmed: see confirm flag
-    results: [
-      'Full SAC agent spec v2.1: TD-error prioritized replay, async learner, meta-adaptation controller, gated six-phase plan',
+    slug: 'ag03mk2-deck-toggle',
+    title: 'AG03MK2 Deck Toggle',
+    tagline:
+      'One-button Mute and Reverb for a Yamaha AG03MK2 on Windows, from Stream Deck, Ulanzi or macro keys.',
+    status: 'shipped',
+    stack: [
+      'Python 3.12',
+      'mido',
+      'python-rtmidi',
+      'PyInstaller',
+      'PowerShell',
+      'Node.js',
     ],
-    links: {},
-    media: [],
+    problem:
+      'Toggle Mute and Reverb on channel 1 of a Yamaha AG03MK2 with a single key press, without AG Controller having to be open.',
+    built: [
+      'Toggle Mute and Toggle Reverb actions for Elgato Stream Deck and Ulanzi Studio',
+      'A standalone Windows app with on, off and toggle commands for macro pads and hotkeys',
+      'A small control window when the app opens without arguments',
+      'A build script that produces the three downloads',
+      'A GitHub release published from a version tag',
+    ],
+    results: [],
+    links: { repo: 'https://github.com/Ju5t-V/ag03mk2-deck-toggle' },
+    media: [
+      { type: 'image', src: '', alt: 'AG03MK2 Deck Toggle on a Stream Deck' },
+    ],
     featured: true,
     confirm: [
-      'which parts are built',
+      'status: shipped? (not stated in the repo)',
       'year',
       'role',
-      'media: telemetry screenshot pending from V',
+      'results',
+      'media: screenshot pending from V',
     ],
-  },
-  {
-    slug: 'trading-survival-agent',
-    title: 'Trading Survival Agent',
-    tagline: 'An LLM agent that must trade to stay alive.',
-    status: 'experiment',
-    stack: ['LLM agent', 'MT5'],
-    problem:
-      'The agent must trade to stay alive: it dies at zero balance or if it stops trading, pays monthly upkeep, writes its own survival rules and reads raw OHLC from MT5.',
-    built: [], // design rules only; implementation unconfirmed
-    results: ['Plan: historical replay on another market, then live.'],
-    links: {},
-    media: [],
-    featured: true,
-    confirm: ['which parts are implemented', 'year', 'role'],
   },
 ]
 
