@@ -77,6 +77,7 @@ const raw: Project[] = [
     title: 'XAUUSD breakout systems',
     tagline: 'MQL5/MT5 breakout expert advisors for gold.',
     status: 'in-progress',
+    period: '2026',
     role: 'Designed and backtested the EAs',
     stack: ['MQL5', 'MT5'],
     problem:
@@ -95,7 +96,7 @@ const raw: Project[] = [
     links: { repo: 'https://github.com/Ju5t-V/mt5-expert-advisors' },
     media: [],
     featured: true,
-    confirm: ['year', 'media: EA screenshot pending from V'],
+    confirm: ['media: EA screenshot pending from V'],
   },
   {
     slug: 'ag03mk2-deck-toggle',
