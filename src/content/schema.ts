@@ -54,7 +54,7 @@ const PLACEHOLDER_URL = '#'
 
 export const socialLinkSchema = z
   .object({
-    id: z.enum(['email', 'github', 'linkedin']),
+    id: z.enum(['email', 'github']),
     label: z.string().min(1),
     // "#" = placeholder until V supplies the real value.
     url: z.string().min(1),

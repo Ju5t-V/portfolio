@@ -59,7 +59,7 @@ export function runCommand(command: string): Result {
     case 'socials':
       return {
         lines: profile.socials
-          .filter(({ id }) => id === 'github' || id === 'linkedin')
+          .filter(({ id }) => id === 'github')
           .map(({ label, url }) =>
             url === '#'
               ? { text: `${label} pending` }

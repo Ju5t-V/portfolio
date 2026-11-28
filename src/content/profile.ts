@@ -56,12 +56,6 @@ const raw: Profile = {
       url: 'mailto:jerry.voonsz@gmail.com',
     },
     { id: 'github', label: 'GitHub', url: 'https://github.com/Ju5t-V' },
-    {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      url: '#',
-      confirm: ['LinkedIn URL pending from V'],
-    },
   ],
   confirm: ['show CGPA 3.65?'],
 }
