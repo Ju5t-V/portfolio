@@ -10,8 +10,7 @@ const raw: LabItem[] = [
   {
     slug: 'hero-sains',
     title: 'HERO SAINS',
-    summary: 'Flutter app for SULAM 2.0 at SK Seri Telok.',
-    confirm: ['role'],
+    summary: 'Flutter app for SULAM 2.0 at SK Seri Telok, solo project.',
   },
   {
     slug: 'dct-watermarking',
@@ -28,7 +27,7 @@ const raw: LabItem[] = [
     slug: 'obd2-tool',
     title: 'OBD2 tool',
     summary: 'Raspberry Pi + ELM327 + python-OBD.',
-    confirm: ['status'],
+    status: 'shipped',
   },
   {
     slug: 'homelab-nas',
