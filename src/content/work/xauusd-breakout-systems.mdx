@@ -1,6 +1,6 @@
 ## Problem
 
-Breakout expert advisors for XAUUSD on MT5, written in MQL5: Donchian and previous-day high/low breakouts, with ATR trailing, chandelier exits, fixed-fractional sizing, a daily-loss breaker, session gating and regime filters. This write-up is about the engineering, with no performance figures. <Confirm>No performance figures; framed as engineering</Confirm>
+Breakout expert advisors for XAUUSD on MT5, written in MQL5: Donchian and previous-day high/low breakouts, with ATR trailing, chandelier exits, fixed-fractional sizing, a daily-loss breaker, session gating and regime filters. This write-up is about the engineering, so it shows no performance figures.
 
 ## What I built
 
@@ -8,6 +8,8 @@ Breakout expert advisors for XAUUSD on MT5, written in MQL5: Donchian and previo
 - ATR trailing and chandelier exits
 - Fixed-fractional position sizing and a daily-loss breaker
 - Session gating and regime filters
+- A backtest of every EA in the MT5 Strategy Tester
+- A `rejected/` folder that keeps the strategies that failed, for the record
 
 ## Hard parts
 
@@ -16,8 +18,4 @@ A 10x position-oversizing bug, caused by the broker misreporting tick value. I f
 ## Results
 
 - Fixed the 10x position-oversizing bug
-- <Confirm>Performance figures are intentionally not shown</Confirm>
-
-## Next
-
-<Confirm>Next steps are not written up yet. Waiting on V.</Confirm>
+- Research and educational code only. Backtests are not a promise of future results.
