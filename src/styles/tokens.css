@@ -1,0 +1,65 @@
+@theme static {
+  --color-bg: #0a0a0a;
+  --color-panel: #141414;
+  --color-text: #ededed;
+  --color-muted: #8c8c8c;
+  --color-red: #ff514b;
+  --color-line: color-mix(in srgb, var(--color-text) 16%, var(--color-bg));
+
+  --font-display: var(--face-archivo), Arial, sans-serif;
+  --font-dot: var(--face-doto), monospace;
+  --font-sans: var(--face-plex-sans), Arial, sans-serif;
+  --font-mono: var(--face-plex-mono), monospace;
+
+  /* Interpolate between the 375px phone layout and the 1280px wall. */
+  --text-hero: clamp(3.5rem, 0.807rem + 11.492vw, 10rem);
+  --text-section: clamp(2rem, 1.378rem + 2.652vw, 3.5rem);
+  --text-body: clamp(1rem, 0.948rem + 0.221vw, 1.125rem);
+  --text-label: clamp(0.6875rem, 0.636rem + 0.221vw, 0.8125rem);
+  --tracking-label: 0.08em;
+
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
+  --spacing-section: clamp(3rem, 8vw, 7rem);
+  --container-wall: 80rem;
+
+  /* Seconds and curves mirror src/lib/motion.ts. Snap is for small UI only. */
+  --duration-instant: 0.12s;
+  --duration-fast: 0.2s;
+  --duration-base: 0.32s;
+  --duration-slow: 0.6s;
+  --duration-scene: 0.9s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.333333, 1.466667, 0.666667, 1);
+  --stagger-min: 0.04s;
+  --stagger-max: 0.06s;
+  --stagger-limit: 0.4s;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Resolve the canonical dark values at build time for independently themed previews. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: --theme(--color-bg inline);
+  --color-panel: --theme(--color-panel inline);
+  --color-text: --theme(--color-text inline);
+  --color-muted: --theme(--color-muted inline);
+  --color-red: --theme(--color-red inline);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f2f2ee;
+  --color-panel: #ffffff;
+  --color-text: #111111;
+  --color-muted: #5c5c5c;
+  --color-red: #b42324;
+}
+
+[data-theme] {
+  --color-line: --theme(--color-line inline);
+}

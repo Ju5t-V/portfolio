@@ -1,0 +1,42 @@
+@layer components {
+  .home-hero .home-name {
+    font-variation-settings: 'wdth' 110;
+    font-kerning: none;
+  }
+
+  .home-name-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .home-name-letter {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Keep each glyph in its final layout box while its font width changes. */
+  .home-name-letter::before {
+    visibility: hidden;
+    font-variation-settings: 'wdth' 110;
+    content: attr(data-letter);
+  }
+
+  [data-hero-letter] {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
+
+  .home-readout-copy {
+    position: relative;
+    display: block;
+  }
+
+  [data-hero-boot] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+    pointer-events: none;
+    color: var(--color-red);
+  }
+}

@@ -1,0 +1,112 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import type { ComponentType } from 'react'
+import { notFound } from 'next/navigation'
+import { Chip } from '@/components/ui/Chip'
+import { PBMark } from '@/components/ui/PBMark'
+import { StatusChip } from '@/components/ui/StatusChip'
+import { ProjectMedia } from '@/components/work/ProjectMedia'
+import { projects } from '@/content/projects'
+import { SITE_NAME, absoluteUrl } from '@/lib/site'
+
+const featured = projects.filter((p) => p.featured)
+
+export function generateStaticParams() {
+  return featured.map(({ slug }) => ({ slug }))
+}
+
+function findProject(slug: string) {
+  return featured.find((p) => p.slug === slug)
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/work/[slug]'>): Promise<Metadata> {
+  const { slug } = await params
+  const project = findProject(slug)
+  if (!project) return {}
+  return {
+    title: `${project.title} — ${SITE_NAME}`,
+    description: project.tagline,
+    alternates: { canonical: absoluteUrl(`/work/${project.slug}`) },
+    openGraph: {
+      title: `${project.title} — ${SITE_NAME}`,
+      description: project.tagline,
+      url: absoluteUrl(`/work/${project.slug}`),
+      type: 'article',
+      // The root opengraph-image is not inherited once openGraph is set here.
+      images: [
+        { url: absoluteUrl('/opengraph-image'), width: 1200, height: 630 },
+      ],
+    },
+  }
+}
+
+async function loadBody(slug: string) {
+  try {
+    const mod = await import(`@/content/work/${slug}.mdx`)
+    return mod.default as ComponentType
+  } catch {
+    // The case study for this project is not written yet.
+    return null
+  }
+}
+
+const linkLabels = {
+  repo: 'Repository',
+  demo: 'Live demo',
+  video: 'Video',
+  paper: 'Paper',
+} as const
+
+export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
+  const { slug } = await params
+  const project = findProject(slug)
+  if (!project) notFound()
+
+  const Body = await loadBody(slug)
+  if (!Body) notFound()
+  const links = Object.entries(project.links).filter(
+    (entry): entry is [keyof typeof linkLabels, string] => Boolean(entry[1]),
+  )
+
+  return (
+    <article className="work-page">
+      <header className="work-header">
+        <div className="work-meta">
+          <StatusChip status={project.status} />
+          {project.personalBest && <PBMark />}
+        </div>
+        <h1 className="work-title">{project.title}</h1>
+        <p className="work-tagline">{project.tagline}</p>
+        <ul aria-label="Tech stack" className="work-stack" role="list">
+          {project.stack.map((item) => (
+            <li key={item}>
+              <Chip>{item}</Chip>
+            </li>
+          ))}
+        </ul>
+      </header>
+      <ProjectMedia project={project} />
+      <div className="work-body">
+        <Body />
+      </div>
+      <footer className="work-footer">
+        {links.length > 0 && (
+          <ul className="work-links" role="list">
+            {links.map(([key, href]) => (
+              <li key={key}>
+                <a className="work-link" href={href}>
+                  {linkLabels[key]} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link className="work-link" href="/#work">
+          ← Selected work
+        </Link>
+      </footer>
+    </article>
+  )
+}

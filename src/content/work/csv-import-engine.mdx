@@ -1,0 +1,25 @@
+## Problem
+
+This is my YoPrint Laravel assignment: a CSV import that handles large files reliably and shows live status while it runs. I built it as the PM, directing Claude and Codex agents.
+
+## What I built
+
+- A streaming import
+- Chunked bulk upserts
+- A resumable checkpoint
+- Windows-1252 to UTF-8 repair
+- Live status through Horizon and Reverb, with a polling fallback
+- 68 tests, with CI on PHP 8.3 and 8.4
+
+## Hard parts
+
+<Confirm>Hard parts are not written up yet. Waiting on V.</Confirm>
+
+## Results
+
+- 100k rows (about 97 MB) imported in 6.6 s at a 38 MB memory peak, measured in Docker on a Ryzen 5 7500F
+- Re-importing the same file gives 0 inserted, all updated
+
+## Next
+
+<Confirm>Next steps are not written up yet. Waiting on V.</Confirm>

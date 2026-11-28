@@ -1,0 +1,69 @@
+import { CircuitMotion } from '@/components/motion/CircuitMotion'
+import { SectionHeader } from '@/components/ui/SectionHeader'
+import { s4Links } from '@/content/s4-links'
+import { ConfirmNote } from './ConfirmNote'
+
+const steps = [
+  { label: 'Claude PM', evidence: 'Requirement:' },
+  { label: 'Codex agents + sub-agents', evidence: 'Build:' },
+  { label: 'Review', evidence: 'README:' },
+  { label: 'Tests', evidence: 'Test:' },
+]
+
+function CircuitConnector() {
+  return (
+    <svg className="home-connector" viewBox="0 0 32 12" aria-hidden="true">
+      <path
+        d="M0 6h30m-5-5 5 5-5 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+    </svg>
+  )
+}
+
+export function AiWorkflow() {
+  return (
+    <section id="ai" className="home-section" aria-labelledby="ai-title">
+      <SectionHeader sector="S4 — How I build with AI" id="ai-title">
+        How I build with AI
+      </SectionHeader>
+      <CircuitMotion>
+        {steps.map(({ label, evidence }, index) => {
+          const link = s4Links.find(
+            (link) => link.verified && link.label.startsWith(evidence),
+          )
+
+          return (
+            <li key={label}>
+              <div className="home-node">
+                {link ? (
+                  <a
+                    href={link.url}
+                    title={link.label}
+                    aria-label={`${label} — ${link.label}`}
+                  >
+                    {label}
+                  </a>
+                ) : (
+                  label
+                )}
+              </div>
+              {index < steps.length - 1 && <CircuitConnector />}
+            </li>
+          )
+        })}
+      </CircuitMotion>
+      <ul className="home-grid home-principles" role="list">
+        <li>AI writes, I verify: tests and review before merge.</li>
+        <li>
+          <ConfirmNote />
+        </li>
+        <li>
+          <ConfirmNote />
+        </li>
+      </ul>
+    </section>
+  )
+}

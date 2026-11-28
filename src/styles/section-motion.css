@@ -1,0 +1,45 @@
+@layer components {
+  .home-circuit-track,
+  .home-timeline-track {
+    position: relative;
+  }
+
+  .home-circuit-track .home-node {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-circuit-packet {
+    --packet-size: 4px;
+    position: absolute;
+    top: calc(var(--packet-size) / -2);
+    left: calc(var(--packet-size) / -2);
+    inline-size: var(--packet-size);
+    block-size: var(--packet-size);
+    border-radius: 50%;
+    background: var(--color-text);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .home-timeline-progress,
+  .home-timeline-dot {
+    position: absolute;
+    background: var(--color-red);
+    pointer-events: none;
+  }
+
+  .home-timeline-progress {
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    transform-origin: top;
+  }
+
+  .home-timeline-dot {
+    inset-block-start: calc(8 * var(--spacing));
+    inset-inline-start: -3px;
+    inline-size: 5px;
+    block-size: 5px;
+  }
+}
