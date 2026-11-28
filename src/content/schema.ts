@@ -3,6 +3,8 @@ import { emailAddress } from './email'
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'kebab-case slug')
 const confirm = z.array(z.string().min(1)).optional()
+/** Public links must be https: blocks javascript:, data: and plain http. */
+const httpsUrl = z.url({ protocol: /^https$/ })
 
 export const projectStatusSchema = z.enum([
   'shipped',
@@ -31,10 +33,10 @@ export const projectSchema = z.object({
   built: z.array(z.string().min(1)),
   results: z.array(z.string().min(1)),
   links: z.object({
-    repo: z.url().optional(),
-    demo: z.url().optional(),
-    video: z.url().optional(),
-    paper: z.url().optional(),
+    repo: httpsUrl.optional(),
+    demo: httpsUrl.optional(),
+    video: httpsUrl.optional(),
+    paper: httpsUrl.optional(),
   }),
   media: z.array(mediaSchema),
   featured: z.boolean(),
@@ -68,6 +70,13 @@ export const socialLinkSchema = z
       path: ['url'],
     },
   )
+  .refine(
+    ({ id, url }) =>
+      id === 'email' ||
+      url === PLACEHOLDER_URL ||
+      httpsUrl.safeParse(url).success,
+    { message: 'social links must be https', path: ['url'] },
+  )
 
 export const profileSchema = z.object({
   name: z.string().min(1),
@@ -100,7 +109,7 @@ export const timelineEntrySchema = z.object({
 
 export const s4LinkSchema = z.object({
   label: z.string().min(1),
-  url: z.url(),
+  url: httpsUrl,
   verified: z.boolean(),
 })
 

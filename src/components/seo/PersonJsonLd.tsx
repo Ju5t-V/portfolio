@@ -1,7 +1,7 @@
 import { profile } from '@/content/profile'
 import { SITE_URL } from '@/lib/site'
 
-// Factual until V confirms a title (DECISIONS 2026-11-25).
+// A factual title, not a marketing one.
 const JOB_TITLE = 'Computer Science student and Infrastructure IT intern'
 
 const sameAs = profile.socials
