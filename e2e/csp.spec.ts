@@ -21,6 +21,7 @@ for (const path of ['/', '/work/coding-survival']) {
     expect(res?.headers()['content-security-policy']).toContain(
       "frame-ancestors 'none'",
     )
+    expect(res?.headers()['cross-origin-opener-policy']).toBe('same-origin')
     await page.waitForLoadState('networkidle')
     expect(problems).toEqual([])
   })
