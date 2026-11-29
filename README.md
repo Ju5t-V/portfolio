@@ -2,9 +2,7 @@
 
 A motion-designed personal portfolio for Voon Shao Zhe (V), styled as a race engineer's telemetry screen.
 
-**Live:** TBD (not deployed yet)
-
-Demo GIF: TBD
+**Live:** https://voonshaozhe.vercel.app
 
 ## Stack
 
@@ -98,14 +96,14 @@ CI runs these on every push to `main` and every pull request:
 
 ## Lighthouse
 
-Mobile, against the budgets above.
+Mobile, against the live site (3 runs, 2026-11-29). LCP 0.9–1.2 s, CLS ≤ 0.001, TBT ≤ 35 ms.
 
-| Category       | Budget | Score            |
-| -------------- | ------ | ---------------- |
-| Performance    | >= 95  | TBD after deploy |
-| Accessibility  | 100    | TBD after deploy |
-| Best Practices | >= 95  | TBD after deploy |
-| SEO            | 100    | TBD after deploy |
+| Category       | Budget | Score |
+| -------------- | ------ | ----- |
+| Performance    | >= 95  | 100   |
+| Accessibility  | 100    | 100   |
+| Best Practices | >= 95  | 100   |
+| SEO            | 100    | 100   |
 
 ## Run locally
 
