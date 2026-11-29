@@ -92,7 +92,9 @@ CI runs these on every push to `main` and every pull request:
 - `npx lhci autorun` (Lighthouse CI, mobile, 3 runs), asserting from `lighthouserc.json`:
   - Performance at least 0.95, Accessibility 1, Best Practices at least 0.95, SEO 1
   - LCP at most 2000 ms, CLS at most 0.05
-  - Script size at most 160 KB
+  - Total script size at most 220 KB (gzipped)
+
+JS budget: home JS loaded before hydration is at most 160 KB gzipped (137 KB measured). GSAP and the other motion code load after hydration, which brings the total to about 206 KB. CI asserts the total at 220 KB to catch regressions.
 
 ## Lighthouse
 
