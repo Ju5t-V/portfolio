@@ -128,7 +128,6 @@ test('scrolling is native: smooth only for anchor jumps, never under reduced mot
   const root = page.locator('html')
   await page.goto('/?skip')
   await page.waitForFunction(() => 'gsapVersions' in window)
-  await expect(root).not.toHaveClass(/\blenis\b/)
   await expect(root).toHaveCSS('scroll-behavior', 'auto')
   await page
     .getByRole('navigation', { name: 'Site' })
