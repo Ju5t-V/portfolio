@@ -2,9 +2,8 @@
 
 import { useRef, type ReactNode } from 'react'
 import { dur, ease } from '@/lib/motion'
-import { fullMotion, motionMedia, motionPreference } from './media'
+import { motionMedia, motionPreference } from './media'
 import { SpeedTrace, animateTrace } from './SpeedTrace'
-import { startSmoothScroll } from './smoothScroll'
 import { MotionProvider, useMotion, type MotionRuntime } from './useMotion'
 
 function revealHeaders(
@@ -48,7 +47,6 @@ function HomeScenes({ children }: { children: ReactNode }) {
     media.add(motionMedia, ({ conditions }) => {
       if (conditions?.desktop && !conditions.reduce) animateTrace(runtime, root)
     })
-    media.add(fullMotion, () => startSmoothScroll(runtime))
 
     let mounted = true
     void document.fonts.ready.then(() => {

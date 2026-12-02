@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import projectConfig from '../../../playwright.config'
 
-// Run against the built app: playwright test -c src/components/motion motion-loader.spec.ts
 test.use({
   baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL ?? projectConfig.use?.baseURL,
   viewport: { width: 1440, height: 900 },
@@ -64,7 +63,6 @@ test('the initial home scripts exclude GSAP and home stays readable before idle'
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('[data-hero-now]')).toHaveCSS('opacity', '1')
   await expect(page.locator('.home-trace')).toBeHidden()
-  await expect(page.locator('html')).not.toHaveClass(/\blenis\b/)
 
   await releaseIdle(page)
   await expect(page.locator('.home-trace')).toBeVisible()
@@ -159,7 +157,6 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
     resume.resolve()
     await loaded
     await page.waitForFunction(() => 'gsapVersions' in window)
-    await expect(page.locator('html')).not.toHaveClass(/\blenis\b/)
     expect(errors).toEqual([])
   } finally {
     resume.resolve()

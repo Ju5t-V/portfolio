@@ -8,7 +8,7 @@ A motion-designed personal portfolio for Voon Shao Zhe (V), styled as a race eng
 
 - Next.js 16 (App Router, `src/`), React 19, TypeScript strict
 - Tailwind CSS v4 with `@theme` tokens
-- GSAP 3 + ScrollTrigger through `@gsap/react`, Lenis for smooth scroll
+- GSAP 3 + ScrollTrigger through `@gsap/react`; native scrolling
 - Typed TS content in `src/content`, validated with zod; MDX case studies
 - Fonts self-hosted through `next/font/google`
 - Vitest, Playwright + axe, Lighthouse CI, ESLint, Prettier
@@ -59,9 +59,9 @@ Principles:
 - Content is readable without JS. GSAP is loaded after hydration and only sets initial states then.
 - No animation on high-frequency actions. Hover effects only on `(hover: hover)` and `(pointer: fine)`.
 
-Reduced motion: no Lenis, no pinning, scrubbing or parallax. Reveals become 0.2 s fades, the boot readout is skipped and the hero shows at its final width.
+Reduced motion: no smooth anchor scrolling, no pinning, scrubbing or parallax. Reveals become 0.2 s fades, the boot readout is skipped and the hero shows at its final width.
 
-Other pieces: Lenis is synced to ScrollTrigger and destroyed on unmount and under reduced motion. Page transitions between home and case studies use the native React `<ViewTransition>` only (no GSAP fallback); under reduced motion there is plain navigation.
+Other pieces: scrolling is native. Only in-page anchor jumps glide (CSS `scroll-behavior`), and never under reduced motion. Page transitions between home and case studies use the native React `<ViewTransition>` only (no GSAP fallback); under reduced motion there is plain navigation.
 
 ## Built with AI: how
 
@@ -84,6 +84,7 @@ Rules:
 CI runs these on every push to `main` and every pull request:
 
 - `npm run lint` (ESLint)
+- `python3 tools/comment_ratchet.py check src e2e scripts tools` (no new code comments; real decisions go in `docs/adr/`)
 - `npm run typecheck` (`tsc --noEmit`)
 - `npm test` (Vitest)
 - `npm run check:links` (link checker)
@@ -94,7 +95,7 @@ CI runs these on every push to `main` and every pull request:
   - LCP at most 2000 ms, CLS at most 0.05
   - Total script size at most 220 KB (gzipped)
 
-JS budget: home JS loaded before hydration is at most 160 KB gzipped (137 KB measured). GSAP and the other motion code load after hydration, which brings the total to about 206 KB. CI asserts the total at 220 KB to catch regressions.
+JS budget: home JS loaded before hydration is at most 160 KB gzipped (137 KB measured). GSAP and the other motion code load after hydration, which brings the total to about 200 KB. CI asserts the total at 220 KB to catch regressions.
 
 ## Lighthouse
 

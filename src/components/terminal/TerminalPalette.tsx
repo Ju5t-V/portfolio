@@ -128,7 +128,6 @@ export function TerminalPalette({ onClose }: { onClose: () => void }) {
         aria-live="polite"
         aria-label="Terminal output"
         tabIndex={0}
-        data-lenis-prevent
       >
         <p className="terminal-hint">
           Type <kbd>help</kbd> for commands.

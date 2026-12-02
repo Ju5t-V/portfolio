@@ -9,6 +9,21 @@ const steps = [
   { label: 'Tests', evidence: 'Test:' },
 ]
 
+const principles = [
+  {
+    text: 'AI writes, I verify: tests and review before merge.',
+    evidence: 'Verify:',
+  },
+  {
+    text: 'Cross-review: Claude reviews Codex’s work, Codex reviews Claude’s.',
+    evidence: 'Cross-review:',
+  },
+  {
+    text: 'Nothing invented ships: a confirm gate blocks unverified content.',
+    evidence: 'Gate:',
+  },
+]
+
 function CircuitConnector() {
   return (
     <svg className="home-connector" viewBox="0 0 32 12" aria-hidden="true">
@@ -55,13 +70,22 @@ export function AiWorkflow() {
         })}
       </CircuitMotion>
       <ul className="home-grid home-principles" role="list">
-        <li>AI writes, I verify: tests and review before merge.</li>
-        <li>
-          Cross-review: Claude reviews Codex’s work, Codex reviews Claude’s.
-        </li>
-        <li>
-          Nothing invented ships: a confirm gate blocks unverified content.
-        </li>
+        {principles.map(({ text, evidence }) => {
+          const link = s4Links.find(
+            (link) => link.verified && link.label.startsWith(evidence),
+          )
+
+          return (
+            <li key={evidence}>
+              {text}{' '}
+              {link && (
+                <a className="home-proof" href={link.url} title={link.label}>
+                  {new URL(link.url).pathname.split('/').pop()}
+                </a>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

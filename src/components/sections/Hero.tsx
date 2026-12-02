@@ -23,8 +23,8 @@ export function Hero() {
       <div className="home-hero-details">
         <div className="home-hero-copy">
           <p className="home-intro">
-            CS graduate-to-be building software with AI, from game systems to
-            trading engines.
+            CS graduate-to-be building software with AI agents, from game
+            systems to trading engines, tested and reviewed before it ships.
           </p>
           <nav aria-label="Portfolio actions" className="home-actions">
             <Button href="#work">View work</Button>

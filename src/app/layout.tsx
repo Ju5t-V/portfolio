@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PersonJsonLd } from '@/components/seo/PersonJsonLd'
 import { TerminalTrigger } from '@/components/terminal/TerminalTrigger'
+import { SiteNav } from '@/components/ui/SiteNav'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { profile } from '@/content/profile'
 import { SITE_URL } from '@/lib/site'
 import { THEME_SCRIPT } from '@/lib/theme'
 import { fontVariables } from './fonts'
@@ -20,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       className={fontVariables}
       suppressHydrationWarning
     >
@@ -37,6 +40,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               <Link className="site-name" href="/">
                 Pit Wall
               </Link>
+              <SiteNav
+                githubUrl={
+                  profile.socials.find(({ id }) => id === 'github')?.url
+                }
+              />
               <TerminalTrigger />
               <ThemeToggle />
             </header>

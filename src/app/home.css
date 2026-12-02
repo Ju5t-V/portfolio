@@ -1,5 +1,3 @@
-@import 'lenis/dist/lenis.css';
-
 @layer components {
   .home-trace {
     display: none;
@@ -108,6 +106,22 @@
   .home-focus,
   .home-principles {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .home-proof {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-muted);
+    font: 500 0.75rem/1 var(--font-mono);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-proof:hover {
+      color: var(--color-red);
+    }
   }
 
   .home-grid > li,
@@ -280,7 +294,7 @@
 
     .home-media {
       position: sticky;
-      inset-block-start: calc(6 * var(--spacing));
+      inset-block-start: calc(22 * var(--spacing));
       display: block;
     }
   }
