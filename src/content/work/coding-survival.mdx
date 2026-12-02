@@ -1,16 +1,93 @@
+import Image from 'next/image'
+import { LoopVideo } from '@/components/work/LoopVideo'
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+
 ## Problem
 
-Coding Survival is my UTHM final year project: a UE5 Blueprint survival game where you answer C programming questions in an in-game terminal to fight zombies. The Gemini API generates and grades the questions in real time via VaRest.
+Coding Survival is my UTHM final year project. Practice platforms such as LeetCode and HackerRank give you fixed problem sets that do not adapt, and the project's AITCS article says this lowers motivation and engagement over time. To make practice more motivating, I built a single-player desktop survival game in Unreal Engine 5 where your C programming answers affect whether you survive.
+
+The players I had in mind are aged 16 to 25, from beginner to intermediate. The questions are basic C topics such as data structures and pointers. I followed the Game Development Life Cycle, and before building anything I interviewed a subject matter expert on AI to check that the idea was feasible.
 
 ## What I built
 
-- A terminal input and command dispatcher
-- The AI question and grading pipeline
-- Save/load architecture
-- Zombie AI using PawnSensing
-- A rich-text HUD
+The game logic is written in Unreal Engine Blueprints. Props such as the computer and the monster come from Fab. The pieces are:
 
-## Results
+- A terminal that pops up when you interact with the in-game computer. It keeps a command history and runs the commands `generateQuestion n`, `openQuestion n`, `submitAnswer n`, `help` and `close`.
+- The AI pipeline, which asks the Gemini API to write a C question and later to grade your answer.
+- A notepad that shows the question, lets you edit your answer, and autosaves when you close it.
+- A scoring step that links the grade to the skeleton threat: correct answers keep your defences up, errors raise the threat.
+- Save files for each session and for each question.
+- A review page where your submitted answers appear.
 
-- SUS 77.67 (B+, n=30)
-- Final-year report and a journal article written for AITCS
+The game runs under time pressure: a countdown plus attacking skeletons. If you survive, a "You Escaped" screen shows your score.
+
+## How the AI pipeline works
+
+<PipelineDiagram />
+
+You type `generateQuestion n` in the terminal. The game sends an HTTP request through VaRest, a plugin that lets Blueprints make web calls. The Gemini API answers with a C question, and the terminal reports that it was generated. Then `openQuestion n` opens it in the notepad.
+
+Each generated question carries constraints, a hint, starter code and a `main` function with test cases that checks itself.
+
+The expert interview shaped the design. The expert suggested a smaller language model to take load off the game, a locally hosted Llama to save on subscription costs, or Google's Gemini service, and MCP agents to lower the risk of hallucination. The expert also advised sticking to one language for now. I used the Gemini API and designed the prompt to keep questions within the scope of practice.
+
+When you type `submitAnswer n`, the answer goes to Gemini for grading. The score decides what happens next. Skeletons spawn after grading, with damage based on the score. Saves are kept per session and per question, and your submitted answers appear on the review page.
+
+<Image
+  src="/work/coding-survival/review-page.webp"
+  alt="The review page with Session 4_1 open, showing a saved question and the submitted C answer."
+  width={1600}
+  height={900}
+  sizes="(min-width: 44rem) 44rem, 100vw"
+/>
+
+The clip below shows the pressure side. Skeletons close in, and a hit drops the player's health from 100 to 90.
+
+<figure className="work-figure">
+  <LoopVideo
+    label="Skeletons close in on the player and a hit drops health from 100 to 90"
+    poster="/work/coding-survival/skeleton-attack-poster.webp"
+    webm="/work/coding-survival/skeleton-attack.webm"
+    mp4="/work/coding-survival/skeleton-attack.mp4"
+    width={960}
+    height={540}
+  />
+  <figcaption>
+    A short silent loop of the skeleton attack from the gameplay video.
+  </figcaption>
+</figure>
+
+## Testing and results
+
+I ran alpha tests during development, comparing what each feature did with what I expected. These features all behaved as expected:
+
+- Ray-trace detection of the player, which pops up the interface
+- The terminal, with its history and command processing
+- The Gemini call for question generation and submission
+- Opening and closing the notepad
+- Saving on close, with session and per-question files
+- Skeleton spawning after grading, with score-based damage
+- The review page
+
+The one caveat is that the Gemini call depends on internet speed, and the game needs a connection to reach the API.
+
+Then I ran a System Usability Scale evaluation with 30 programmers and computer science students. The mean score was 77.67, above the industry benchmark of 68, and it lands in the B+ category. The standard deviation was 14.21 and scores ranged from 45 to 100. Of the 30 participants, 24 rated it at or above the acceptable threshold.
+
+The project also produced a final year report and a journal article written for AITCS.
+
+## Limits and next
+
+The article lists three limits, and they are mine too:
+
+- API usage has a cost.
+- Each API call is stateless, so the game cannot calibrate difficulty across sessions.
+- It supports only C, with a limited range of topics.
+
+Difficulty selection, multiplayer, leaderboards and advanced enemy AI were out of scope for this version.
+
+The next steps are:
+
+- Let learners choose the topic
+- Support more programming languages
+- Calibrate difficulty from earlier sessions
+- Improve the notepad

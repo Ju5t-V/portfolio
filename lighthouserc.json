@@ -3,7 +3,10 @@
     "collect": {
       "startServerCommand": "npm run start -- -p 3100",
       "startServerReadyPattern": "Ready",
-      "url": ["http://localhost:3100/"],
+      "url": [
+        "http://localhost:3100/",
+        "http://localhost:3100/work/coding-survival"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile"

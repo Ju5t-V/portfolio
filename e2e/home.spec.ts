@@ -54,10 +54,11 @@ for (const width of [375, 1440]) {
       }
     }
     await expect(work.getByText('Personal best')).toBeVisible()
+    const stillImage = work.locator('.home-media img')
     if (width === 1440) {
-      await expect(work.getByText('No signal', { exact: true })).toBeVisible()
+      await expect(stillImage).toBeVisible()
     } else {
-      await expect(work.getByText('No signal', { exact: true })).toBeHidden()
+      await expect(stillImage).toBeHidden()
     }
 
     for (const item of lab) {
