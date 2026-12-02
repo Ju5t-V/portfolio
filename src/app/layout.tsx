@@ -1,19 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PersonJsonLd } from '@/components/seo/PersonJsonLd'
+import { PersonJsonLd } from '@/components/seo/JsonLd'
 import { TerminalTrigger } from '@/components/terminal/TerminalTrigger'
 import { SiteNav } from '@/components/ui/SiteNav'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { profile } from '@/content/profile'
-import { SITE_URL } from '@/lib/site'
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site'
 import { THEME_SCRIPT } from '@/lib/theme'
 import { fontVariables } from './fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Voon Shao Zhe — Pit Wall',
-  description: 'Voon Shao Zhe’s software engineering portfolio.',
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: '/' },
 }
 

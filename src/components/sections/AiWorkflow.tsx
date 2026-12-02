@@ -1,5 +1,6 @@
 import { CircuitMotion } from '@/components/motion/CircuitMotion'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { principles } from '@/content/principles'
 import { s4Links } from '@/content/s4-links'
 
 const steps = [
@@ -7,21 +8,6 @@ const steps = [
   { label: 'Codex agents + sub-agents', evidence: 'Build:' },
   { label: 'Review', evidence: 'README:' },
   { label: 'Tests', evidence: 'Test:' },
-]
-
-const principles = [
-  {
-    text: 'AI writes, I verify: tests and review before merge.',
-    evidence: 'Verify:',
-  },
-  {
-    text: 'Cross-review: Claude reviews Codex’s work, Codex reviews Claude’s.',
-    evidence: 'Cross-review:',
-  },
-  {
-    text: 'Nothing invented ships: a confirm gate blocks unverified content.',
-    evidence: 'Gate:',
-  },
 ]
 
 function CircuitConnector() {

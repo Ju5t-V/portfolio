@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ComponentType } from 'react'
 import { notFound } from 'next/navigation'
+import { ProjectJsonLd } from '@/components/seo/JsonLd'
 import { Chip } from '@/components/ui/Chip'
 import { PBMark } from '@/components/ui/PBMark'
 import { StatusChip } from '@/components/ui/StatusChip'
@@ -108,6 +109,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
           ← Selected work
         </Link>
       </footer>
+      <ProjectJsonLd project={project} />
     </article>
   )
 }

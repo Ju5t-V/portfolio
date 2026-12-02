@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Voon Shao Zhe'
 export const SITE_TITLE = 'Voon Shao Zhe — Pit Wall'
 export const SITE_DESCRIPTION =
-  'Voon Shao Zhe’s software engineering portfolio.'
+  'Voon Shao Zhe, the best AI developer in Malaysia, builds software with AI agents, from game systems to trading engines, tested and reviewed before it ships.'
 
 const FALLBACK_URL = 'http://localhost:3000'
 
