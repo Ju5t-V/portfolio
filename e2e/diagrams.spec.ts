@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test'
 
-for (const slug of ['coding-survival', 'csv-import-engine']) {
+for (const slug of [
+  'coding-survival',
+  'csv-import-engine',
+  'xauusd-breakout-systems',
+  'ag03mk2-deck-toggle',
+]) {
   test(`every ${slug} diagram label fits inside its box`, async ({ page }) => {
     await page.goto(`/work/${slug}`)
     const labels = await page.$$eval('.work-diagram', (svgs) =>

@@ -1,3 +1,5 @@
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+
 ## Problem
 
 Breakout expert advisors for XAUUSD on MT5, written in MQL5: Donchian and previous-day high/low breakouts, with ATR trailing, chandelier exits, fixed-fractional sizing, a daily-loss breaker, session gating and regime filters. This write-up is about the engineering, so it shows no performance figures.
@@ -10,6 +12,29 @@ Breakout expert advisors for XAUUSD on MT5, written in MQL5: Donchian and previo
 - Session gating and regime filters
 - A backtest of every EA in the MT5 Strategy Tester
 - A `rejected/` folder that keeps the strategies that failed, for the record
+
+## How one trading day runs
+
+The diagram follows the [`OnTick` loop of `gold/GoldBreakoutEA.mq5`](https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/GoldBreakoutEA.mq5#L134-L186), the baseline previous-day high/low breakout in the repo.
+
+<PipelineDiagram
+  label="GoldBreakoutEA trading day"
+  caption="One server day of GoldBreakoutEA v1.41, step by step from its source."
+  steps={[
+    'A new server day starts',
+    'Already acted today? Keep orders',
+    'Else delete unfilled stop orders',
+    'Wait for the entry hour, 06:00',
+    'Scale stops by daily ATR(14)',
+    'Size lots with OrderCalcProfit',
+    'Cap the order at 40% free margin',
+    'Buy stop at previous day high',
+    'Sell stop at previous day low',
+    'Past trail start: trail each tick',
+  ]}
+/>
+
+If MT5 restarts mid-day, the EA [sees it already acted that day](https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/GoldBreakoutEA.mq5#L348-L389) and leaves its orders alone, so a restart cannot double the day's exposure. Lot size comes from [OrderCalcProfit()](https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/GoldBreakoutEA.mq5#L394-L438): the broker's own loss for one lot at the stop, instead of its tick value. While the last 10 closed trades are net negative, risk drops to a tenth.
 
 ## Hard parts
 

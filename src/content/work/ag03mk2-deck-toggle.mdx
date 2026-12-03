@@ -1,3 +1,5 @@
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+
 ## Problem
 
 One-button Mute and Reverb for channel 1 of a Yamaha AG03MK2 on Windows. It works with Stream Deck, Ulanzi, macro pads and hotkeys, and AG Controller does not need to be open.
@@ -9,6 +11,25 @@ One-button Mute and Reverb for channel 1 of a Yamaha AG03MK2 on Windows. It work
 - A small control window when the app opens without arguments
 - A build script that creates the three downloads
 - A GitHub release, built and published when a tag like `v1.0.1` is pushed
+
+## How a key press reaches the mixer
+
+<PipelineDiagram
+  label="AG03MK2 toggle path"
+  caption="What one Toggle Mute press does, from the deck plugins and the app's source."
+  steps={[
+    'Deck key, macro pad or hotkey',
+    'Runs AG03Toggle.exe mute toggle',
+    'Named mutex: one toggle at a time',
+    'Open the AG03MK2 MIDI in and out',
+    'Ask for status, read CH1 switches',
+    'Send the on or off SysEx frame',
+    'Wait for acknowledgement and state',
+    'Reports success or the error',
+  ]}
+/>
+
+A toggle never guesses. It [reads the mixer's live switch state](https://github.com/Ju5t-V/ag03mk2-deck-toggle/blob/9641ad55a53ef53010f978cd08f37db4be1fbbb3/src/ag_reverb.py#L278-L306) first, sends the opposite, and only reports success once the mixer acknowledges the frame and its switches match. Presses wait their turn behind a Windows mutex, for up to 5 s, so a quick double press reads the result of the first. The mute frames are hardware-tested constants. The reverb frames were learned once from Yamaha's AG Controller, by hooking its MIDI output with Frida, and saved in the repo.
 
 ## Hard parts
 
