@@ -127,6 +127,34 @@ const raw: Project[] = [
     media: [],
     featured: true,
   },
+  {
+    slug: 'pkr-uhf2w-radio',
+    title: 'PKR-UHF2W kart radio',
+    tagline:
+      'An open-source 0.5 W UHF FM radio for go-karting: a pocket handheld in the pits, a helmet harness in the kart.',
+    status: 'in-progress',
+    period: '2026',
+    role: 'Directed a Claude PM, which ran Codex and Claude workers',
+    stack: ['XIAO ESP32-C3', 'PlatformIO', 'C++', 'Python', 'three.js'],
+    problem:
+      'Build a go-karting UHF radio from the PKR-UHF2W Rev 2.4 spec sheet, at 0.5 W only, open source, with room for a phone app, GPS lap timing and team features later.',
+    built: [
+      'A v1 architecture that wires the two most dangerous spec rules into hardware',
+      'Firmware logic for the transmit permit, button ladder, band lock and SA818 commands, tested on a PC',
+      'RF calculations that found errors in the spec sheet’s line impedance and low-pass filter',
+      'A project website with an interactive 3D board, signal paths and live layout rule checks',
+    ],
+    results: [],
+    links: { demo: 'https://pkr-uhf2w.vercel.app' },
+    media: [
+      {
+        type: 'image',
+        src: '/work/pkr-uhf2w-radio/board-3d.webp',
+        alt: 'The interactive 3D placement study of the PKR-UHF2W board on its website, with the SA818S radio module selected and its job, reason and pins listed beside it.',
+      },
+    ],
+    featured: true,
+  },
 ]
 
 export const projects: readonly Project[] = raw.map((p) =>

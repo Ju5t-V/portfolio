@@ -128,6 +128,7 @@ test('on phones every case study puts its hero right after the first section', a
     'csv-import-engine',
     'xauusd-breakout-systems',
     'ag03mk2-deck-toggle',
+    'pkr-uhf2w-radio',
   ]) {
     await page.goto(`/work/${slug}`)
     const headings = page.locator('.work-body > h2')

@@ -11,6 +11,11 @@ const cases = [
     name: /AG03MK2 toggle path/i,
     steps: ['AG03Toggle.exe', 'mutex', 'SysEx', 'acknowledg'],
   },
+  {
+    slug: 'pkr-uhf2w-radio',
+    name: /PKR-UHF2W push-to-talk path/i,
+    steps: ['permit', 'Q3', 'H/L', 'Release'],
+  },
 ]
 
 for (const { slug, name, steps } of cases) {
@@ -27,3 +32,18 @@ for (const { slug, name, steps } of cases) {
     for (const step of steps) await expect(list).toContainText(step)
   })
 }
+
+test('the radio case study links its live board site and says it is not built yet', async ({
+  page,
+}) => {
+  await page.goto('/work/pkr-uhf2w-radio')
+  await expect(page.getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+    'href',
+    'https://pkr-uhf2w.vercel.app',
+  )
+  await expect(page.locator('.work-media img')).toHaveAttribute(
+    'src',
+    /pkr-uhf2w-radio/,
+  )
+  await expect(page.locator('.work-body')).toContainText('no boards built yet')
+})

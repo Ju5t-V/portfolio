@@ -16,7 +16,7 @@ import { timeline } from './timeline'
 
 describe('content schema', () => {
   it('loads validated content', () => {
-    expect(projects).toHaveLength(4)
+    expect(projects).toHaveLength(5)
     expect(lab.length).toBeGreaterThan(0)
     expect(timeline.length).toBeGreaterThan(0)
     expect(profile.socials.find((s) => s.id === 'github')?.url).toBe(
@@ -50,6 +50,7 @@ describe('content schema', () => {
     expect(slugs).not.toContain('assetto-corsa-telemetry-rl')
     expect(slugs).not.toContain('trading-survival-agent')
     expect(slugs).toContain('ag03mk2-deck-toggle')
+    expect(slugs).toContain('pkr-uhf2w-radio')
   })
 
   it('rejects invalid data', () => {

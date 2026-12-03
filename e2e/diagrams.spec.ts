@@ -5,6 +5,7 @@ for (const slug of [
   'csv-import-engine',
   'xauusd-breakout-systems',
   'ag03mk2-deck-toggle',
+  'pkr-uhf2w-radio',
 ]) {
   test(`every ${slug} diagram label fits inside its box`, async ({ page }) => {
     await page.goto(`/work/${slug}`)

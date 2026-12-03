@@ -38,6 +38,7 @@ test('every featured case study returns 200', async ({ request }) => {
     'csv-import-engine',
     'xauusd-breakout-systems',
     'ag03mk2-deck-toggle',
+    'pkr-uhf2w-radio',
   ]) {
     expect((await request.get('/work/' + slug)).status()).toBe(200)
   }

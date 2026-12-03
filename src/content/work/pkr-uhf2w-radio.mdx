@@ -1,0 +1,39 @@
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+
+## Problem
+
+An open-source 0.5 W UHF FM radio for go-karting, built from the PKR-UHF2W Rev 2.4 spec sheet. In the pits it is a pocket handheld with a speaker and mic. Plug in the kart harness and it switches to helmet earpieces, a boom mic and a push-to-talk button on the steering wheel. It is in the design stage: no boards built yet, and it only transmits into a 50 Ω dummy load until I hold an amateur licence.
+
+## What I built
+
+- A v1 architecture: one board with a NiceRF SA818S-U module and a Seeed XIAO ESP32-C3, a header for GPS lap timing later, and a firmware event bus that a phone app and team features can subscribe to
+- Firmware logic for when the radio may transmit, the battery and button ladder on one ADC pin, the 430–440 MHz band lock and the SA818 commands, with 43 tests that run on a PC and an ESP32-C3 build
+- RF calculations for the low-pass filter, the RF line impedance, the link budget and the button ladder
+- A [project website](https://pkr-uhf2w.vercel.app) with an interactive 3D board: click a part to see its job and pins, follow a signal path, and watch the layout rule checks run on the placement data
+
+## How a press keys the radio
+
+<PipelineDiagram
+  label="PKR-UHF2W push-to-talk path"
+  caption="What one push-to-talk press does in the v1 design, from ADR 0001 and the firmware's transmit permit."
+  steps={[
+    'Side or steering-wheel PTT pressed',
+    'Firmware checks the transmit permit',
+    'Permit line enables the Q3 gate',
+    'Q3 pulls the module PTT pin low',
+    'Module keys, H/L tied to GND',
+    'Release opens the gate, TX stops',
+  ]}
+/>
+
+The permit can only refuse: a press that is too short, a button held since power-on, a channel outside the band, or a press that has run for 60 s. Releasing the button always unkeys the radio in hardware, so a firmware bug cannot leave it transmitting.
+
+## Hard parts
+
+- The spec sheet had traps. Its module could not reach 0.5 W and booted on high power, the headset jack had no switch to detect the harness, the battery protection was bypassed, and two chargers fed one cell. v1 grounds the module's H/L pin and puts push-to-talk behind a transistor AND-gate, so the two most dangerous rules are wiring, not firmware promises.
+- The RF calculations disagreed with the spec. Its 0.25 mm coplanar gap gives about 46.5 Ω on 1.6 mm FR-4, not 50 Ω, so v1 uses 0.35 mm. Its 5th-order low-pass filter falls short of the harmonic rejection the sheet claims, so v1 has a 7th-order footprint and fits 5 or 7 parts once the module's harmonics are measured.
+- With no I/O expander there are no spare pins. The battery reading and both channel buttons share one ADC pin, and the battery reading pauses while a button is held.
+
+## Status
+
+Requirements, architecture, firmware logic, RF calculations and the website are done. Next are the licence files, the KiCad schematic and layout, then two boards brought up and measured into a dummy load. The track test between the kart and the pits waits for the licence. The repository goes public with the licence files: CERN-OHL-S v2 for the hardware, GPL-3.0 for the firmware and CC BY-SA 4.0 for the docs.
