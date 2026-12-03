@@ -89,7 +89,7 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
           ))}
         </ul>
       </header>
-      <ProjectMedia project={project} />
+      <ProjectMedia project={project} eager />
       <div className="work-body">
         <Body />
       </div>

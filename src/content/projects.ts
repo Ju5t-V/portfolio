@@ -88,7 +88,13 @@ const raw: Project[] = [
       'Fixed a 10x position-oversizing bug caused by the broker misreporting tick value, using OrderCalcProfit()',
     ],
     links: { repo: 'https://github.com/Ju5t-V/mt5-expert-advisors' },
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/work/xauusd-breakout-systems/backtest-report.webp',
+        alt: 'The Strategy Tester report of GoldBreakoutEA v1.41 on XAUUSD from January 2020 to November 2026: net profit, profit factor, maximum equity drawdown, trade count and the weekly balance curve.',
+      },
+    ],
     featured: true,
   },
   {

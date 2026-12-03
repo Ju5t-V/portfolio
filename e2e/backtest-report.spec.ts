@@ -5,6 +5,24 @@ import backtest from '../src/content/xauusd-backtest.json'
 const url = '/work/xauusd-breakout-systems'
 const last = backtest.curve.at(-1)!
 
+test('the XAUUSD home card and hero show the backtest report still, not No signal', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.locator(`.home-work-list a[href="${url}"]`).hover()
+  const card = page.locator('.home-board .home-media img[src*="backtest-report"]')
+  await expect(card).toHaveCount(1)
+  await expect(card).toHaveAttribute('loading', 'lazy')
+  await page.goto(url)
+  const hero = page.locator('.work-media img')
+  await expect(hero).toBeVisible()
+  await expect(hero).toHaveAttribute('src', /backtest-report/)
+  await expect(hero).toHaveAttribute('fetchpriority', 'high')
+  await expect(hero).not.toHaveAttribute('loading', 'lazy')
+  expect(((await hero.getAttribute('alt')) ?? '').trim()).not.toBe('')
+})
+
 test('the XAUUSD case study shows the Strategy Tester report figures from its data', async ({
   page,
 }) => {
