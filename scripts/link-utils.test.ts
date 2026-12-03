@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   checkRange,
   countLines,
+  fetchWithRetry,
   parseBlobUrl,
   rawUrl,
   samePath,
@@ -47,5 +48,52 @@ describe('link utils', () => {
     expect(samePath(url, `https://github.com/o/r2/blob/${SHA}/app/A.php`)).toBe(
       false,
     )
+  })
+})
+
+describe('fetchWithRetry', () => {
+  const fakeFetch = (statuses: number[]) => {
+    const calls: { input: string; init: RequestInit }[] = []
+    const fn = async (input: string, init: RequestInit) => {
+      calls.push({ input, init })
+      return new Response(null, { status: statuses[calls.length - 1] ?? 418 })
+    }
+    return { fn, calls }
+  }
+
+  it('passes the request through with a fresh timeout on each attempt', async () => {
+    const { fn, calls } = fakeFetch([503, 200])
+    await fetchWithRetry('https://github.com/x', { method: 'HEAD' }, fn, [0])
+    expect(calls.map((c) => c.init.method)).toEqual(['HEAD', 'HEAD'])
+    expect(calls[0].init.signal).toBeInstanceOf(AbortSignal)
+    expect(calls[1].init.signal).not.toBe(calls[0].init.signal)
+  })
+
+  it('retries a 503 and returns the 200 that follows', async () => {
+    const { fn, calls } = fakeFetch([503, 200])
+    const res = await fetchWithRetry('https://github.com/x', {}, fn, [0, 0])
+    expect(res.status).toBe(200)
+    expect(calls).toHaveLength(2)
+  })
+
+  it('retries a 429', async () => {
+    const { fn, calls } = fakeFetch([429, 429, 200])
+    const res = await fetchWithRetry('https://github.com/x', {}, fn, [0, 0])
+    expect(res.status).toBe(200)
+    expect(calls).toHaveLength(3)
+  })
+
+  it('does not retry a 404', async () => {
+    const { fn, calls } = fakeFetch([404, 200])
+    const res = await fetchWithRetry('https://github.com/x', {}, fn, [0, 0])
+    expect(res.status).toBe(404)
+    expect(calls).toHaveLength(1)
+  })
+
+  it('returns the last 5xx once the retries run out', async () => {
+    const { fn, calls } = fakeFetch([500, 502, 503])
+    const res = await fetchWithRetry('https://github.com/x', {}, fn, [0, 0])
+    expect(res.status).toBe(503)
+    expect(calls).toHaveLength(3)
   })
 })

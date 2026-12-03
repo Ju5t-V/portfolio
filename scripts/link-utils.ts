@@ -51,3 +51,27 @@ export function samePath(requested: string, final: string): boolean {
     decodeURIComponent(a.pathname) === decodeURIComponent(b.pathname)
   )
 }
+
+type FetchFn = (input: string, init: RequestInit) => Promise<Response>
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+export const isTransient = (status: number) =>
+  status === 429 || status >= 500
+
+export async function fetchWithRetry(
+  url: string,
+  init: RequestInit,
+  fetchFn: FetchFn = fetch,
+  delays: readonly number[] = [2000, 5000],
+): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetchFn(url, {
+      ...init,
+      signal: AbortSignal.timeout(15000),
+    })
+    if (!isTransient(res.status) || attempt >= delays.length) return res
+    await res.body?.cancel()
+    await sleep(delays[attempt])
+  }
+}

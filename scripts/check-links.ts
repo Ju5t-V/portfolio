@@ -4,27 +4,17 @@ import { s4Links } from '../src/content/s4-links'
 import {
   checkRange,
   countLines,
+  fetchWithRetry,
+  isTransient,
   parseBlobUrl,
   rawUrl,
   samePath,
 } from './link-utils'
 
-const signal = () => AbortSignal.timeout(15000)
-
 async function fetchOk(url: string): Promise<Response> {
-  let res = await fetch(url, {
-    redirect: 'follow',
-    signal: signal(),
-    method: 'HEAD',
-  })
-  if (res.status >= 400) {
-    res = await fetch(url, {
-      redirect: 'follow',
-      signal: signal(),
-      method: 'GET',
-    })
-  }
-  return res
+  const res = await fetchWithRetry(url, { redirect: 'follow', method: 'HEAD' })
+  if (res.status < 400 || isTransient(res.status)) return res
+  return fetchWithRetry(url, { redirect: 'follow', method: 'GET' })
 }
 
 /** Returns an error message, or null when the link is good. */
@@ -35,7 +25,7 @@ async function verify(url: string): Promise<string | null> {
 
   const ref = parseBlobUrl(url)
   if (!ref) return null
-  const raw = await fetch(rawUrl(ref), { signal: signal() })
+  const raw = await fetchWithRetry(rawUrl(ref), {})
   if (!raw.ok) return `raw file HTTP ${raw.status}`
   return checkRange(ref, countLines(await raw.text()))
 }
