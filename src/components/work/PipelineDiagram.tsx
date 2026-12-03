@@ -1,25 +1,22 @@
-const steps = [
-  'Player types generateQuestion n',
-  'VaRest sends an HTTP request',
-  'Gemini API generates a C question',
-  'Player types openQuestion n: notepad (autosaves)',
-  'Player types submitAnswer n',
-  'Gemini grades the answer',
-  'Score',
-  'Skeletons spawn, score-based damage',
-  'Session and per-question save files',
-  'Review page of submitted answers',
-]
+type PipelineDiagramProps = {
+  label: string
+  caption: string
+  steps: readonly string[]
+}
 
 const row = 58
 const box = 44
 
-export function PipelineDiagram() {
+export function PipelineDiagram({
+  label,
+  caption,
+  steps,
+}: PipelineDiagramProps) {
   return (
     <figure className="work-figure">
       <svg
         role="img"
-        aria-label="Coding Survival AI pipeline"
+        aria-label={label}
         viewBox={`0 0 320 ${steps.length * row - 14}`}
         className="work-diagram"
       >
@@ -54,9 +51,7 @@ export function PipelineDiagram() {
           <li key={step}>{step}</li>
         ))}
       </ol>
-      <figcaption>
-        The path from a typed command to a graded answer and the review page.
-      </figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   )
 }

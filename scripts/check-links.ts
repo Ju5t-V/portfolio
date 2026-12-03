@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { s4Links } from '../src/content/s4-links'
 import {
   checkRange,
@@ -38,9 +40,19 @@ async function verify(url: string): Promise<string | null> {
   return checkRange(ref, countLines(await raw.text()))
 }
 
+const workDir = join(__dirname, '..', 'src', 'content', 'work')
+const caseStudyLinks = readdirSync(workDir).flatMap((file) =>
+  [
+    ...readFileSync(join(workDir, file), 'utf8').matchAll(
+      /\]\((https:\/\/github\.com\/[^)\s]+)\)/g,
+    ),
+  ].map((m) => ({ label: file, url: m[1] })),
+)
+
 async function main(): Promise<void> {
+  const links = [...s4Links, ...caseStudyLinks]
   let failed = 0
-  for (const link of s4Links) {
+  for (const link of links) {
     let error: string | null
     try {
       error = await verify(link.url)
@@ -52,7 +64,7 @@ async function main(): Promise<void> {
     )
     if (error) failed++
   }
-  console.log(`${s4Links.length} link(s) checked, ${failed} failed.`)
+  console.log(`${links.length} link(s) checked, ${failed} failed.`)
   if (failed > 0) process.exit(1)
 }
 

@@ -5,7 +5,8 @@
       "startServerReadyPattern": "Ready",
       "url": [
         "http://localhost:3100/",
-        "http://localhost:3100/work/coding-survival"
+        "http://localhost:3100/work/coding-survival",
+        "http://localhost:3100/work/csv-import-engine"
       ],
       "numberOfRuns": 3,
       "settings": {

@@ -1,34 +1,67 @@
+import Image from 'next/image'
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+
 ## Problem
 
-This is my YoPrint Laravel assignment: a CSV import that handles large files reliably and shows live status while it runs. I built it as the PM, directing Claude and Codex agents.
+YoPrint's Laravel coding assignment asked for a one-page app: upload a product CSV, import it in the background keyed on `UNIQUE_KEY`, and show a live list of uploads with their status, progress and counts. Two rules shaped the design. Re-uploading a file must never create duplicates, and text that is not valid UTF-8 is repaired, not deleted. The budget was about one focused day, and the target was a 100,000-row, 100 MB file imported with flat memory.
 
-## What I built
+## How it was built
 
-- A streaming import
-- Chunked bulk upserts
-- A resumable checkpoint
-- Windows-1252 to UTF-8 repair
-- Live status through Horizon and Reverb, with a polling fallback
-- 68 tests, with CI on PHP 8.3 and 8.4
+I ran it with my agent team. A Claude project manager turned the brief into tickets, Codex (GPT-6.2 Astra and Sol) and Claude workers wrote the code, and the PM and an independent reviewer tested and reviewed every change, as the [README's AI usage section](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/README.md#L128-L130) records. My calls were which brainstormed ideas made the cut and when the repo went public.
+
+The result is 37 small commits and 68 Pest tests with 246 assertions. Larastan at level 6, Pint and Pest all run in CI on PHP 8.3 and 8.4.
+
+The stack is Laravel 13, SQLite in WAL mode, Redis and Horizon for the queue, Reverb and Echo for live updates, Blade with Alpine and Tailwind, and league/csv for parsing.
+
+## How an import runs
+
+<PipelineDiagram
+  label="CSV import path"
+  caption="From the upload request to the live list, based on the architecture in the repo's README."
+  steps={[
+    'Browser POSTs the CSV to /uploads',
+    'Store the file, hash it, Pending row',
+    'ProcessCsvUpload queued on Redis',
+    'Horizon worker streams the file',
+    'Chunk of 1000 rows',
+    'One transaction: upsert + checkpoint',
+    'Reverb broadcast, at most every 0.5 s',
+    'Live list; polls if the socket drops',
+  ]}
+/>
+
+The upload endpoint validates the file, stores it privately, hashes it and returns a Pending row straight away. The heavy work happens in a queued job. A Horizon worker opens the stored file as a stream and reads one record at a time, so memory does not grow with file size. Records are grouped into chunks, and each chunk is written with one `INSERT ... ON CONFLICT DO UPDATE` instead of two queries per row. While it runs, the job broadcasts progress through Reverb at most twice a second, and the list updates in every open tab.
+
+<Image
+  src="/work/csv-import-engine/import-processing.webp"
+  alt="The upload list mid-import: the 96.6 MB file is Processing at 46%, 47,000 rows in, with 45,595 inserted so far."
+  width={1120}
+  height={410}
+  sizes="(min-width: 44rem) 44rem, 100vw"
+/>
 
 ## Hard parts
 
-- **Flat memory:** league/csv reads one record at a time, so memory does not grow with file size.
-- **Bulk upserts:** one `INSERT ... ON CONFLICT DO UPDATE` per chunk. The default chunk is 1000 rows, capped at 2978 to stay under SQLite's 32,766 bind-parameter limit.
-- **Resuming, not replaying:** each chunk commits the products, row-error samples, totals and offset in one transaction, so a resume skips committed records. The checkpoint replaced the original reset-and-replay plan.
-- **Encoding repair:** cells that are not valid UTF-8 are converted from Windows-1252, and only bytes that are still invalid get dropped.
-- **Live status:** Reverb broadcasts have short timeouts (1 s connect, 2 s total). With Reverb down, a 2-row import took about 13 s because each broadcast waited out the connect timeout, and the short timeouts fixed it. If the socket goes offline, polling starts after 5 s and then runs every 3 s.
+- **Counting inserts honestly.** Before each upsert, the chunk counts how many of its keys already exist. That gives the inserted and updated split without relying on a driver-specific counter, and a key repeated inside a chunk keeps its last value.
+- **Resuming, not replaying.** The first plan was to reset and replay a failed import. We replaced it with a checkpoint: each chunk commits its products, row-error samples, totals and record offset in [one transaction](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/app/Imports/ProductImportChunk.php#L25-L59). If a worker dies and Redis redelivers the job, it skips what was committed. The checkpoint only moves from the expected offset, so a stale worker cannot double-count. A test [crashes the second flush and checks the resume](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/tests/Feature/ProcessCsvUploadTest.php#L196-L253) at two chunk sizes.
+- **The SQLite limit.** The default chunk is 1000 rows, [capped at 2978](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/app/Jobs/ProcessCsvUpload.php#L29-L30), because each product binds 11 parameters and SQLite allows 32,766.
+- **Repairing text.** A cell that is not valid UTF-8 is converted from Windows-1252, and only bytes still invalid afterwards are dropped. A title that arrives as the bytes `54 65 65 20 AE` is stored as `Tee ®`. Deleting the bad bytes would have lost the registered mark.
+- **Live status that never blocks.** In a live check with Reverb stopped, a 2-row import took about 13 s, because each broadcast waited out a connect timeout. Capping the Reverb client at [1 s to connect and 2 s in total](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/config/broadcasting.php#L47-L48) fixed it. Broadcasts are also rescued, so a failed one never fails an import. When the socket is down, the page [falls back to polling](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/resources/js/uploads.js#L96-L120): first after 5 s, then every 3 s.
+- **One writer at a time.** SQLite runs in WAL mode so the page can read while the worker writes, and transactions start `IMMEDIATE` so a writer takes its lock up front. Laravel only honours that setting on PHP 8.4, so the Docker image is 8.4. Three guards keep two workers off the same upload: Redis waits 660 s before redelivering a job that times out at 600 s, the job uses `WithoutOverlapping`, and each upload holds a one-hour unique lock.
 
 ## Results
 
-- 100k rows (about 97 MB) imported in 6.6 s at a 38 MB memory peak, measured in Docker on a Ryzen 5 7500F
-- Re-importing the same file gives 0 inserted, all updated
+The [README benchmark](https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/README.md#L105-L117) uses a deliberately dirty 100,000-row file of 96.6 MiB, with a BOM, Windows-1252 bytes, blank and duplicate keys and bad prices. It imported in 6.61 s with a 38.0 MB memory peak, in Docker on a Ryzen 5 7500F. That run inserted 97,011 products, updated 1,959 duplicate keys and skipped 1,030 bad rows. Running the same file again inserted 0 and updated 98,970.
+
+For this page, the same file went through the app's own upload page, with Horizon and Reverb live. The import and the re-import took about 7 s each, with the same counts.
 
 ## Next
 
-- tus or S3 presigned uploads, so files skip PHP
-- Splitting work across workers with `Bus::batch`, which needs Postgres or MySQL
-- Postgres and MySQL support
-- Private channels once there is auth
+The README lists what I would add with more time:
+
+- tus or S3 presigned uploads, so a 100 MB file skips PHP
+- Splitting one file across workers with `Bus::batch`, which needs Postgres or MySQL
+- Private broadcast channels once there is auth
 - A product search page and a row-error download UI
-- Pruning old uploads and rate limiting beyond the honeypot
+
+There is no hosted demo, because it needs a worker, Redis and WebSockets. The repo starts with one command in Docker.

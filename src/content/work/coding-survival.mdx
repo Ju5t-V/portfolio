@@ -23,7 +23,22 @@ The game runs under time pressure: a countdown plus attacking skeletons. If you 
 
 ## How the AI pipeline works
 
-<PipelineDiagram />
+<PipelineDiagram
+  label="Coding Survival AI pipeline"
+  caption="The path from a typed command to a graded answer and the review page."
+  steps={[
+    'Player types generateQuestion n',
+    'VaRest sends an HTTP request',
+    'Gemini API generates a C question',
+    'openQuestion n: notepad, autosaves',
+    'Player types submitAnswer n',
+    'Gemini grades the answer',
+    'Score',
+    'Skeletons spawn, score-based damage',
+    'Session and per-question save files',
+    'Review page of submitted answers',
+  ]}
+/>
 
 You type `generateQuestion n` in the terminal. The game sends an HTTP request through VaRest, a plugin that lets Blueprints make web calls. The Gemini API answers with a C question, and the terminal reports that it was generated. Then `openQuestion n` opens it in the notepad.
 

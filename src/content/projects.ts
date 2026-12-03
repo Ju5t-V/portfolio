@@ -40,7 +40,7 @@ const raw: Project[] = [
     tagline: 'A Laravel CSV import built for the YoPrint assignment.',
     status: 'shipped',
     period: '2026',
-    role: 'PM directing Claude and Codex agents',
+    role: 'Directed a Claude PM, which ran Codex and Claude workers',
     stack: ['Laravel', 'PHP', 'Horizon', 'Reverb', 'Docker'],
     problem:
       'YoPrint Laravel assignment: import large CSV files reliably, with live status.',
@@ -57,7 +57,13 @@ const raw: Project[] = [
       'Re-import gives 0 inserted, all updated',
     ],
     links: { repo: 'https://github.com/Ju5t-V/laravel-csv-import' },
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/work/csv-import-engine/import-results.webp',
+        alt: 'Two completed imports of the same 96.6 MB file: the first inserted 97,011 rows, the re-import inserted 0 and updated 98,970, each in about 7 s.',
+      },
+    ],
     featured: true,
   },
   {
