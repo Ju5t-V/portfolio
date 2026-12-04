@@ -1,13 +1,14 @@
-import backtest from '@/content/xauusd-backtest.json'
+import type { Backtest } from '../../../scripts/mt5-report'
 import { BacktestChart } from './BacktestChart'
 import { amount, day, groupDigits, money } from './backtest-format'
 
-const TILES = [
-  ['Total Net Profit', `Net profit, ${backtest.currency}`],
-  ['Profit Factor', 'Profit factor'],
-  ['Equity Drawdown Relative', 'Max equity drawdown, relative'],
-  ['Total Trades', 'Trades'],
-] as const
+const tiles = (currency: string) =>
+  [
+    ['Total Net Profit', `Net profit, ${currency}`],
+    ['Profit Factor', 'Profit factor'],
+    ['Equity Drawdown Relative', 'Max equity drawdown, relative'],
+    ['Total Trades', 'Trades'],
+  ] as const
 
 const DETAILS = [
   'Gross Profit',
@@ -29,19 +30,19 @@ const DETAILS = [
   'Maximum consecutive wins ($)',
   'Maximum consecutive losses ($)',
   'Average position holding time',
+  'Maximal position holding time',
 ] as const
 
-const figures: Record<string, string> = backtest.figures
-
-export function BacktestReport() {
+export function BacktestReport({ backtest }: { backtest: Backtest }) {
   const { currency, curve } = backtest
+  const figures: Record<string, string> = backtest.figures
   const run = `${backtest.expert} on ${backtest.symbol} ${backtest.timeframe}, ${day(backtest.from)} to ${day(backtest.to)}, ${backtest.quality}, ${money(backtest.deposit, currency)} deposit, leverage ${backtest.leverage}, ${backtest.server}.`
 
   return (
     <section className="bt" aria-label="Strategy Tester report">
       <p className="bt-run">{run}</p>
       <dl className="bt-tiles">
-        {TILES.map(([key, label]) => (
+        {tiles(currency).map(([key, label]) => (
           <div key={key}>
             <dt>{label}</dt>
             <dd>{groupDigits(figures[key].split(' (')[0])}</dd>
@@ -57,8 +58,8 @@ export function BacktestReport() {
           currency={currency}
         />
         <figcaption>
-          Balance after the last trade of each week. The detail table
-          below has the report&apos;s exact drawdowns.
+          Balance after the last trade of each week. The detail table below has
+          the report&apos;s exact drawdowns.
         </figcaption>
       </figure>
       <table className="bt-table">

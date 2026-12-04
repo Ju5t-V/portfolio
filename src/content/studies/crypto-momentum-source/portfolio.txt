@@ -1,0 +1,8 @@
+
+=== Two-sided regime rule (vol-scaled, equal risk, 20d hold) ===
+  TRAIN 2020-2023  days= 1097 annRet=  67.0% annVol= 58.7% Sharpe= 1.14 maxDD= 48.7% avgTurn= 7.0%/d
+  TEST 2024-2026   days=  965 annRet=   3.3% annVol= 39.5% Sharpe= 0.08 maxDD= 41.7% avgTurn= 9.2%/d
+
+=== BENCHMARK: equal-weight long-only basket ===
+  TRAIN 2020-2023  annRet=  80.2% annVol= 82.5% Sharpe= 0.97 maxDD= 83.2%
+  TEST 2024-2026   annRet=   3.6% annVol= 70.4% Sharpe= 0.05 maxDD= 79.6%

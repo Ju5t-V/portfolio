@@ -1,0 +1,118 @@
+{
+  "label": "QQQ opening range breakout results",
+  "run": "QQQ minute bars, trades from 2020-01-02 to 2026-07-01, one config of 36 in the sweep: 30-minute opening range, range stop, no profit target, both directions. Tuned on 2020 to 2023 and checked on 2024 to mid 2026. The costs and risk per trade of this run were not recorded with its results.",
+  "tiles": [
+    {
+      "label": "Test return",
+      "value": "37.79%"
+    },
+    {
+      "label": "Test Sharpe",
+      "value": "1.27"
+    },
+    {
+      "label": "Test max drawdown",
+      "value": "-9.50%"
+    },
+    {
+      "label": "Test profit factor",
+      "value": "1.21"
+    },
+    {
+      "label": "Test trades",
+      "value": "624"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Tuning period against held-out period",
+      "columns": [
+        "Period",
+        "Return",
+        "Sharpe",
+        "Max drawdown",
+        "Profit factor",
+        "Trades"
+      ],
+      "rows": [
+        [
+          "Train 2020 to 2023",
+          "73.82%",
+          "1.16",
+          "-13.83%",
+          "1.20",
+          "1,001"
+        ],
+        [
+          "Test 2024 to mid 2026",
+          "37.79%",
+          "1.27",
+          "-9.50%",
+          "1.21",
+          "624"
+        ]
+      ]
+    },
+    {
+      "caption": "By year, from the trade list",
+      "columns": [
+        "Year",
+        "Trades",
+        "Win rate",
+        "Profit factor in R",
+        "Sum of R"
+      ],
+      "rows": [
+        [
+          "2020",
+          "253",
+          "44.7%",
+          "1.02",
+          "2.2"
+        ],
+        [
+          "2021",
+          "250",
+          "50.8%",
+          "1.28",
+          "28.0"
+        ],
+        [
+          "2022",
+          "250",
+          "48.8%",
+          "1.27",
+          "29.5"
+        ],
+        [
+          "2023",
+          "248",
+          "45.6%",
+          "1.21",
+          "23.2"
+        ],
+        [
+          "2024",
+          "252",
+          "47.2%",
+          "1.42",
+          "46.6"
+        ],
+        [
+          "2025",
+          "250",
+          "50.0%",
+          "1.26",
+          "26.5"
+        ],
+        [
+          "2026",
+          "122",
+          "51.6%",
+          "1.11",
+          "5.1"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+A) DISTRIBUTION OF TEST SHARPE ACROSS THE WHOLE GRID
+   (if selection bias were the story, most configs would fail out-of-sample)
+   n configs=54  median=1.08  mean=1.18
+   fraction with test SR>1.0: 54%   >1.5: 28%   >0: 96%
+   best  2.95 (LB=7 hold=5 q=0.25)
+   worst -0.04 (LB=28 hold=20 q=0.33)
+
+B) PERMUTATION TEST - shuffle the momentum ranks, keep everything else identical
+   tests directly whether the RANKING carries information (no trial-count issue)
+   real test SR = 2.18
+   shuffled: mean=-0.98  sd=0.58  max=+0.78  (n=60)
+   permutation p-value = 0.0164

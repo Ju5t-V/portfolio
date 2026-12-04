@@ -1,0 +1,123 @@
+{
+  "result": {
+    "0": {
+      "variant": "0",
+      "keep_touched_alerts": "false",
+      "ticks": "18446803",
+      "bars": "28810",
+      "setups": "1153",
+      "alerts": "2399",
+      "bar_mismatch": "0",
+      "first_bar": "1767315600",
+      "last_bar": "1769817540",
+      "last_tick_ms": "1769817575998",
+      "max_carry": "0",
+      "carry_changes": "0",
+      "final_carry": "0",
+      "panel_samples": "923",
+      "test_note": "2026 test: LOST after costs",
+      "optimization": "1",
+      "deinit_reason": "1"
+    },
+    "1": {
+      "variant": "1",
+      "keep_touched_alerts": "true",
+      "ticks": "18446803",
+      "bars": "28810",
+      "setups": "1153",
+      "alerts": "2520",
+      "bar_mismatch": "0",
+      "first_bar": "1767315600",
+      "last_bar": "1769817540",
+      "last_tick_ms": "1769817575998",
+      "max_carry": "2",
+      "carry_changes": "190",
+      "final_carry": "0",
+      "panel_samples": "1113",
+      "test_note": "2026 test: LOST after costs",
+      "optimization": "1",
+      "deinit_reason": "1"
+    }
+  },
+  "bars": {
+    "native": 28810,
+    "cached_january": 28810,
+    "same_time": 28810,
+    "same_hlc": 28810,
+    "both_variants_same": true
+  },
+  "A_off_equals_v201": {
+    "setups": {
+      "lines": 1153,
+      "identical": true,
+      "first_difference": null
+    },
+    "events": {
+      "lines": 3586,
+      "identical": true,
+      "first_difference": null
+    },
+    "alerts": {
+      "lines": 2399,
+      "identical": true,
+      "first_difference": null
+    }
+  },
+  "B_on_vs_off": {
+    "setups_identical": true,
+    "events_identical_without_carry_rows": true,
+    "alerts_identical_without_carried": true,
+    "alerts_off": 2399,
+    "alerts_on": 2520,
+    "extra_alerts_on": 121,
+    "carry_rows_in_off": 0
+  },
+  "C_carried_alerts_vs_python": {
+    "replaced_touched_setups": 95,
+    "ended": {
+      "SL": 52,
+      "TP3": 43
+    },
+    "dropped_by_limit": 0,
+    "expected_alerts": 121,
+    "native_alerts": 121,
+    "matching": 121,
+    "only_expected": [],
+    "only_native": [],
+    "alert_text_format_bad": 0,
+    "by_level": {
+      "SL": 52,
+      "TP3": 43,
+      "TP2": 21,
+      "TP1": 5
+    },
+    "carry_count_changes_expected": 190,
+    "carry_count_changes_native": 190,
+    "carry_counts_identical": true,
+    "max_tracked_at_once": 2,
+    "first_count_difference": null
+  },
+  "D_panel": {
+    "note_rows": {
+      "0": [
+        "2026 test: LOST after costs"
+      ],
+      "1": [
+        "2026 test: LOST after costs"
+      ]
+    },
+    "track_rows_off": 0,
+    "track_rows_on": 190,
+    "track_rows_follow_carry_count": true,
+    "panel_samples": {
+      "0": 923,
+      "1": 1113
+    }
+  },
+  "verdict": {
+    "off_equals_v201": true,
+    "on_adds_only_carried_alerts": true,
+    "carried_alerts_match_reference": true,
+    "panel_rows_ok": true
+  }
+}

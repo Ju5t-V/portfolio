@@ -1,0 +1,56 @@
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+import { StudyResults } from '@/components/work/StudyResults'
+import results from '@/content/studies/fibonacci-bos-indicator.json'
+
+## Problem
+
+An MT5 indicator that marks a break of structure (BOS), draws a Fibonacci entry zone with three targets and a stop, and sends alerts as price reaches them. It is visual only: it places no orders.
+
+It is derived from the indicator **523 - MDC v1.12**, which I did not write. The original idea and structure are theirs. I reworked it into Fibonacci BOS Fast v2.02 and then tested it. The source is not published here, because it is derived work.
+
+## What I changed in v2
+
+The v2.02 header and install guide list the differences from v1.12.
+
+- Pivots confirm on fewer bars, with a smaller backstep, so swings are found sooner and are noisier
+- A shallower, wider entry zone, with new targets and a different extension
+- The stop sits beyond the structural swing plus an ATR buffer, instead of a fixed distance past the zone, and the stop line is drawn
+- ATR filters: minimum swing size, a buffer a close must clear to count as a BOS, minimum impulse size, a spread limit and a setup expiry
+- A chronological quote monitor: targets only count after a zone touch, and buy and sell use the correct Bid or Ask side
+- Chart objects are named per indicator instance, and price decimals follow the symbol
+- Optional inputs, off by default: a true-extreme anchor, a strong-break skip, and keeping alerts running for a touched setup after a newer BOS replaces it
+- A panel line that states the test result for the chart's timeframe
+
+The guide says plainly that the new defaults are research starting points, not optimized settings.
+
+## How a setup forms
+
+<PipelineDiagram
+  label="Fibonacci BOS Fast setup"
+  caption="From a closed-bar swing to an alert, following the v2.02 guide."
+  steps={[
+    'Confirm a swing on closed bars',
+    'A close breaks it: BOS',
+    'Check impulse size and reward/risk',
+    'Draw the zone, targets and stop',
+    'Wait for a quote inside the zone',
+    'Alert on touch, TP1, TP2, TP3, stop',
+  ]}
+/>
+
+Only a completed candle can confirm a BOS, and only quotes seen after the setup exists can touch the zone or hit a target. A newer BOS replaces the current setup.
+
+## Tests
+
+The timeframe tests ran on v2.01 with XAUUSD real ticks, on every timeframe from M1 to H1, with the rules fixed before any result was opened. June to December 2025 was kept unopened. v2.02 keeps the v2.01 signal code: it was run in the MT5 Strategy Tester, and with the new option off its alerts matched v2.01 line for line. The compile and native checks were done on the first v2 build.
+
+<StudyResults data={results} />
+
+The indicator does what its code says. The tests found no edge. The Fibonacci zone did no better than a random walk on any timeframe, and every range includes zero. The lower timeframes lost after costs under every trade-management version, and the higher ones were not reliably different from zero. The optional filters and trend rules did not fix that, so they stay off.
+
+## Limits
+
+- One symbol, one broker's demo data and one ten-month period
+- The result says nothing about other symbols, brokers, settings or periods
+- A zone touch is an observation of a quote, not proof of a filled order
+- Backtests are not a promise of future results.

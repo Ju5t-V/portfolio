@@ -1,0 +1,9 @@
+DEFLATED SHARPE - cross-sectional momentum, TEST period, cost 25bp
+  configurations actually tried (train only): 54; honest session trial count N=100
+  spread of trial daily-Sharpes sd=0.0425
+  daily SR(test)=0.1139 (annualised 2.18)   SR0(luck)=0.1074
+  DSR = 0.5722
+
+  test days=965  skew=-1.26  kurtosis=18.2
+  monthly consistency on test: 25/32 months positive (78%)
+  best month +25.4%   worst month -11.2%

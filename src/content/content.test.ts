@@ -16,7 +16,7 @@ import { timeline } from './timeline'
 
 describe('content schema', () => {
   it('loads validated content', () => {
-    expect(projects).toHaveLength(5)
+    expect(projects).toHaveLength(9)
     expect(lab.length).toBeGreaterThan(0)
     expect(timeline.length).toBeGreaterThan(0)
     expect(profile.socials.find((s) => s.id === 'github')?.url).toBe(

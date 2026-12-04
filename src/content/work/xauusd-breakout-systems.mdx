@@ -1,4 +1,5 @@
 import { BacktestReport } from '@/components/work/BacktestReport'
+import backtest from '@/content/xauusd-backtest.json'
 import { PipelineDiagram } from '@/components/work/PipelineDiagram'
 
 ## Problem
@@ -41,7 +42,7 @@ If MT5 restarts mid-day, the EA [sees it already acted that day](https://github.
 
 I ran v1.41 of [`gold/GoldBreakoutEA.mq5`](https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/GoldBreakoutEA.mq5) through the MT5 Strategy Tester with its default inputs. Every figure below comes from the tester's own HTML report of that run. It is a backtest on MetaQuotes demo price history, not a promise of future results.
 
-<BacktestReport />
+<BacktestReport backtest={backtest} />
 
 ## Hard parts
 

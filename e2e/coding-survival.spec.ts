@@ -129,6 +129,10 @@ test('on phones every case study puts its hero right after the first section', a
     'xauusd-breakout-systems',
     'ag03mk2-deck-toggle',
     'pkr-uhf2w-radio',
+    'onebar-gold-ea',
+    'crypto-momentum',
+    'qqq-opening-range-breakout',
+    'fibonacci-bos-indicator',
   ]) {
     await page.goto(`/work/${slug}`)
     const headings = page.locator('.work-body > h2')

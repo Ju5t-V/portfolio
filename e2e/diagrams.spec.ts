@@ -6,6 +6,10 @@ for (const slug of [
   'xauusd-breakout-systems',
   'ag03mk2-deck-toggle',
   'pkr-uhf2w-radio',
+  'onebar-gold-ea',
+  'crypto-momentum',
+  'qqq-opening-range-breakout',
+  'fibonacci-bos-indicator',
 ]) {
   test(`every ${slug} diagram label fits inside its box`, async ({ page }) => {
     await page.goto(`/work/${slug}`)

@@ -98,6 +98,116 @@ const raw: Project[] = [
     featured: true,
   },
   {
+    slug: 'onebar-gold-ea',
+    title: 'OneBarGold EA',
+    tagline:
+      'An MQL5 gold EA built to open and close every trade inside one daily candle.',
+    status: 'experiment',
+    period: '2026',
+    role: 'Designed and backtested the EA',
+    stack: ['MQL5', 'MT5', 'Python'],
+    problem:
+      'Trade gold one daily candle at a time, after a sweep showed plain open-to-close holds cannot pay the spread.',
+    built: [
+      'Previous-day-high breakout with an ATR-scaled trailing stop, set to close before midnight',
+      'Lot sizing from OrderCalcProfit() and a recovery mode',
+      'Strategy Tester ablations of every part',
+      'A fresh holdout period to choose the final configuration',
+    ],
+    results: [],
+    links: { repo: 'https://github.com/Ju5t-V/mt5-expert-advisors' },
+    media: [
+      {
+        type: 'image',
+        src: '/work/onebar-gold-ea/results.webp',
+        alt: 'The Strategy Tester report of OneBarGoldEA v1.21 on XAUUSD from January 2015 to July 2026: net profit, profit factor, maximum equity drawdown, trade count and the weekly balance curve.',
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: 'crypto-momentum',
+    title: 'Crypto cross-sectional momentum',
+    tagline:
+      'Long the strong coins, short the weak ones, tested on held-out data.',
+    status: 'experiment',
+    period: '2026',
+    role: 'Solo project',
+    stack: ['Python', 'NumPy', 'pandas', 'Pine Script'],
+    problem:
+      'Find a crypto strategy that survives honest out-of-sample checks: a market-neutral long/short momentum rule on Bybit perpetuals.',
+    built: [
+      'A Pine indicator that ranks the coin on the chart',
+      'Python backtests with costs and real perp funding',
+      'A permutation test and a deflated Sharpe check',
+      'A daily scanner that prints the basket and its weights',
+    ],
+    results: [],
+    links: { repo: 'https://github.com/Ju5t-V/momorider-indicator' },
+    media: [
+      {
+        type: 'image',
+        src: '/work/crypto-momentum/results.webp',
+        alt: 'Held-out results of the crypto momentum backtest: annual return, Sharpe ratio, maximum drawdown and permutation p, above the train-against-test table by round-trip cost.',
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: 'qqq-opening-range-breakout',
+    title: 'QQQ opening range breakout',
+    tagline:
+      'An opening range breakout on QQQ, tuned on one period and judged on a held-out one.',
+    status: 'experiment',
+    period: '2026',
+    role: 'Solo project',
+    stack: ['Python', 'pandas', 'Alpaca API'],
+    problem:
+      'Does an opening range breakout on QQQ hold up on data it was not tuned on?',
+    built: [
+      'A minute-bar backtester with one trade per day, flat by the close',
+      'A parameter sweep with a held-out test period',
+      'A live runner for an Alpaca paper account with a pattern day trader guard',
+    ],
+    results: [],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/qqq-opening-range-breakout/results.webp',
+        alt: 'Held-out results of the QQQ opening range breakout: return, Sharpe ratio, maximum drawdown, profit factor and trades, above the tuning-against-held-out table.',
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: 'fibonacci-bos-indicator',
+    title: 'Fibonacci BOS Fast',
+    tagline:
+      'An MT5 indicator that marks a break of structure and draws a Fibonacci zone with alerts, reworked from 523 - MDC v1.12, then tested.',
+    status: 'experiment',
+    period: '2026',
+    role: 'Reworked an existing MT5 indicator and tested it',
+    stack: ['MQL5', 'MT5', 'Python'],
+    problem:
+      'Mark a break of structure, draw the Fibonacci entry zone and alert on touch, targets and stop, without placing orders.',
+    built: [
+      'Reworked 523 - MDC v1.12 into v2.02: ATR filters, a structural stop and a quote-side alert monitor',
+      'Optional inputs, off by default, and a panel line stating the test result',
+      'Tests on every timeframe from M1 to H1: no edge found',
+    ],
+    results: [],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/fibonacci-bos-indicator/results.webp',
+        alt: 'The Fibonacci zone against a random walk on each timeframe from M1 to H1, above the mean R per trade after costs for each trade-management version.',
+      },
+    ],
+    featured: true,
+  },
+  {
     slug: 'ag03mk2-deck-toggle',
     title: 'AG03MK2 Deck Toggle',
     tagline:

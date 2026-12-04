@@ -1,0 +1,58 @@
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+import { StudyResults } from '@/components/work/StudyResults'
+import results from '@/content/studies/crypto-momentum.json'
+
+## Problem
+
+Two of my earlier trading ideas did not survive honest testing: a chart-pattern system and an options-style gamma trade. I wanted to know what kind of strategy does hold up, so I tested cross-sectional momentum on crypto perpetual futures: rank coins against each other, buy the strong ones, short the weak ones.
+
+## What I built
+
+- A TradingView indicator in Pine, [`XSectionalMomentum.pine`](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/XSectionalMomentum.pine), that shows whether the coin on the chart is in the top or bottom quarter of the ranking, with a live ranking table and alerts
+- Python research scripts that fetch Bybit daily candles and funding history, then backtest the rule and stress it
+- A [daily scanner](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/scanner.py) that prints the exact basket and weights to trade
+- A [permutation test](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/perm_test.py) and a [deflated Sharpe and monthly check](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/final_stats.py), so the result does not rest on one number
+- Scripts for the directional version that failed, kept for comparison
+
+## The rule
+
+<PipelineDiagram
+  label="Cross-sectional momentum rebalance"
+  caption="One rebalance of the rule, from the README and the backtest in xsec.py."
+  steps={[
+    'Daily close for every coin',
+    'Rank coins by 14-day move',
+    'Top quarter long, bottom short',
+    'Size each by inverse volatility',
+    'Cap any one coin at 10%',
+    'Equal dollars on both sides',
+    'Hold five days, then rebalance',
+  ]}
+/>
+
+The backtest in [`xsec.py`](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/xsec.py) splits the data in two. I looked at the early years while building the rule and held the later years back, so nothing in them chose a setting.
+
+## Results
+
+I reran the published scripts on the committed Bybit data and parsed their output. Every figure below comes from that output, not from my memory of it.
+
+<StudyResults data={results} />
+
+## Why market-neutral was the unlock
+
+A directional rule on the same coins, a two-sided trend and volatility rule that held coins for weeks, was close to worthless in the test period, and so was simply holding all of them. Crypto coins move together, so a basket of them is mostly one leveraged bet on crypto itself, and that swamps any signal. Going long the strong and short the weak, with equal dollars on each side, cancels the shared move and leaves only the relative one. The table of other ways to hold the same coins shows that comparison on the same test period.
+
+## Why momentum can work
+
+Cross-sectional momentum is a documented effect, found in stocks in the 1990s and since in most asset classes. In crypto the usual reasons are slow spread of news, flows that chase visible winners, and being paid for a real risk: momentum crashes at sharp reversals. The mechanism is also what tells me when it would stop working.
+
+## Limits and what is against it
+
+- The deflated Sharpe, which penalises the number of settings I tried, does not clear its usual bar. The README says so, and so do I.
+- Survivorship bias: the coin list is what Bybit lists today. Coins that died are missing, and my survivorship checks only partly cover that.
+- Negative skew and fat tails: the occasional violent losing week is part of the premium, not a bug.
+- Crypto only, on daily data, with small alts where real fills will be worse than modelled.
+- No per-position stop. The exit is the rebalance, and the real risk is the whole book reversing at once.
+- A backtest that looks this good rarely survives contact with live trading intact.
+
+Backtests are not a promise of future results. This is research and educational code, not financial advice.

@@ -1,0 +1,49 @@
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+import { StudyResults } from '@/components/work/StudyResults'
+import results from '@/content/studies/qqq-opening-range-breakout.json'
+
+## Problem
+
+Does an opening range breakout on QQQ hold up outside the years it was tuned on? The idea comes from Zarattini and Aziz, "Can Day Trading Really Be Profitable?". I wanted to test it myself, with my own costs, and keep the part of the data I tuned on apart from the part I judged it on.
+
+## What I built
+
+- A Python backtester over minute bars of QQQ, with one trade per day at most and every trade closed by the end of the session
+- A parameter sweep over opening range length, stop type, profit target and direction
+- A live runner for an Alpaca paper account, using the same signal code as the backtester
+- A guard for the US pattern day trader rule, which skips the day trade when the account is small and the day trades are used up
+- A dashboard for the live runner
+
+## How one trading day runs
+
+<PipelineDiagram
+  label="QQQ opening range breakout trading day"
+  caption="One trading day of the strategy, from the README and the code."
+  steps={[
+    'Sell yesterday’s overnight position',
+    'Build the range from 30 minutes',
+    'PDT guard: skip if no day trades left',
+    'Price above range high: buy',
+    'Price below range low: short',
+    'Stop at the other side of the range',
+    'Flatten everything at 15:55 ET',
+    'Buy QQQ to hold overnight',
+  ]}
+/>
+
+## Results
+
+Everything below is read from the committed source files of the run. None of it is typed into this page by hand.
+
+<StudyResults data={results} />
+
+## Hard parts and limits
+
+- I tuned on the first part of the data and judged on the rest. The sweep is wide, so the best config on the first part is partly luck, and the held-out part is the number to look at.
+- The sweep and trade files do not record the costs or the risk per trade they were run with, and the config changed after the run. The returns depend on that sizing, so the by-year table uses only R multiples and win rates, which do not.
+- The backtest simulates the day trades only. The overnight hold is part of the live runner and is not in these figures.
+- The pattern day trader rule limits day trades on a small account. The guard is in the live runner, not in the backtest.
+- The strategy was built for an Alpaca paper account, and the README says to paper trade for months before any real money. This page makes no claim about live fills.
+- The source repo is private, so this page has no link to it.
+
+Backtests are not a promise of future results.

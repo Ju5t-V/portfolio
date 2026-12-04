@@ -1,0 +1,29 @@
+symbol: QQQ
+timezone: America/New_York
+
+strategy:
+  opening_range_minutes: 30  # length of the opening range window after 9:30 ET
+  direction: both            # both | long_only
+  stop_type: range           # range (stop at opposite side of OR) | midpoint
+  target_r_multiple: 0       # profit target in R multiples; 0 disables (exit EoD only)
+  eod_exit_time: "15:55"     # flatten everything at this ET time
+
+risk:
+  risk_per_trade_pct: 2.0    # % of equity risked between entry and stop
+  max_position_pct: 400      # cap on position notional as % of equity (4x intraday margin)
+
+overnight:
+  enabled: true              # hold QQQ from close to next open (not a day trade)
+  position_pct: 100          # % of equity held overnight
+
+backtest:
+  start: "2020-01-02"
+  end: "2026-07-01"
+  initial_equity: 10000
+  slippage_per_share: 0.01
+  commission_per_share: 0.0
+
+alpaca:
+  paper: true
+  data_feed_hist: sip        # historical data feed (free plan: full SIP except last 15 min)
+  data_feed_live: iex        # real-time feed on the free plan

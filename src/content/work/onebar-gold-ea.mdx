@@ -1,0 +1,49 @@
+import { BacktestReport } from '@/components/work/BacktestReport'
+import { PipelineDiagram } from '@/components/work/PipelineDiagram'
+import backtest from '@/content/studies/onebar-gold-ea.json'
+
+## Problem
+
+An MQL5 expert advisor for gold, built to open and close every trade inside one daily candle. I first tried the plain version: enter at a candle's open, exit at its close, and pick the direction from earlier candles. A Python sweep of years of MT5 history found one setup that passed every rule on the training years, and it fell apart on the untouched test years. A plain open-to-close hold cannot pay the spread on gold, so that family was rejected and the rest of the work manages the trade inside the candle.
+
+## What I built
+
+- [OneBarGoldEA v1.21](https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/OneBarGoldEA.mq5): a buy stop at the previous day's high, a stop loss, take profit and trailing stop scaled by ATR, and a close before midnight meant to keep every trade inside one daily candle
+- [Lot sizing from OrderCalcProfit()](https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/OneBarGoldEA.mq5#L323-L326), the same fix as the XAUUSD breakout EAs, and a recovery mode that cuts risk while the recent trades are net negative
+- Ablations in the MT5 Strategy Tester: long-only against both sides, no trailing stop, entry at midnight, no ATR scaling, no recovery mode and no end-of-day close
+- A fresh holdout: 2015 to 2019 had not been touched by any earlier project, so it decided between the last two configurations
+
+## One trading day
+
+<PipelineDiagram
+  label="OneBarGold trading day"
+  caption="What the EA does on each daily candle, from the v1.21 source."
+  steps={[
+    'New daily candle opens',
+    'Buy stop at previous day high',
+    'Stops and target scaled by ATR',
+    'In profit: trail the stop',
+    'Unfilled order expires at midnight',
+    'Any open trade closes before midnight',
+  ]}
+/>
+
+## Backtest
+
+The v1.21 defaults in the MT5 Strategy Tester: long-only, no trend filter, run from the compiled defaults with no saved inputs. Only 2015 to 2019 was held out when the final configuration was chosen. The later years were used to develop the EA, so most of this report is in-sample. Costs are the demo server's own spreads from its tick history. History before about 2018 is built from M1 bars, which is why the report shows a mix of real and generated ticks.
+
+<BacktestReport backtest={backtest} />
+
+## What the tests showed
+
+- In the ablation runs, switching off the trailing stop turned the same entries into a loss, so the trail does most of the work.
+- Shorts were dead weight: breaks below the previous day's low were bought back, so v1.21 trades long only.
+- The close before midnight did not always work. A few trades in this run were held over into the next day until their stop loss closed them, which is why the maximal position holding time in the full report figures is more than a day.
+- Not every year wins. The chop years lose a little, and the by-year table shows which.
+- A later round of ideas (gap-day entries, dip buys, adding to winners, re-arming after a stop) all lost to v1.21 on the same tests and were rejected.
+
+## Limits
+
+- Strategy Tester results only. It has not traded a live account.
+- One broker's demo history and spread. Live spreads on gold can be wider.
+- Research and educational code only. Backtests are not a promise of future results.

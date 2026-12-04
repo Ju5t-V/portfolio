@@ -39,6 +39,10 @@ test('every featured case study returns 200', async ({ request }) => {
     'xauusd-breakout-systems',
     'ag03mk2-deck-toggle',
     'pkr-uhf2w-radio',
+    'onebar-gold-ea',
+    'crypto-momentum',
+    'qqq-opening-range-breakout',
+    'fibonacci-bos-indicator',
   ]) {
     expect((await request.get('/work/' + slug)).status()).toBe(200)
   }

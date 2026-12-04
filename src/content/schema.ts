@@ -113,7 +113,28 @@ export const s4LinkSchema = z.object({
   verified: z.boolean(),
 })
 
+const resultTable = z
+  .object({
+    caption: z.string().min(1),
+    columns: z.array(z.string().min(1)).min(2),
+    rows: z.array(z.array(z.string())).min(1),
+  })
+  .refine((t) => t.rows.every((row) => row.length === t.columns.length), {
+    message: 'every row needs one cell per column',
+  })
+
+export const studyResultsSchema = z.object({
+  label: z.string().min(1),
+  run: z.string().min(1),
+  tiles: z
+    .array(z.object({ label: z.string().min(1), value: z.string().min(1) }))
+    .min(1)
+    .max(6),
+  tables: z.array(resultTable),
+})
+
 export type Project = z.infer<typeof projectSchema>
+export type StudyResults = z.infer<typeof studyResultsSchema>
 export type LabItem = z.infer<typeof labItemSchema>
 export type Profile = z.infer<typeof profileSchema>
 export type SocialLink = z.infer<typeof socialLinkSchema>

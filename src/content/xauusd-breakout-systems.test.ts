@@ -2,8 +2,13 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
-import { decodeReport, parseNumber, parseReport } from '../../scripts/mt5-report'
+import {
+  decodeReport,
+  parseNumber,
+  parseReport,
+} from '../../scripts/mt5-report'
 import backtest from './xauusd-backtest.json'
+import { numberedClaim as claim, typedForms } from './figures-guard'
 import { projects } from './projects'
 
 const mdx = readFileSync(
@@ -15,20 +20,6 @@ const card = JSON.stringify(
 )
 const figures: Record<string, string> = backtest.figures
 const figure = (key: string) => parseNumber(figures[key])
-const words =
-  '(?:profit factor|\\bPF\\b|drawdown|win rate|sharpe|profit|returns?|gain)'
-const claim = new RegExp(
-  `${words}[^.\\n]{0,20}?\\d|\\d[\\d.,]*\\s*%?\\s+(?:\\w+\\s+){0,2}${words}`,
-  'i',
-)
-
-function typedForms(value: string): string[] {
-  return (value.match(/\d[\d ]*(?:\.\d+)?%?/g) ?? [])
-    .map((n) => n.trim())
-    .filter((n) => n.length >= 4 || n.includes('.'))
-    .flatMap((n) => [n, n.replace(/ /g, ','), n.replace(/ /g, '')])
-}
-
 describe('xauusd breakout systems content', () => {
   it('the data file is exactly a fresh parse of the committed MT5 report', () => {
     const report = gunzipSync(

@@ -1,0 +1,189 @@
+{
+  "label": "Cross-sectional momentum, rerun of the published scripts",
+  "run": "Published scripts rerun unmodified on the committed Bybit daily data. Train 2020 to 2023, test 2024 to 2026 held back. Tiles and the per-year table charge 25 bp per round trip plus real perp funding; the cost table is before funding.",
+  "tiles": [
+    {
+      "label": "Test annual return",
+      "value": "52.8%"
+    },
+    {
+      "label": "Test Sharpe",
+      "value": "2.18"
+    },
+    {
+      "label": "Test max drawdown",
+      "value": "13.5%"
+    },
+    {
+      "label": "Permutation p",
+      "value": "0.0164"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Train against held-out test, by round-trip cost, before funding",
+      "columns": [
+        "Cost",
+        "Train return",
+        "Train Sharpe",
+        "Train max DD",
+        "Test return",
+        "Test Sharpe",
+        "Test max DD"
+      ],
+      "rows": [
+        [
+          "8 bp",
+          "61.4%",
+          "2.98",
+          "13.9%",
+          "58.9%",
+          "2.41",
+          "13.4%"
+        ],
+        [
+          "15 bp",
+          "59.7%",
+          "2.91",
+          "14.2%",
+          "56.4%",
+          "2.31",
+          "13.4%"
+        ],
+        [
+          "25 bp",
+          "57.4%",
+          "2.81",
+          "14.5%",
+          "52.9%",
+          "2.18",
+          "13.4%"
+        ],
+        [
+          "40 bp",
+          "53.9%",
+          "2.65",
+          "15.1%",
+          "47.6%",
+          "1.97",
+          "13.5%"
+        ],
+        [
+          "60 bp",
+          "49.1%",
+          "2.43",
+          "15.8%",
+          "40.6%",
+          "1.68",
+          "13.6%"
+        ]
+      ]
+    },
+    {
+      "caption": "Per year, costs and funding charged",
+      "columns": [
+        "Year",
+        "Return",
+        "Sharpe"
+      ],
+      "rows": [
+        [
+          "2021",
+          "31.9%",
+          "1.66"
+        ],
+        [
+          "2022",
+          "101.6%",
+          "3.99"
+        ],
+        [
+          "2023",
+          "86.0%",
+          "3.69"
+        ],
+        [
+          "2024",
+          "77.3%",
+          "2.66"
+        ],
+        [
+          "2025",
+          "44.1%",
+          "1.90"
+        ],
+        [
+          "2026",
+          "28.3%",
+          "1.71"
+        ]
+      ]
+    },
+    {
+      "caption": "Test period: other ways to hold the same coins",
+      "columns": [
+        "Construction",
+        "Sharpe",
+        "Max DD"
+      ],
+      "rows": [
+        [
+          "Two-sided trend and volatility rule, 20-day hold",
+          "0.08",
+          "41.7%"
+        ],
+        [
+          "Equal-weight long-only basket",
+          "0.05",
+          "79.6%"
+        ],
+        [
+          "Dollar-neutral momentum, 25 bp + funding",
+          "2.18",
+          "13.5%"
+        ]
+      ]
+    },
+    {
+      "caption": "Robustness checks on the test period",
+      "columns": [
+        "Check",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Permutation p",
+          "0.0164"
+        ],
+        [
+          "Shuffled mean Sharpe",
+          "-0.98"
+        ],
+        [
+          "Deflated Sharpe",
+          "0.5722"
+        ],
+        [
+          "Months positive",
+          "25 of 32"
+        ],
+        [
+          "Best month",
+          "+25.4%"
+        ],
+        [
+          "Worst month",
+          "-11.2%"
+        ],
+        [
+          "Configs with positive test Sharpe",
+          "96%"
+        ],
+        [
+          "Median test Sharpe over the grid",
+          "1.08"
+        ]
+      ]
+    }
+  ]
+}

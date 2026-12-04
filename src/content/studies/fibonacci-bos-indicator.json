@@ -1,0 +1,129 @@
+{
+  "label": "Fibonacci BOS Fast test results",
+  "run": "XAUUSD, MetaQuotes-Demo, real ticks, 1 Jan – 31 Oct 2026. Costs: USD 7/lot + 0.02 slippage.",
+  "tiles": [
+    {
+      "label": "v2 compile in MetaEditor",
+      "value": "0 errors, 0 warnings"
+    },
+    {
+      "label": "Ticks in the v2 H1 visual replay",
+      "value": "1,257,410"
+    },
+    {
+      "label": "v2 native checks passed",
+      "value": "23"
+    },
+    {
+      "label": "Ticks in the v2.02 M1 tester run",
+      "value": "18,446,803"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "v2.02 against v2.01 in the M1 tester run",
+      "columns": [
+        "Check",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Alerts with the new option off",
+          "2,399 identical"
+        ],
+        [
+          "Extra alerts with the option on",
+          "121 of 121 match a replay"
+        ]
+      ]
+    },
+    {
+      "caption": "Zone against a random walk, by timeframe, v2.01",
+      "columns": [
+        "Timeframe",
+        "Setups",
+        "Zone edge in percentage points [95% range]"
+      ],
+      "rows": [
+        [
+          "M1",
+          "11,457",
+          "+0.3 [-0.7, +1.5]"
+        ],
+        [
+          "M5",
+          "2,261",
+          "-1.0 [-3.0, +1.0]"
+        ],
+        [
+          "M15",
+          "727",
+          "-1.4 [-5.3, +2.7]"
+        ],
+        [
+          "M30",
+          "376",
+          "-0.5 [-5.6, +4.9]"
+        ],
+        [
+          "H1",
+          "172",
+          "+0.5 [-8.4, +9.3]"
+        ]
+      ]
+    },
+    {
+      "caption": "Mean R per trade after costs, by trade management, v2.01 [95% range] (✔ = below zero after a correction for 20 comparisons)",
+      "columns": [
+        "Timeframe",
+        "Trades (TP2 all-out)",
+        "TP2 all-out",
+        "Break-even ladder",
+        "Lock at TP1",
+        "Lock half"
+      ],
+      "rows": [
+        [
+          "M1",
+          "3,375",
+          "-0.111 [-0.157, -0.062] ✔",
+          "-0.099 [-0.137, -0.059] ✔",
+          "-0.093 [-0.126, -0.060] ✔",
+          "-0.100 [-0.135, -0.064] ✔"
+        ],
+        [
+          "M5",
+          "843",
+          "-0.137 [-0.211, -0.056]",
+          "-0.134 [-0.193, -0.072] ✔",
+          "-0.087 [-0.135, -0.036] ✔",
+          "-0.126 [-0.174, -0.077] ✔"
+        ],
+        [
+          "M15",
+          "263",
+          "-0.089 [-0.230, +0.060]",
+          "-0.029 [-0.155, +0.104]",
+          "-0.032 [-0.124, +0.058]",
+          "-0.055 [-0.167, +0.064]"
+        ],
+        [
+          "M30",
+          "137",
+          "-0.029 [-0.204, +0.147]",
+          "-0.022 [-0.184, +0.135]",
+          "-0.049 [-0.175, +0.073]",
+          "+0.009 [-0.145, +0.158]"
+        ],
+        [
+          "H1",
+          "62",
+          "-0.033 [-0.298, +0.231]",
+          "-0.035 [-0.257, +0.192]",
+          "-0.044 [-0.227, +0.139]",
+          "-0.006 [-0.223, +0.214]"
+        ]
+      ]
+    }
+  ]
+}
