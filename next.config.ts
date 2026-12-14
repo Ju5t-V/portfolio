@@ -32,6 +32,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+  "frame-src https://pkr-uhf2w.vercel.app",
 ].join('; ')
 
 const baseHeaders = [

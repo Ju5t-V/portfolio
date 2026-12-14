@@ -22,6 +22,15 @@ export function ProjectMedia({ project, eager = false }: ProjectMediaProps) {
 }
 
 function renderMedia(media: Project['media'][number], eager: boolean) {
+  if (media.type === 'embed') {
+    return (
+      <iframe
+        src={media.src}
+        title={media.alt}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    )
+  }
   if (media.type === 'video') {
     return (
       <video

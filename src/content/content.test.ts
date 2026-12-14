@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isGateActive } from './confirm'
@@ -51,6 +51,24 @@ describe('content schema', () => {
     expect(slugs).not.toContain('trading-survival-agent')
     expect(slugs).toContain('ag03mk2-deck-toggle')
     expect(slugs).toContain('pkr-uhf2w-radio')
+  })
+
+  it('embeds only https pages whose origin the CSP lets the site frame', () => {
+    const config = readFileSync(join(process.cwd(), 'next.config.ts'), 'utf8')
+    const frameSrc = config.match(/"frame-src ([^"]+)"/)?.[1].split(' ') ?? []
+    const embeds = projects.flatMap((p) =>
+      p.media.filter((m) => m.type === 'embed'),
+    )
+    expect(embeds.length).toBeGreaterThan(0)
+    expect([...frameSrc].sort()).toEqual(
+      [...new Set(embeds.map((m) => new URL(m.src).origin))].sort(),
+    )
+    expect(
+      projectSchema.safeParse({
+        ...projects[0],
+        media: [{ type: 'embed', src: 'http://example.com', alt: 'x' }],
+      }).success,
+    ).toBe(false)
   })
 
   it('rejects invalid data', () => {

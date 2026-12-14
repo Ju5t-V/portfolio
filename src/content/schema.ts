@@ -13,13 +13,18 @@ export const projectStatusSchema = z.enum([
   'experiment',
 ])
 
-export const mediaSchema = z.object({
-  type: z.enum(['image', 'video', 'gif']),
-  // Empty string = asset still pending from V (must carry a confirm flag).
-  src: z.string(),
-  alt: z.string().min(1),
-  poster: z.string().optional(),
-})
+export const mediaSchema = z
+  .object({
+    type: z.enum(['image', 'video', 'gif', 'embed']),
+    // Empty string = asset still pending from V (must carry a confirm flag).
+    src: z.string(),
+    alt: z.string().min(1),
+    poster: z.string().optional(),
+  })
+  .refine((m) => m.type !== 'embed' || httpsUrl.safeParse(m.src).success, {
+    message: 'embedded pages must be https',
+    path: ['src'],
+  })
 
 export const projectSchema = z.object({
   slug,

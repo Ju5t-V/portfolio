@@ -41,9 +41,8 @@ test('the radio case study links its live board site and says it is not built ye
     'href',
     'https://pkr-uhf2w.vercel.app',
   )
-  await expect(page.locator('.work-media img')).toHaveAttribute(
-    'src',
-    /pkr-uhf2w-radio/,
-  )
+  await expect(
+    page.locator('.work-media iframe[title*="3D model"]'),
+  ).toHaveAttribute('src', 'https://pkr-uhf2w.vercel.app/?embed')
   await expect(page.locator('.work-body')).toContainText('no boards built yet')
 })

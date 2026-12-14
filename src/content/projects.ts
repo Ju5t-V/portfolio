@@ -258,9 +258,9 @@ const raw: Project[] = [
     links: { demo: 'https://pkr-uhf2w.vercel.app' },
     media: [
       {
-        type: 'image',
-        src: '/work/pkr-uhf2w-radio/board-3d.webp',
-        alt: 'The interactive 3D placement study of the PKR-UHF2W board on its website, with the SA818S radio module selected and its job, reason and pins listed beside it.',
+        type: 'embed',
+        src: 'https://pkr-uhf2w.vercel.app/?embed',
+        alt: 'Live 3D model of the PKR-UHF2W board from its website, slowly orbiting while the parts lift off the board and settle back. Drag to turn it.',
       },
     ],
     featured: true,

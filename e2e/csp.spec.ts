@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const path of ['/', '/work/coding-survival']) {
+for (const path of ['/', '/work/coding-survival', '/work/pkr-uhf2w-radio']) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []
     page.on('console', (msg) => {
