@@ -425,7 +425,7 @@ export function createGallery({ canvas, cards, section, pulls, onFocus = () => {
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.max(1 / 240, Math.min((now - last) / 1000, 1 / 20));
+    const dt = Math.max(1 / 240, Math.min((now - last) / 1000, 1 / 4));
     last = now;
     const y = window.scrollY;
     let stageTop = 0;

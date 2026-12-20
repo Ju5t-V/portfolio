@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { profile } from '../src/content/profile'
 import { projects } from '../src/content/projects'
 import { generatedUrl, rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
@@ -36,6 +36,26 @@ async function focusCard(page: Page, index: number) {
   const card = page.locator('.card').nth(index)
   await expect(card).toHaveClass(/is-focus/)
   return card
+}
+
+async function hoverSettled(page: Page, media: Locator) {
+  await media.evaluate(
+    (el) =>
+      new Promise<void>((resolve) => {
+        let last = NaN
+        let still = 0
+        const check = () => {
+          const { x } = el.getBoundingClientRect()
+          still = Math.abs(x - last) < 0.5 ? still + 1 : 0
+          last = x
+          if (still >= 5) resolve()
+          else requestAnimationFrame(check)
+        }
+        check()
+      }),
+  )
+  const box = (await media.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
 }
 
 for (const path of Object.values(rebuiltPages)) {
@@ -149,7 +169,7 @@ test.describe('gallery', () => {
   test('card 3 names its action in the HUD', async ({ page }) => {
     await openHome(page)
     const card = await focusCard(page, 2)
-    await card.locator('.card__media').hover()
+    await hoverSettled(page, card.locator('.card__media'))
     await expect(card.locator('.card__pop-act')).toBeVisible()
     await expect(card.locator('.card__pop-act')).toHaveText('Open case study →')
   })
