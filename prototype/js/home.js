@@ -1,11 +1,12 @@
 import { mountSignatures } from './signatures.js';
-import { startClock, fallbackTitle } from './chrome.js';
+import { startClock, fallbackTitle, canDraw3d } from './chrome.js';
 import { createGame } from './coding-survival-game.js';
 import { mountArcade } from './arcade.js';
 import { mountTester } from './tester.js';
 import { createPhone, offsetIn } from './gallery-phone.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const has3d = canDraw3d(document.querySelector('.hero__canvas'));
 const root = document.documentElement;
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,7 +97,7 @@ function mountRadioLive(card) {
   ro.observe(card);
 }
 // The board brings its own copy of three.js, so it must not compete with the page's first load.
-if (!reduced) {
+if (!reduced && has3d) {
   const mountOnceScrolled = () => {
     if (scrollY <= 0) return;
     removeEventListener('scroll', mountOnceScrolled);
@@ -106,14 +107,16 @@ if (!reduced) {
   mountOnceScrolled();
 }
 
-const heroP = import('./dots.js').then(({ createDotField }) =>
-  createDotField(document.querySelector('.hero__canvas'), {
-    lines: (aspect) => (aspect > 1.25 ? ['VOON SHAO ZHE'] : ['VOON', 'SHAO', 'ZHE']),
-    whiteOut: true,
-    reduced,
-  }),
-);
-const galleryP = reduced
+const heroP = has3d
+  ? import('./dots.js').then(({ createDotField }) =>
+      createDotField(document.querySelector('.hero__canvas'), {
+        lines: (aspect) => (aspect > 1.25 ? ['VOON SHAO ZHE'] : ['VOON', 'SHAO', 'ZHE']),
+        whiteOut: true,
+        reduced,
+      }),
+    )
+  : Promise.resolve(null);
+const galleryP = reduced || !has3d
   ? Promise.resolve(null)
   : import('./gallery.js').then(({ createGallery }) =>
       createGallery({
@@ -137,7 +140,7 @@ function skipsLoader() {
 
 async function runLoader(tasks) {
   const loader = document.querySelector('.loader');
-  if (reduced || skipsLoader()) {
+  if (reduced || !has3d || skipsLoader()) {
     loader.remove();
     return;
   }

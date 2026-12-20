@@ -253,6 +253,38 @@ test('the live radio board waits for the first scroll', async ({ page }) => {
   await expect.poll(() => radio.length).toBeGreaterThan(0)
 })
 
+for (const path of ['/', '/work/pkr-uhf2w-radio']) {
+  test(`${path} without 3D shows its title without moving the page`, async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = new Proxy(
+        HTMLCanvasElement.prototype.getContext,
+        {
+          apply: (target, self, args) =>
+            String(args[0]).startsWith('webgl')
+              ? null
+              : Reflect.apply(target, self, args),
+        },
+      )
+      let shift = 0
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          shift += (entry as PerformanceEntry & { value: number }).value
+        }
+        document.documentElement.dataset.shift = String(shift)
+      }).observe({ type: 'layout-shift', buffered: true })
+    })
+    await page.goto(path)
+    await expect(page.locator('.fallback-title')).toBeVisible()
+    await expect(page.locator('h1')).toHaveCount(1)
+    await page.waitForTimeout(1000)
+    expect(
+      Number((await page.locator('html').getAttribute('data-shift')) ?? 0),
+    ).toBeLessThan(0.05)
+  })
+}
+
 test.describe('loader', () => {
   for (const [url, shown] of [
     ['/', true],
