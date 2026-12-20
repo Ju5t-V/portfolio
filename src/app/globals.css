@@ -15,7 +15,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html:focus-within {
+    html[data-scroll-settled]:focus-within {
       scroll-behavior: smooth;
     }
   }

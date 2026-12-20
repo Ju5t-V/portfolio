@@ -28,6 +28,13 @@ function revealHeaders(
   }
 }
 
+function pageLoaded() {
+  if (document.readyState === 'complete') return Promise.resolve()
+  return new Promise<void>((resolve) =>
+    window.addEventListener('load', () => resolve(), { once: true }),
+  )
+}
+
 export function HomeMotion({ children }: { children: ReactNode }) {
   return (
     <MotionProvider>
@@ -49,11 +56,14 @@ function HomeScenes({ children }: { children: ReactNode }) {
     })
 
     let mounted = true
-    void document.fonts.ready.then(() => {
-      if (mounted) ScrollTrigger.refresh()
+    void Promise.all([document.fonts.ready, pageLoaded()]).then(() => {
+      if (!mounted) return
+      ScrollTrigger.refresh()
+      document.documentElement.dataset.scrollSettled = ''
     })
     return () => {
       mounted = false
+      delete document.documentElement.dataset.scrollSettled
       media.revert()
     }
   })

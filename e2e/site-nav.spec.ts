@@ -17,6 +17,32 @@ test('the hero line names AI agents and review', async ({ page }) => {
   )
 })
 
+test('a nav click still jumps when the motion code starts right after it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 })
+  let release = () => {}
+  const clicked = new Promise<void>((resolve) => (release = resolve))
+  let held = 0
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    const response = await route.fetch()
+    if ((await response.text()).includes('ScrollTrigger')) {
+      held++
+      await clicked
+    }
+    await route.fulfill({ response })
+  })
+  await page.goto('/about?skip', { waitUntil: 'commit' })
+  await expect.poll(() => held).toBeGreaterThan(0)
+  await page
+    .getByRole('navigation', { name: 'Site' })
+    .getByRole('link', { name: 'Work', exact: true })
+    .click()
+  release()
+  await page.waitForTimeout(2000)
+  await expect(page.locator('#work-title')).toBeInViewport()
+})
+
 for (const width of [375, 1440]) {
   test(`the site nav jumps to each section below the sticky bar at ${width}px`, async ({
     page,
