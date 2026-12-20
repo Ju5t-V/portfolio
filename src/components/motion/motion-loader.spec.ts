@@ -45,7 +45,7 @@ test('the initial home scripts exclude GSAP and home stays readable before idle'
   page,
   request,
 }) => {
-  const response = await request.get('/')
+  const response = await request.get('/about')
   const html = await response.text()
   const urls = Array.from(
     html.matchAll(/<script\b[^>]*\bsrc="([^"]+\.js)"[^>]*>/g),
@@ -59,7 +59,7 @@ test('the initial home scripts exclude GSAP and home stays readable before idle'
   }
 
   await holdIdle(page)
-  await page.goto('/?skip')
+  await page.goto('/about?skip')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('[data-hero-now]')).toHaveCSS('opacity', '1')
   await expect(page.locator('.home-trace')).toBeHidden()
@@ -72,7 +72,7 @@ test('hero remains opaque as motion loads and the board preview is decorative', 
   page,
 }) => {
   await holdIdle(page)
-  await page.goto('/?skip')
+  await page.goto('/about?skip')
   const hero = page.getByRole('heading', { level: 1 })
   const captureHero = hero.evaluate((heading) => {
     const glyphs = Array.from(heading.querySelectorAll('[data-hero-letter]'))
@@ -148,11 +148,11 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
   })
 
   try {
-    await page.goto('/?skip')
+    await page.goto('/about?skip')
     await releaseIdle(page)
     const chunkUrl = await pending.promise
-    await page.locator('#work .home-work-link').first().click()
-    await expect(page).toHaveURL(/\/work\/coding-survival$/)
+    await page.locator('#work .home-work-link').nth(1).click()
+    await expect(page).toHaveURL(/\/work\/csv-import-engine$/)
     const loaded = page.waitForResponse(chunkUrl)
     resume.resolve()
     await loaded

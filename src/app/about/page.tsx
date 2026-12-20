@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { HomeMotion } from '@/components/motion/HomeMotion'
 import { AiWorkflow } from '@/components/sections/AiWorkflow'
 import { Contact } from '@/components/sections/Contact'
@@ -6,9 +7,15 @@ import { Lab } from '@/components/sections/Lab'
 import { Now } from '@/components/sections/Now'
 import { SelectedWork } from '@/components/sections/SelectedWork'
 import { Timeline } from '@/components/sections/Timeline'
-import './home.css'
+import { SITE_NAME, absoluteUrl } from '@/lib/site'
+import '../home.css'
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: `About — ${SITE_NAME}`,
+  alternates: { canonical: absoluteUrl('/about') },
+}
+
+export default function About() {
   return (
     <HomeMotion>
       <Hero />

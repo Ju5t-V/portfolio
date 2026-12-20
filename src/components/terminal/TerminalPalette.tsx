@@ -9,6 +9,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
+import { isRebuilt } from '@/lib/rebuild'
 import { completeCommand, runCommand, type TerminalLine } from './commands'
 import './terminal.css'
 
@@ -56,7 +57,8 @@ export function TerminalPalette({ onClose }: { onClose: () => void }) {
 
     if ('navigate' in result) {
       close()
-      router.push(result.navigate)
+      if (isRebuilt(result.navigate)) window.location.assign(result.navigate)
+      else router.push(result.navigate)
     } else if ('clear' in result) {
       setEntries([])
     } else {
@@ -140,7 +142,7 @@ export function TerminalPalette({ onClose }: { onClose: () => void }) {
             </p>
             {lines.map(({ text, href }) => (
               <p key={text}>
-                {href?.startsWith('/') ? (
+                {href?.startsWith('/') && !isRebuilt(href) ? (
                   <Link href={href} prefetch={false} onNavigate={close}>
                     {text}
                   </Link>

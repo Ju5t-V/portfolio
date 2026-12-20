@@ -1,0 +1,19 @@
+export const rebuiltPages = {
+  'index.html': '/',
+  'coding-survival.html': '/work/coding-survival',
+  'pkr-uhf2w-radio.html': '/work/pkr-uhf2w-radio',
+} as const
+
+export type RebuiltFile = keyof typeof rebuiltPages
+
+export const rebuiltFiles = Object.keys(rebuiltPages) as RebuiltFile[]
+
+const paths = new Set<string>(Object.values(rebuiltPages))
+
+export function isRebuilt(href: string): boolean {
+  return paths.has(href.split('#')[0])
+}
+
+export function generatedUrl(file: RebuiltFile): string {
+  return `/rebuild/${file === 'index.html' ? 'home.html' : file}`
+}

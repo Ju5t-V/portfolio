@@ -1,0 +1,171 @@
+/* Every state here is switched on by JS; with none of them set the page is the still layout */
+
+/* 3. The run */
+.run.is-pinned,
+.hold.is-pinned {
+  position: sticky;
+}
+
+.is-pinned > .line {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.is-live .tty__in--big,
+.is-typing {
+  position: relative;
+  clip-path: inset(0 calc(100% - (var(--typed, 0) + 1) * 1ch) 0 0);
+}
+
+.is-typing::after {
+  content: '';
+  position: absolute;
+  top: 0.12em;
+  left: calc(var(--typed, 0) * 1ch);
+  width: 1ch;
+  height: 1.05em;
+  background: var(--green);
+}
+
+.is-live [data-cmd] .tty__out {
+  clip-path: inset(0 0 calc((1 - var(--out, 0)) * 100%) 0);
+}
+
+.is-live .tty__in--idle:not(.is-on) {
+  opacity: 0;
+}
+
+/* Waiting text keeps 4.5:1 on the dark ground */
+.is-live .steps li:not(.is-on),
+.is-live.is-pinned .stepgroup:not(.is-on) :is(.stepgroup__h, p) {
+  color: #7d7d7d;
+}
+
+.is-live .steps li,
+.is-live .stepgroup :is(.stepgroup__h, p) {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.is-live .steps li {
+  position: relative;
+}
+
+.is-live .steps li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 0;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.is-live .steps .is-now::after {
+  transform: scaleX(1);
+  transform-origin: 0 0;
+}
+
+/* Numbers that tick: the real text stays in place, unseen, for assistive technology */
+.is-ticking {
+  position: relative;
+}
+
+.is-ticking .tick__real {
+  opacity: 0;
+}
+
+.tick {
+  position: absolute;
+  inset: 0;
+}
+
+.tick::before {
+  content: attr(data-tick);
+}
+
+/* 4. The hit */
+.hp__bar {
+  position: relative;
+}
+
+.hp__full {
+  position: absolute;
+  inset: 0 0 0 90%;
+  background: var(--text);
+  transform-origin: 0 0;
+}
+
+.hp__now {
+  position: relative;
+}
+
+.hp__flash {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+}
+
+/* 5. Leader lines */
+.note.is-drawing::before {
+  transform: scaleX(var(--draw));
+  transform-origin: 0 0;
+}
+
+.note--a.is-drawing::before {
+  transform: scaleY(var(--draw));
+}
+
+.note.is-drawing::after {
+  transform: scale(var(--pop));
+}
+
+/* 6. Score screen */
+.dots .on.is-off {
+  border-color: #6b6b6b;
+  background: none;
+}
+
+.tests li.is-off::before {
+  opacity: 0;
+}
+
+/* 8. Menu rows answer the pointer, the keyboard and the press */
+.menu__row:focus-visible {
+  background: var(--text);
+  color: #0a0a0a;
+}
+
+.menu__row:focus-visible .label {
+  color: #0a0a0a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu__a,
+  .menu__t {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .menu li:nth-child(2) {
+    --nudge: -0.5rem;
+  }
+
+  .menu__row:focus-visible .menu__a {
+    transform: translateX(var(--nudge, 0.5rem));
+  }
+
+  .menu__row:active .menu__t {
+    transform: translateY(3px);
+  }
+
+  .clipbtn:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .menu__row:hover .menu__a {
+    transform: translateX(var(--nudge, 0.5rem));
+  }
+}

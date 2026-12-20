@@ -54,7 +54,7 @@ export function runCommand(command: string): Result {
           emailAddress
             ? { text: emailAddress, href: email }
             : { text: 'email pending' },
-          { text: 'Contact', href: '/#contact' },
+          { text: 'Contact', href: '/about#contact' },
         ],
       }
     case 'socials':

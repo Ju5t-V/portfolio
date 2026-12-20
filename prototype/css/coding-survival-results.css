@@ -1,0 +1,548 @@
+/* 4. Under attack */
+.attack__clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 88svh;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 0;
+  background: #000;
+}
+
+.attack__fig {
+  display: grid;
+}
+
+.attack__clip,
+.clipbtn {
+  grid-area: 1 / 1;
+}
+
+.clipbtn:not([hidden]) {
+  display: grid;
+  place-items: center;
+  place-self: end;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 var(--gutter) var(--gutter) 0;
+  border: 1px solid #6b6b6b;
+  background: var(--tty);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.clipbtn::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  background: linear-gradient(90deg, currentColor 36%, transparent 0 64%, currentColor 0);
+}
+
+.clipbtn[data-paused]::before {
+  background: currentColor;
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+
+@media (hover: hover) {
+  .clipbtn:hover {
+    background: var(--text);
+    color: #0a0a0a;
+  }
+}
+
+.attack__fig figcaption {
+  padding: 0.75rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.attack__hud {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding: var(--section) var(--gutter);
+}
+
+.hp__label {
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hp__value {
+  display: flex;
+  align-items: center;
+  gap: 0.14em;
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: clamp(4.5rem, 14.2vw, 13rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.hp__arrow {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.4em;
+  color: var(--muted);
+}
+
+.hp__now {
+  color: var(--red);
+}
+
+/* Ten cells of ten; the last one is the hit */
+.hp__bar {
+  height: 1.5rem;
+  margin-top: 1rem;
+  background: linear-gradient(90deg, var(--text) 90%, var(--red) 0);
+  mask: linear-gradient(90deg, #000 calc(100% - 6px), transparent 0) 0 0 / 10% 100%;
+}
+
+.attack__copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.attack__lead {
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.attack__credit {
+  color: var(--muted);
+}
+
+/* 5. Review: figure plate with leader lines */
+.review__wrap {
+  padding: var(--section) var(--gutter);
+}
+
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76% 1fr;
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.plate__stage {
+  grid-area: 1 / 1;
+  position: relative;
+}
+
+.plate__stage img {
+  width: 100%;
+  height: auto;
+}
+
+.pin {
+  display: none;
+}
+
+/* Covers the whole row, so 76cqw is the image width and 100cqh its height */
+.plate__notes {
+  position: relative;
+  grid-area: 1 / 1 / 2 / 3;
+  container-type: size;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  line-height: 1.4;
+}
+
+.note b {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.note::before,
+.note::after {
+  content: '';
+  position: absolute;
+  background: #111;
+}
+
+.note::after {
+  width: 9px;
+  height: 9px;
+}
+
+/* Anchors measured on the 1600x900 still: window edge x 1077, session rows x 290 y 336 */
+.note--b,
+.note--c {
+  left: calc(76% + 1.5rem);
+  right: 0;
+}
+
+.note--b {
+  top: 24%;
+}
+
+.note--c {
+  top: 58%;
+}
+
+.note--b::before,
+.note--c::before {
+  top: 0.65em;
+  right: calc(100% + 0.75rem);
+  width: calc(76cqw * 0.327 + 0.75rem);
+  height: 1px;
+}
+
+.note--b::after,
+.note--c::after {
+  top: calc(0.65em - 4px);
+  right: calc(100% + 1.5rem + 76cqw * 0.327);
+}
+
+.note--a {
+  top: calc(100% + 2.5rem);
+  left: calc(76% * 0.181 + 0.9rem);
+  width: 17rem;
+}
+
+.note--a::before {
+  left: -0.9rem;
+  bottom: calc(100% - 1.4em);
+  width: 1px;
+  height: calc(62.7cqh + 2.5rem + 1.4em);
+}
+
+.note--a::after {
+  left: calc(-0.9rem - 4px);
+  bottom: calc(100% + 2.5rem + 62.7cqh);
+}
+
+.plate__cap {
+  grid-area: 2 / 1 / 3 / 3;
+  justify-self: end;
+  min-height: 6.5rem;
+  margin-right: 24%;
+  padding-top: 0.75rem;
+}
+
+.plate__cap span {
+  margin-right: 0.75em;
+  padding: 0.15em 0.5em;
+  border: 1px solid var(--text);
+  color: var(--text);
+}
+
+/* 6. Score screen */
+.score__wrap {
+  padding: var(--section) var(--gutter);
+}
+
+.score__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.score__head .game-title {
+  margin-bottom: 1.25rem;
+}
+
+.score__big {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  font-family: var(--font-dot);
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.score__num {
+  font-size: clamp(5.25rem, 15vw, 14.5rem);
+  letter-spacing: -0.06em;
+}
+
+.score__grade {
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+}
+
+.scale {
+  position: relative;
+  height: 9.25rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  font-family: var(--font-mono);
+}
+
+.scale__track {
+  position: absolute;
+  inset: 2.5rem 0 auto;
+  height: 3rem;
+  background: radial-gradient(circle, #4d4d4d 1.5px, transparent 2px) 0 0 / 8px 8px;
+}
+
+.scale__range {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--a) * 1%);
+  width: calc((var(--b) - var(--a)) * 1%);
+  background:
+    radial-gradient(circle, var(--text) 2.5px, transparent 3px) 0 0 / 8px 8px,
+    var(--bg);
+}
+
+.scale__mark {
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  left: calc(var(--v) * 1%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+  outline: 4px solid var(--bg);
+}
+
+.scale__mark--mean {
+  width: 6px;
+  margin-left: -3px;
+  background: var(--red);
+}
+
+.scale__t {
+  position: absolute;
+  top: 6.4rem;
+  left: calc(var(--v) * 1%);
+  transform: translateX(-50%);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.scale__t small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.scale__t--start {
+  transform: none;
+}
+
+.scale__t--end {
+  transform: translateX(-100%);
+}
+
+.scale__t--mean {
+  top: 0;
+}
+
+.score__note {
+  color: var(--muted);
+}
+
+.score__low {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: var(--section);
+}
+
+.people {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+  max-width: 24rem;
+}
+
+.dots i {
+  aspect-ratio: 1;
+  border: 2px solid #6b6b6b;
+  border-radius: 50%;
+}
+
+.dots .on {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.people__article {
+  color: var(--muted);
+}
+
+.tests {
+  align-self: start;
+  padding: 1.5rem clamp(1.25rem, 2.5vw, 2rem) 1.75rem;
+  border: 1px solid var(--seam);
+}
+
+.tests__intro {
+  color: color-mix(in srgb, var(--green) 55%, var(--text));
+}
+
+.tests ul {
+  margin: 1rem 0;
+}
+
+.tests li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  padding: 0.5rem 0;
+  border-top: 1px dashed color-mix(in srgb, var(--green) 26%, transparent);
+  line-height: 1.45;
+}
+
+.tests li::before {
+  content: 'ok';
+  color: var(--text);
+}
+
+.tests__warn {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--tty));
+  color: var(--text);
+}
+
+/* 7. Limits and next */
+.limits__wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  padding: var(--section) var(--gutter);
+}
+
+.limits__col {
+  display: flex;
+  flex-direction: column;
+}
+
+.limits__col--next {
+  margin-top: clamp(0rem, 9vw, 8rem);
+}
+
+.limits__intro {
+  margin: 1.5rem 0 1rem;
+  color: var(--muted);
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  padding: 1rem 0;
+  border-top: 2px solid var(--text);
+  font-size: clamp(1.15rem, 1rem + 0.75vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.ledger li::before {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.ledger--x li::before {
+  content: '×';
+  color: var(--red);
+}
+
+.ledger--go li::before {
+  content: '>';
+}
+
+.limits__out {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* 8. Exit: the game's menu */
+.exit__prompt {
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter) 1.5rem;
+  background: var(--tty);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 0.8rem + 1.15vw, 1.75rem);
+}
+
+.exit__prompt .cursor {
+  margin-left: 0.15em;
+}
+
+.menu li {
+  border-top: 1px solid var(--line);
+}
+
+.menu__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: clamp(6rem, 12vw, 10.5rem);
+  padding: 1rem var(--gutter);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu__row:focus-visible {
+  outline-offset: -4px;
+}
+
+.menu__row--next {
+  grid-template-columns: 1fr clamp(9rem, 20vw, 18rem) auto;
+}
+
+.menu__t {
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: clamp(2rem, 0.9rem + 5vw, 5.5rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.menu__t small {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.menu__a {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  line-height: 1;
+}
+
+.menu img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+
+@media (hover: hover) {
+  .menu__row:hover {
+    background: var(--text);
+    color: #0a0a0a;
+  }
+
+  .menu__row:hover .label {
+    color: #0a0a0a;
+  }
+}
+

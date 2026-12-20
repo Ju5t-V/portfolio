@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PKR-UHF2W kart radio — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/radio.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <link rel="modulepreload" href="vendor/three@0.170.0/three.custom.min.js" />
+    <link rel="modulepreload" href="js/dots.js" />
+    <script type="module" src="js/radio.js"></script>
+  </head>
+  <body>
+    <header class="r-hero" id="s1">
+      <canvas class="r-hero__canvas" aria-hidden="true"></canvas>
+      <div class="scanlines"></div>
+      <div class="chrome">
+        <p class="chrome__tl label"><a href="index.html#work">← All work</a><br /><span class="ink">Work 01 / 08</span></p>
+        <p class="chrome__tr label"><span data-clock>Local --:--:--</span><br />2026 · in progress</p>
+      </div>
+      <div class="r-hero__copy">
+        <h1 class="sr-only">PKR-UHF2W kart radio</h1>
+        <p class="chip label"><span class="dot-red blink"></span> Experiment · not built yet</p>
+        <p class="r-hero__tag">
+          An open-source 0.5 W UHF FM radio for go-karting: a pocket handheld in the pits, a helmet harness in the kart.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="board" id="s2" aria-labelledby="board-title">
+        <div class="board__head">
+          <h2 id="board-title" class="label">Design figures</h2>
+          <p class="label">No boards built yet · figures from the design and its tests</p>
+        </div>
+        <ol class="board__rows">
+          <li class="cell">
+            <span class="cell__pos">P1</span>
+            <span class="cell__label label">Transmit power</span>
+            <span class="cell__value"><span data-to="0.5" data-dp="1">0.5</span><small>W</small></span>
+            <span class="cell__bar" aria-hidden="true"></span>
+          </li>
+          <li class="cell">
+            <span class="cell__pos">P2</span>
+            <span class="cell__label label">Band</span>
+            <span class="cell__value"><span data-to="430" data-from="400">430</span>–<span data-to="440" data-from="400">440</span><small>MHz</small></span>
+            <span class="cell__bar" aria-hidden="true"></span>
+          </li>
+          <li class="cell">
+            <span class="cell__pos">P3</span>
+            <span class="cell__label label">Link margin at 5 km · calculated</span>
+            <span class="cell__value"><span data-to="22.8" data-dp="1">22.8</span><small>dB</small></span>
+            <span class="cell__bar" aria-hidden="true"></span>
+          </li>
+          <li class="cell">
+            <span class="cell__pos">P4</span>
+            <span class="cell__label label">Firmware logic tests passing</span>
+            <span class="cell__value"><span data-to="43">43</span>/43</span>
+            <span class="cell__bar" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="stage" id="s3" aria-labelledby="stage-title">
+        <div class="stage__pin">
+          <iframe
+            class="stage__frame"
+            src="https://pkr-uhf2w.vercel.app/?embed"
+            title="Live 3D model of the PKR-UHF2W board, slowly orbiting while the parts lift off the board and settle back"
+            loading="lazy"
+            allowtransparency="true"
+            sandbox="allow-scripts allow-same-origin"
+          ></iframe>
+          <p class="stage__cap label">Live board · pkr-uhf2w.vercel.app · drag to turn</p>
+        </div>
+        <div class="stage__steps">
+          <h2 id="stage-title" class="sr-only">Problem and what I built</h2>
+          <article class="step">
+            <p class="step__k label">01 / Problem</p>
+            <p>
+              An open-source 0.5 W UHF FM radio for go-karting, built from the PKR-UHF2W Rev 2.4 spec sheet. In the pits it is a pocket handheld with a speaker and mic. Plug in the kart harness and it switches to helmet earpieces, a boom mic and a push-to-talk button on the steering wheel.
+            </p>
+            <p>It is in the design stage: no boards built yet, and it only transmits into a 50 Ω dummy load until I hold an amateur licence.</p>
+          </article>
+          <article class="step">
+            <p class="step__k label">02 / What I built · architecture</p>
+            <p>A v1 architecture: one board with a NiceRF SA818S-U module and a Seeed XIAO ESP32-C3, a header for GPS lap timing later, and a firmware event bus that a phone app and team features can subscribe to.</p>
+          </article>
+          <article class="step">
+            <p class="step__k label">03 / What I built · firmware</p>
+            <p>Firmware logic for when the radio may transmit, the battery and button ladder on one ADC pin, the 430–440 MHz band lock and the SA818 commands, with 43 tests that run on a PC and an ESP32-C3 build.</p>
+          </article>
+          <article class="step">
+            <p class="step__k label">04 / What I built · RF</p>
+            <p>RF calculations for the low-pass filter, the RF line impedance, the link budget and the button ladder.</p>
+          </article>
+          <article class="step">
+            <p class="step__k label">05 / What I built · website</p>
+            <p>A project website with an interactive 3D board: click a part to see its job and pins, follow a signal path, and watch the layout rule checks run on the placement data.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ptt" id="s4" aria-labelledby="ptt-title">
+        <div class="ptt__pin">
+          <p class="label">03 / Signal path</p>
+          <h2 id="ptt-title" class="r-title">How a press keys the radio</h2>
+          <div class="strip">
+            <div class="strip__track" aria-hidden="true"><span class="strip__fill"></span><span class="strip__head"></span></div>
+            <ol class="strip__nodes" aria-label="PKR-UHF2W push-to-talk path">
+              <li><span class="node" aria-hidden="true"></span><span class="node__n">01</span>Side or steering-wheel PTT pressed</li>
+              <li><span class="node" aria-hidden="true"></span><span class="node__n">02</span>Firmware checks the transmit permit</li>
+              <li><span class="node" aria-hidden="true"></span><span class="node__n">03</span>Permit line enables the Q3 gate</li>
+              <li><span class="node" aria-hidden="true"></span><span class="node__n">04</span>Q3 pulls the module PTT pin low</li>
+              <li><span class="node" aria-hidden="true"></span><span class="node__n">05</span>Module keys, H/L tied to GND</li>
+              <li><span class="node" aria-hidden="true"></span><span class="node__n">06</span>Release opens the gate, TX stops</li>
+            </ol>
+          </div>
+          <p class="ptt__note">
+            The permit can only refuse: a press that is too short, a button held since power-on, a channel outside the band, or a press that has run for 60 s. Releasing the button always unkeys the radio in hardware, so a firmware bug cannot leave it transmitting.
+          </p>
+          <p class="label">What one push-to-talk press does in the v1 design, from ADR 0001 and the firmware’s transmit permit.</p>
+        </div>
+      </section>
+
+      <section class="band" id="s5" aria-labelledby="band-title">
+        <div class="band__pin">
+          <div class="band__head">
+            <p class="label">04 / Band lock</p>
+            <h2 id="band-title" class="r-title">430–440 MHz, enforced in firmware</h2>
+          </div>
+          <div class="band__scope">
+            <canvas class="band__canvas" aria-hidden="true"></canvas>
+            <div class="band__readout" aria-hidden="true">
+              <span class="label">Tuned</span>
+              <span class="band__freq" data-freq>425.000</span>
+              <span class="label band__state" data-state>Permit refused · outside band</span>
+            </div>
+          </div>
+          <p class="band__note">
+            The firmware holds the 430–440 MHz band lock: a channel outside the band is one of the things the transmit permit refuses.
+          </p>
+        </div>
+      </section>
+
+      <section class="hard" id="s6" aria-labelledby="hard-title">
+        <p class="label">05 / Hard parts</p>
+        <h2 id="hard-title" class="r-title">Hard parts</h2>
+        <div class="hard__cards">
+          <article class="hcard">
+            <p class="hcard__k label">A / The spec sheet had traps</p>
+            <p>Its module could not reach 0.5 W and booted on high power, the headset jack had no switch to detect the harness, the battery protection was bypassed, and two chargers fed one cell. v1 grounds the module’s H/L pin and puts push-to-talk behind a transistor AND-gate, so the two most dangerous rules are wiring, not firmware promises.</p>
+          </article>
+          <article class="hcard">
+            <p class="hcard__k label">B / The RF calculations disagreed with the spec</p>
+            <p>Its 0.25 mm coplanar gap gives about 46.5 Ω on 1.6 mm FR-4, not 50 Ω, so v1 uses 0.35 mm. Its 5th-order low-pass filter falls short of the harmonic rejection the sheet claims, so v1 has a 7th-order footprint and fits 5 or 7 parts once the module’s harmonics are measured.</p>
+          </article>
+          <article class="hcard">
+            <p class="hcard__k label">C / No spare pins</p>
+            <p>With no I/O expander there are no spare pins. The battery reading and both channel buttons share one ADC pin, and the battery reading pauses while a button is held.</p>
+          </article>
+        </div>
+
+        <div class="status">
+          <p class="label">06 / Status</p>
+          <p class="status__text">
+            Requirements, architecture, firmware logic, RF calculations and the website are done. Next are the licence files, the KiCad schematic and layout, then two boards brought up and measured into a dummy load. The track test between the kart and the pits waits for the licence. The repository goes public with the licence files: CERN-OHL-S v2 for the hardware, GPL-3.0 for the firmware and CC BY-SA 4.0 for the docs.
+          </p>
+          <p class="status__links">
+            <a class="btn btn--red" href="https://pkr-uhf2w.vercel.app"><span class="dot-red"></span> Live site</a>
+            <a class="btn" href="index.html#work">← Back to work</a>
+          </p>
+        </div>
+
+        <a class="next" href="index.html#work">
+          <span class="label">Next · 02</span>
+          <span class="next__title">Coding Survival</span>
+          <img src="assets/coding-survival.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+          <span class="label">Back to the gallery →</span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>

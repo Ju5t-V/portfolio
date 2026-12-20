@@ -1,0 +1,609 @@
+/* Phone gallery, linked only at 760 px and below: one project per screen, native vertical scroll with CSS snap.
+   Heights use svh, which the browser's address bar never changes; the strip of the next card it uncovers is that card's blank number zone. */
+:root {
+  --text-label: 0.75rem;
+  /* How tall the screen is past a 667 px phone; type and the number zone grow with it so tall phones have no empty middle. */
+  --tall: clamp(0px, calc(100svh - 667px), 265px);
+  --zone: calc(84px + var(--tall) * 0.44);
+  --act: 48px;
+  --foot-gap: 16px;
+}
+
+.work {
+  padding: 0 var(--gutter);
+}
+
+.work__head {
+  margin: 0;
+  padding: var(--section) 0 1.25rem;
+}
+
+.grid {
+  display: block;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__hit {
+  position: static;
+}
+
+/* The whole card below the number is the main tap target; the Info button and its panel sit above it. */
+.card__hit::after {
+  content: '';
+  position: absolute;
+  inset: var(--zone) 0 0;
+}
+
+.card__hit:focus-visible {
+  outline: 0;
+}
+
+.card__hit:focus-visible::after {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+.card__index {
+  height: var(--zone);
+  margin: 0;
+  padding-top: calc(var(--zone) * 0.2);
+}
+
+.card__index,
+.track__now {
+  font-size: calc(var(--zone) * 0.72);
+  line-height: 0.85;
+}
+
+.card__index::after {
+  content: ' / 08';
+  font-size: 0.45em;
+  color: var(--muted);
+}
+
+.card__media,
+.card__live {
+  transform-origin: 0 0;
+}
+
+.card__media canvas {
+  object-fit: contain;
+}
+
+:is(.card--f, .card--g, .card--h) .card__media {
+  aspect-ratio: 4 / 3;
+}
+
+.card__hit .card__info {
+  position: static;
+  display: block;
+  padding: 1rem 0 0;
+  background: none;
+  opacity: 1;
+  transform: none;
+}
+
+.card__title,
+.card__tag {
+  display: block;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: min(8.2vw, calc(1.5rem + var(--tall) * 0.028));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.card__tag {
+  margin-top: 0.6rem;
+  font-size: calc(0.8125rem + var(--tall) * 0.01);
+  line-height: 1.5;
+}
+
+.card__meta {
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin: 0.75rem 0 var(--foot-gap);
+}
+
+.card__meta .label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--act);
+  padding-right: 7.5rem;
+}
+
+.card__status {
+  margin-right: -7.5rem;
+}
+
+.card__sep {
+  display: none;
+}
+
+.sig {
+  flex: 1 1 36px;
+  min-height: 0;
+  padding: 0.75rem 0 0.5rem;
+}
+
+.sig svg {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  max-height: 96px;
+}
+
+.sig__term {
+  font-size: calc(1.125rem + var(--tall) * 0.03);
+}
+
+/* Short phones: these cards have the tallest plates, so the signature takes only the space left over. */
+@media (max-height: 620px) {
+  :is(.card--f, .card--g, .card--h) .sig {
+    flex-basis: 0;
+    padding: 0;
+  }
+}
+
+.card__act,
+.card__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--act);
+  padding: 0 1rem;
+  border: 1px solid var(--text);
+  white-space: nowrap;
+}
+
+.card__act {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.card__act::after {
+  content: '→' / '';
+}
+
+.card__more {
+  position: absolute;
+  right: 0;
+  bottom: var(--foot-gap);
+  z-index: 2;
+  min-width: 6.5rem;
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.card__more::after {
+  content: '';
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--red), var(--red)) 50% 50% / 100% 1px no-repeat,
+    linear-gradient(var(--red), var(--red)) 50% 50% / 1px 100% no-repeat;
+}
+
+.is-info .card__more::after {
+  transform: rotate(45deg);
+}
+
+.card__more:active {
+  background: var(--line);
+}
+
+/* One line down to 320 px. */
+.foot__mail {
+  font-size: 6.6vw;
+}
+
+/* Info panel */
+.pinfo__c {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.65rem 0.55rem;
+  background: rgb(20 20 20 / 0.94);
+  color: #d4d4d4;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.42;
+}
+
+.pinfo__c::before,
+.pinfo__c::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 0 solid #ff514b;
+}
+
+.pinfo__c::before {
+  left: 0;
+  top: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.pinfo__c::after {
+  right: 0;
+  bottom: 0;
+  border-color: #8a8a8a;
+  border-width: 0 1px 1px 0;
+}
+
+.pinfo__stack,
+.pinfo__list {
+  list-style: none;
+}
+
+.pinfo__stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.3rem;
+}
+
+.pinfo__stack li {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid #3d3d3d;
+  color: #bdbdbd;
+}
+
+.pinfo__h {
+  margin: 0 0 0.25rem;
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: #ff514b;
+}
+
+.pinfo__list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.pinfo__list li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.pinfo__list li::before {
+  content: '–' / '';
+  position: absolute;
+  left: 0;
+  color: #6b6b6b;
+}
+
+.pinfo__top {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 0.5rem;
+}
+
+.pinfo__low {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  .hero,
+  .work__head,
+  .card {
+    scroll-snap-align: start;
+  }
+
+  .foot {
+    scroll-snap-align: end;
+  }
+
+  /* Every stop is one screen apart. A shorter title or contact screen lets an ordinary flick drag past the card next to it, which scroll-snap-stop can't catch: browsers measure it from where the finger lifts. */
+  .work__head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100svh;
+    padding: 1.25rem 0 1.75rem;
+    border: 0;
+  }
+
+  .work__head .work__count {
+    display: block;
+    order: 1;
+    align-self: center;
+    margin: auto 0;
+    font-size: min(68vw, 44svh);
+    line-height: 0.8;
+  }
+
+  .work__title {
+    order: 2;
+  }
+
+  .work__hint {
+    order: 3;
+  }
+
+  .foot {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-top: 1.25rem;
+  }
+
+  .foot__title {
+    margin-top: auto;
+  }
+
+  .foot__row {
+    margin-top: 0;
+    padding-top: var(--section);
+  }
+
+  /* The hero is one swipe long and the section slides up over it, so the page never rests on the hero's blank white-out. */
+  .hero {
+    height: 200svh;
+  }
+
+  .work {
+    display: flex;
+    flex-direction: column;
+    margin-top: -100svh;
+    overflow: clip;
+  }
+
+  .track {
+    order: 1;
+  }
+
+  .grid {
+    order: 2;
+  }
+
+  .grid > .card {
+    min-height: 100svh;
+  }
+
+  .work__gl {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    /* 100 px spare above and below (PHONE_PAD in gallery.js) covers what a fast fling moves between frames. */
+    height: calc(100vh + 200px);
+    height: calc(100lvh + 200px);
+  }
+
+  .is-phone .card__index {
+    visibility: hidden;
+  }
+
+  /* Tall phones have room for a taller plate. The WebGL plate fits its picture to the width and runs the picture's own edge colour into the extra height. */
+  @media (min-height: 760px) {
+    .is-phone .card__media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* Number strip and progress rail: stuck to the screen while the cards pass under them. */
+  .is-phone .track {
+    display: block;
+    flex: none;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 100svh;
+    margin: 0 calc(-1 * var(--gutter)) -100svh;
+    pointer-events: none;
+  }
+
+  .track::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--zone);
+    background: var(--bg);
+  }
+
+  .track__now {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(var(--zone) * 0.2);
+  }
+
+  .track__copy {
+    position: absolute;
+    right: calc(var(--gutter) + 0.5rem);
+    top: calc(var(--zone) * 0.2);
+    max-width: 38%;
+    text-align: right;
+    visibility: hidden;
+  }
+
+  .work:has(.is-info) .track__copy {
+    visibility: visible;
+  }
+
+  .track__tag {
+    display: none;
+  }
+
+  .track__bar {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    right: 0;
+    width: var(--gutter);
+    height: auto;
+    flex-direction: column;
+  }
+
+  .track__bar::before,
+  .track__bar b {
+    left: calc(50% - 0.5px);
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+    transform-origin: 50% 0;
+  }
+
+  .track__bar i {
+    width: 7px;
+    height: 7px;
+  }
+
+  /* Text follows the plate in and leaves ahead of it. */
+  .is-phone :is(.card__info, .card__meta, .card__more) {
+    transition:
+      opacity 0.35s var(--ease-out) 0.06s,
+      transform 0.35s var(--ease-out) 0.06s;
+  }
+
+  .is-phone .card:not(.is-focus) :is(.card__info, .card__meta, .card__more) {
+    opacity: 0;
+    transform: translateY(10px);
+    transition-duration: 0.12s;
+    transition-delay: 0s;
+  }
+
+  :is(.card__info, .sig, .card__status) {
+    transition: opacity 0.2s var(--ease-out);
+  }
+
+  .card.is-info :is(.card__info, .sig, .card__status) {
+    opacity: 0;
+    transition: opacity 0.12s var(--ease-out);
+  }
+
+  .card__more::after {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .pinfo {
+    position: absolute;
+    inset: var(--zone) 0 calc(var(--act) + var(--foot-gap) + 0.75rem);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s 0.16s;
+  }
+
+  .is-info .pinfo {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .pinfo__top {
+    flex: none;
+  }
+
+  /* The plate eases back into this gap: up to 0.8 of its width, less when the copy needs the room. */
+  .pinfo__slot {
+    flex: 1 9999 11rem;
+    min-height: 5rem;
+    max-height: 18rem;
+    margin: 2.1rem 0 1.5rem;
+  }
+
+  .pinfo__low {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .pinfo__low .pinfo__c:first-child:not(:last-child) {
+    margin-right: 1.25rem;
+  }
+
+  .pinfo__svg {
+    position: absolute;
+    left: 0;
+    top: calc(-1 * var(--zone));
+    width: 100%;
+    height: 100svh;
+    overflow: visible;
+  }
+
+  .pinfo__c {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.14s var(--ease-in-out);
+  }
+
+  .is-info .pinfo__c {
+    clip-path: inset(0);
+    transition: clip-path 0.3s var(--ease-out) var(--d);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid > .card {
+    padding-bottom: 3rem;
+  }
+
+  .card__index {
+    height: auto;
+    padding-bottom: 1rem;
+  }
+
+  .card__hit::after {
+    inset: 0 0 auto;
+    height: 60%;
+  }
+
+  .card__more {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .card__meta .label {
+    padding-right: 0;
+  }
+
+  .card__status {
+    margin-right: 0;
+  }
+
+  .pinfo {
+    display: none;
+    margin-top: 0.75rem;
+  }
+
+  .is-info .pinfo {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .pinfo :is(.pinfo__slot, .pinfo__svg) {
+    display: none;
+  }
+}

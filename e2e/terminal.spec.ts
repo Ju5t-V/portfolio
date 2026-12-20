@@ -5,7 +5,7 @@ import { projects } from '../src/content/projects'
 test('slash opens the terminal and runs help and projects', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/about')
   const opener = page.getByRole('link', { name: 'Pit Wall' })
   await expect(
     page.getByRole('button', { name: 'Open terminal' }),
@@ -35,7 +35,7 @@ test('slash opens the terminal and runs help and projects', async ({
   await command.fill('open does-not-exist')
   await command.press('Enter')
   await expect(output).toContainText(/unknown project.*does-not-exist/i)
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/about')
 
   await page.keyboard.press('Escape')
   await expect(terminal).toBeHidden()
@@ -46,7 +46,7 @@ test('backtick opens the terminal and open navigates to a case study', async ({
   page,
 }) => {
   const [project] = projects
-  await page.goto('/')
+  await page.goto('/about')
   await expect(
     page.getByRole('button', { name: 'Open terminal' }),
   ).toHaveAttribute('data-ready', 'true')
@@ -68,7 +68,7 @@ test('backtick opens the terminal and open navigates to a case study', async ({
 test('the terminal traps focus and Escape restores focus to its button', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/about')
   const opener = page.getByRole('button', { name: 'Open terminal' })
   await opener.click()
 
@@ -90,7 +90,7 @@ test('the terminal traps focus and Escape restores focus to its button', async (
 test('the page has no axe violations with the terminal open', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/about')
   await page.getByRole('button', { name: 'Open terminal' }).click()
   const terminal = page.getByRole('dialog', { name: 'Terminal' })
   const command = terminal.getByRole('textbox', { name: 'Terminal command' })

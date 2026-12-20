@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { PersonJsonLd } from '@/components/seo/JsonLd'
 import { TerminalTrigger } from '@/components/terminal/TerminalTrigger'
 import { SiteNav } from '@/components/ui/SiteNav'
@@ -37,9 +36,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <div className="wall-frame">
           <div className="wall-grid">
             <header className="site-bar">
-              <Link className="site-name" href="/">
+              <a className="site-name" href="/">
                 Pit Wall
-              </Link>
+              </a>
               <SiteNav
                 githubUrl={
                   profile.socials.find(({ id }) => id === 'github')?.url

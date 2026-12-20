@@ -5,11 +5,11 @@ import backtest from '../src/content/xauusd-backtest.json'
 const url = '/work/xauusd-breakout-systems'
 const last = backtest.curve.at(-1)!
 
-test('the XAUUSD home card and hero show the backtest report still, not No signal', async ({
+test('the XAUUSD about card and hero show the backtest report still, not No signal', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
+  await page.goto('/about')
   await page.locator(`.home-work-list a[href="${url}"]`).hover()
   const card = page.locator('.home-board .home-media img[src*="backtest-report"]')
   await expect(card).toHaveCount(1)

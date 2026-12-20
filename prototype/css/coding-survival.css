@@ -1,0 +1,451 @@
+/* Same widths as Plex Mono, so nothing rewraps when the web font lands */
+@font-face {
+  font-family: 'Plex Mono Fallback';
+  src: local('Courier New');
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+.cs {
+  --font-mono: 'IBM Plex Mono', 'Plex Mono Fallback', monospace;
+  --green: #39ff88;
+  --tty: #050505;
+  --seam: #262626;
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  --text-label: 0.8125rem;
+  font-size: var(--text-body);
+}
+
+:where(.cs main) :where(p, figure, dl, dd, ul, ol) {
+  margin: 0;
+}
+
+:where(.cs main) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+:where(.cs main section) {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:where(.cs main) :where(img) {
+  display: block;
+}
+
+.cs code {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+}
+
+/* Dark scenes are the game (Doto); light scenes are paper (Archivo) */
+.game-title,
+.paper-title {
+  margin: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+  font-weight: 900;
+}
+
+.game-title {
+  font-family: var(--font-dot);
+  font-size: clamp(2rem, 1.3rem + 2.9vw, 4rem);
+  line-height: 0.95;
+}
+
+.paper-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 0.8rem + 10vw, 9.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  text-indent: -0.04em;
+}
+
+/* The terminal line that opens every scene, with session progress */
+.line {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem var(--gutter);
+  border-block: 1px solid var(--seam);
+  background: var(--tty);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.line span::before {
+  content: '> ';
+}
+
+.line__bar {
+  width: 108px;
+  height: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--green) calc(var(--n) * 14px),
+    color-mix(in srgb, var(--green) 24%, var(--tty)) 0
+  );
+  mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 14px);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+  background: var(--green);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0 var(--gutter);
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .top a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+/* 1. Boot */
+.boot {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 3rem);
+}
+
+.boot__fig {
+  position: relative;
+  flex: 1 1 auto;
+  height: 42svh;
+  min-height: 20rem;
+}
+
+.boot__fig img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.figtag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.4rem var(--gutter) 0.4rem 0.8rem;
+  background: var(--tty);
+  color: var(--text);
+}
+
+/* Doto is 0.6em per glyph: 15 glyphs fill the line */
+.boot__title {
+  margin: 0;
+  padding: 0.12em var(--gutter) 0;
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: calc((100vw - 2 * var(--gutter) - 1.25rem) / 9);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.boot__foot {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: 1.25rem var(--gutter) 2rem;
+}
+
+.boot__pitch {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.boot__tag {
+  max-width: 32ch;
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.play {
+  min-height: 2.75rem;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.bios {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.bios div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+}
+
+.bios dt {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+
+.bios dt::after {
+  content: '';
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted #4a4a4a;
+}
+
+.bios dd {
+  text-align: right;
+}
+
+/* 2. Problem: the game's notepad standing on its checkerboard floor */
+.problem {
+  --bg: #dcdcd8;
+  overflow: hidden;
+}
+
+.floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  overflow: hidden;
+  perspective: 420px;
+  perspective-origin: 50% 0;
+  mask: linear-gradient(transparent, #000 45%);
+}
+
+.floor::before {
+  content: '';
+  position: absolute;
+  inset: 0 -60% -60%;
+  background: conic-gradient(#8d8d86 25%, #cfcfc9 0 50%, #8d8d86 0 75%, #cfcfc9 0) 0 0 / 120px 120px;
+  transform: rotateX(58deg);
+  transform-origin: 50% 0;
+}
+
+.problem__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0 1.5rem;
+  padding: var(--section) var(--gutter) calc(var(--section) * 1.1);
+}
+
+.problem__grid .paper-title {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.pad {
+  align-self: start;
+  padding-bottom: 0.9rem;
+  background: #f4f4f2;
+  color: #111;
+  box-shadow: 0.75rem 0.75rem 0 rgb(0 0 0 / 0.22);
+}
+
+.pad--main {
+  grid-column: 1 / 8;
+}
+
+.pad--side {
+  grid-column: 8 / 13;
+  margin-top: clamp(3rem, 9vw, 8rem);
+}
+
+.pad__bar {
+  position: relative;
+  margin: 0 1rem;
+  padding: 0.6rem 0 0.5rem;
+  border-bottom: 3px solid #5a5a5a;
+  font-size: 1.125rem;
+}
+
+/* The notepad window's red close cross */
+.pad__bar::after {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  right: 0.15rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  background:
+    linear-gradient(45deg, transparent 46%, #b42324 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #b42324 46% 54%, transparent 54%);
+}
+
+.pad__body {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  margin: 0 1rem;
+  padding: 1.25rem 2rem 1.75rem 0;
+  border-bottom: 3px solid #5a5a5a;
+}
+
+.pad__body::after {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  width: 7px;
+  height: 46%;
+  border: 1px solid #a5a5a0;
+  background: #fff;
+}
+
+.pad__lead {
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+  line-height: 1.35;
+}
+
+/* 3. The run: one terminal and one step panel sharing four rows */
+.run__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-rows: repeat(4, auto);
+}
+
+.run__tty,
+.run__steps {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+}
+
+.tty {
+  background: var(--tty);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.run__tty {
+  border-right: 1px solid var(--seam);
+}
+
+.run__tty .tty,
+.run__intro,
+.stepgroup {
+  padding: 2.25rem var(--gutter);
+}
+
+.run__tty .tty + .tty,
+.stepgroup {
+  border-top: 1px solid var(--seam);
+}
+
+.tty__name {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tty__in::before {
+  content: '> ';
+}
+
+.tty__in--big {
+  font-size: clamp(1.25rem, 0.65rem + 1vw, 1.75rem);
+  line-height: 1.3;
+}
+
+.tty__in--idle {
+  margin-top: 1.5rem;
+}
+
+.tty__out {
+  margin-top: 0.6rem;
+  color: color-mix(in srgb, var(--green) 55%, var(--text));
+}
+
+.tty__out li::before {
+  content: '- ';
+}
+
+.run__intro {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.run__intro p {
+  max-width: 58ch;
+}
+
+.stepgroup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 1rem 2.5rem;
+}
+
+.stepgroup__h {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.steps b {
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.steps .is-threat {
+  color: var(--red);
+}
+

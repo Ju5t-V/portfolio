@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-test('the home card shows the import results still, not No signal', async ({
+test('the about card shows the import results still, not No signal', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
+  await page.goto('/about')
   await page
     .locator('.home-work-list a[href="/work/csv-import-engine"]')
     .hover()

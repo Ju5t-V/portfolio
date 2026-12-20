@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'DNF — Voon Shao Zhe',
@@ -30,9 +29,9 @@ export default function NotFound() {
         was never run.
       </p>
       <div>
-        <Link className="ui-button" data-variant="primary" href="/">
+        <a className="ui-button" data-variant="primary" href="/">
           Back to the pits
-        </Link>
+        </a>
       </div>
     </section>
   )

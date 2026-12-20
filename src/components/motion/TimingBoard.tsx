@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { memo, useRef, useState, type ReactNode } from 'react'
 import { LightStrip } from '@/components/ui/LightStrip'
+import { isRebuilt } from '@/lib/rebuild'
 import { animateResultMetrics } from './CountUpAnimation'
 import { fullMotion } from './media'
 import { useMotion, type MotionRuntime } from './useMotion'
@@ -29,6 +30,9 @@ const TimingRow = memo(function TimingRow({
   onFocusChange,
   onHoverChange,
 }: RowProps) {
+  const href = `/work/${slug}`
+  const RowLink = isRebuilt(href) ? 'a' : Link
+
   return (
     <li
       onPointerEnter={(event) => {
@@ -41,15 +45,15 @@ const TimingRow = memo(function TimingRow({
       }}
       onPointerLeave={() => onHoverChange(null)}
     >
-      <Link
+      <RowLink
         className="ui-project-row home-work-link"
-        href={`/work/${slug}`}
+        href={href}
         onFocus={() => onFocusChange(index)}
         onBlur={() => onFocusChange(null)}
       >
         <LightStrip active={active} />
         {body}
-      </Link>
+      </RowLink>
     </li>
   )
 })

@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone motion prototype (plain ES modules, no build step).
+    "prototype/**",
+    "public/rebuild/**",
+    // Git-ignored PM notes and scratch scripts.
+    ".pm/**",
   ]),
 ]);
 

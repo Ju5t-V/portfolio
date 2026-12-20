@@ -1,11 +1,9 @@
 import { expect, test } from '@playwright/test'
 
 for (const slug of [
-  'coding-survival',
   'csv-import-engine',
   'xauusd-breakout-systems',
   'ag03mk2-deck-toggle',
-  'pkr-uhf2w-radio',
   'onebar-gold-ea',
   'crypto-momentum',
   'qqq-opening-range-breakout',

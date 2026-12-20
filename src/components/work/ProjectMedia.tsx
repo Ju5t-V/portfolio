@@ -28,6 +28,7 @@ function renderMedia(media: Project['media'][number], eager: boolean) {
         src={media.src}
         title={media.alt}
         loading={eager ? 'eager' : 'lazy'}
+        sandbox="allow-scripts allow-same-origin"
       />
     )
   }

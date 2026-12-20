@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coding Survival — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/arcade.css" />
+    <link rel="stylesheet" href="css/coding-survival.css" />
+    <link rel="stylesheet" href="css/coding-survival-results.css" />
+    <link rel="stylesheet" href="css/coding-survival-small.css" />
+    <link rel="stylesheet" href="css/coding-survival-motion.css" />
+    <noscript><style>[data-play] { display: none !important; }</style></noscript>
+    <script type="module" blocking="render" src="js/coding-survival-boot.js"></script>
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/coding-survival.js"></script>
+  </head>
+  <body class="cs">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 02 / 08</span>
+    </header>
+
+    <main>
+      <section class="boot" id="s1" data-scene="boot" aria-labelledby="boot-title">
+        <figure class="boot__fig">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/coding-survival/question-terminal-phone.webp" />
+            <img
+              src="assets/coding-survival/question-terminal.webp"
+              alt="A generated C question with constraints, a hint and starter code in the in-game notepad, beside the command terminal."
+              width="1600"
+              height="900"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption class="figtag label">Fig. 01</figcaption>
+        </figure>
+        <p class="line"><span>01 / Boot</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <h1 class="boot__title" id="boot-title">Coding Survival</h1>
+        <div class="boot__foot">
+          <div class="boot__pitch">
+            <p class="boot__tag">Answer C programming questions in an in-game terminal to survive skeleton attacks.</p>
+            <button class="btn btn--red play" type="button" data-play aria-haspopup="dialog">
+              <span class="dot-red"></span> Play the demo
+            </button>
+          </div>
+          <dl class="bios">
+            <div><dt>Status</dt><dd>Shipped</dd></div>
+            <div><dt>Period</dt><dd>2025–early 2026</dd></div>
+            <div><dt>Role</dt><dd>UTHM final year project</dd></div>
+            <div><dt>Stack</dt><dd>Unreal Engine 5, Blueprints, Gemini API, VaRest</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="problem light" id="s2" data-scene="problem" aria-labelledby="problem-title">
+        <p class="line"><span>02 / Problem</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="problem__grid">
+          <h2 class="paper-title" id="problem-title">Problem</h2>
+          <div class="pad pad--main">
+            <p class="pad__bar">Notepad</p>
+            <div class="pad__body">
+              <p class="pad__lead">
+                Practice platforms such as LeetCode and HackerRank give you fixed problem sets that do not adapt, and the project’s AITCS article says this lowers motivation and engagement over time.
+              </p>
+              <p>
+                To make practice more motivating, I built a single-player desktop survival game in Unreal Engine 5 where your C programming answers affect whether you survive.
+              </p>
+            </div>
+          </div>
+          <div class="pad pad--side">
+            <p class="pad__bar">Notepad</p>
+            <div class="pad__body">
+              <p>
+                The players I had in mind are aged 16 to 25, from beginner to intermediate. The questions are basic C topics such as data structures and pointers.
+              </p>
+              <p>
+                I followed the Game Development Life Cycle, and before building anything I interviewed a subject matter expert on AI to check that the idea was feasible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="hold"><div class="hold">
+      <section class="run" id="s3" data-scene="run" aria-labelledby="run-title">
+        <p class="line"><span>03 / The run</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="run__grid">
+          <div class="run__tty" role="group" aria-label="Command terminal">
+            <div class="tty">
+              <p class="tty__name">Command Terminal</p>
+              <p class="tty__in">help</p>
+              <ul class="tty__out">
+                <li>generateQuestion n</li>
+                <li>openQuestion n</li>
+                <li>submitAnswer n</li>
+                <li>help</li>
+                <li>close</li>
+              </ul>
+            </div>
+            <div class="tty" data-cmd="generateQuestion">
+              <p class="tty__in tty__in--big">generateQuestion n</p>
+              <p class="tty__out">Requesting Question<br />QuestionGenerated</p>
+            </div>
+            <div class="tty" data-cmd="openQuestion">
+              <p class="tty__in tty__in--big">openQuestion n</p>
+              <p class="tty__out">Opening Question…</p>
+            </div>
+            <div class="tty" data-cmd="submitAnswer">
+              <p class="tty__in tty__in--big">submitAnswer n</p>
+              <p class="tty__out">Answer Submitted</p>
+              <p class="tty__in tty__in--idle" aria-hidden="true"><span class="cursor"></span></p>
+            </div>
+          </div>
+
+          <div class="run__steps">
+            <div class="run__intro">
+              <h2 class="game-title" id="run-title">How the AI pipeline works</h2>
+              <p>
+                The game logic is written in Unreal Engine Blueprints. The AI pipeline asks the Gemini API to write a C question and later to grade your answer.
+              </p>
+            </div>
+            <article class="stepgroup" data-cmd="generateQuestion">
+              <h3 class="stepgroup__h">Generate</h3>
+              <ol class="steps" start="1">
+                <li><b>01</b>Player types generateQuestion n</li>
+                <li><b>02</b>VaRest sends an HTTP request</li>
+                <li><b>03</b>Gemini API generates a C question</li>
+              </ol>
+              <p>
+                You type <code>generateQuestion n</code> in the terminal. The game sends an HTTP request through VaRest, a plugin that lets Blueprints make web calls. The Gemini API answers with a C question, and the terminal reports that it was generated.
+              </p>
+            </article>
+            <article class="stepgroup" data-cmd="openQuestion">
+              <h3 class="stepgroup__h">Open</h3>
+              <ol class="steps" start="4">
+                <li><b>04</b>openQuestion n: notepad, autosaves</li>
+              </ol>
+              <p>
+                Then <code>openQuestion n</code> opens it in the notepad. Each generated question carries constraints, a hint, starter code and a <code>main</code> function with test cases that checks itself.
+              </p>
+            </article>
+            <article class="stepgroup" data-cmd="submitAnswer">
+              <h3 class="stepgroup__h">Submit</h3>
+              <ol class="steps" start="5">
+                <li><b>05</b>Player types submitAnswer n</li>
+                <li><b>06</b>Gemini grades the answer</li>
+                <li><b>07</b>Score</li>
+                <li class="is-threat"><b>08</b>Skeletons spawn, score-based damage</li>
+                <li><b>09</b>Session and per-question save files</li>
+                <li><b>10</b>Review page of submitted answers</li>
+              </ol>
+              <p>
+                When you type <code>submitAnswer n</code>, the answer goes to Gemini for grading. The score decides what happens next.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      </div></div>
+
+      <section class="attack" id="s4" data-scene="attack" aria-labelledby="attack-title">
+        <p class="line"><span>04 / Under attack</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <figure class="attack__fig">
+          <video
+            class="attack__clip"
+            aria-label="Skeletons close in on the player and a hit drops health from 100 to 90"
+            poster="assets/coding-survival/skeleton-attack-poster.webp"
+            width="960"
+            height="540"
+            controls
+            muted
+            playsinline
+            loop
+            preload="none"
+          >
+            <source src="assets/coding-survival/skeleton-attack.mp4" type="video/mp4" />
+            <source src="assets/coding-survival/skeleton-attack.webm" type="video/webm" />
+          </video>
+          <button class="clipbtn" type="button" hidden></button>
+          <figcaption class="label">A short silent loop of the skeleton attack from the gameplay video.</figcaption>
+        </figure>
+        <div class="attack__hud">
+          <div class="hp">
+            <p class="hp__label">Health</p>
+            <p class="hp__value">100 <span class="hp__arrow" aria-hidden="true">→</span><span class="sr-only">to</span> <span class="hp__now">90</span></p>
+            <div class="hp__bar" aria-hidden="true"></div>
+          </div>
+          <div class="attack__copy">
+            <h2 class="game-title" id="attack-title">Under attack</h2>
+            <p class="attack__lead">Skeletons close in, and a hit drops the player’s health from 100 to 90.</p>
+            <p>Skeletons spawn after grading, with damage based on the score. Correct answers keep your defences up, errors raise the threat.</p>
+            <p class="attack__credit">Props such as the computer and the monster come from Fab.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="review light" id="s5" data-scene="review" aria-labelledby="review-title">
+        <p class="line"><span>05 / Review</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="review__wrap">
+          <h2 class="paper-title" id="review-title">Review</h2>
+          <figure class="plate">
+            <div class="plate__stage">
+              <img
+                src="assets/coding-survival/review-page.webp"
+                alt="The review page with Session 4_1 open, showing a saved question and the submitted C answer."
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <i class="pin pin--a" aria-hidden="true">A</i>
+              <i class="pin pin--b" aria-hidden="true">B</i>
+              <i class="pin pin--c" aria-hidden="true">C</i>
+            </div>
+            <ol class="plate__notes">
+              <li class="note note--a"><b class="label">A / Save files</b>Saves are kept per session and per question.</li>
+              <li class="note note--b"><b class="label">B / Session 4_1</b>A saved question.</li>
+              <li class="note note--c"><b class="label">C / Answer</b>Your submitted answers appear on the review page.</li>
+            </ol>
+            <figcaption class="plate__cap label"><span>Fig. 02</span> The review page</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="score" id="s6" data-scene="score" aria-labelledby="score-title">
+        <p class="line"><span>06 / Score screen</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="score__wrap">
+          <div class="score__head">
+            <div>
+              <h2 class="game-title" id="score-title">Testing and results</h2>
+              <p>
+                I ran a System Usability Scale evaluation with 30 programmers and computer science students. The mean score was 77.67, above the industry benchmark of 68, and it lands in the B+ category.
+              </p>
+            </div>
+            <p class="score__big"><span class="score__num">77.67</span><span class="score__grade">B+</span></p>
+          </div>
+
+          <div
+            class="scale"
+            role="img"
+            aria-label="Scale from 0 to 100. Scores ranged from 45 to 100. The industry benchmark is 68 and the mean score is 77.67."
+          >
+            <div class="scale__track">
+              <i class="scale__range" data-from="45" data-to="100" style="--a: 45; --b: 100"></i>
+              <i class="scale__mark scale__mark--bench" data-v="68" style="--v: 68"></i>
+              <i class="scale__mark scale__mark--mean" data-v="77.67" style="--v: 77.67"></i>
+            </div>
+            <span class="scale__t scale__t--mean" style="--v: 77.67">Mean 77.67</span>
+            <span class="scale__t scale__t--start" style="--v: 0">0</span>
+            <span class="scale__t" style="--v: 45">45</span>
+            <span class="scale__t" style="--v: 68">68<small>Benchmark</small></span>
+            <span class="scale__t scale__t--end" style="--v: 100">100</span>
+          </div>
+          <p class="score__note">The standard deviation was 14.21 and scores ranged from 45 to 100.</p>
+
+          <div class="score__low">
+            <div class="people">
+              <div class="dots" role="img" aria-label="30 dots, one per participant, 24 of them filled.">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <p>Of the 30 participants, 24 rated it at or above the acceptable threshold.</p>
+              <p class="people__article">The project also produced a final year report and a journal article written for AITCS.</p>
+            </div>
+            <div class="tty tests">
+              <h3 class="tty__name">Alpha tests</h3>
+              <p class="tests__intro">These features all behaved as expected:</p>
+              <ul>
+                <li>Ray-trace detection of the player, which pops up the interface</li>
+                <li>The terminal, with its history and command processing</li>
+                <li>The Gemini call for question generation and submission</li>
+                <li>Opening and closing the notepad</li>
+                <li>Saving on close, with session and per-question files</li>
+                <li>Skeleton spawning after grading, with score-based damage</li>
+                <li>The review page</li>
+              </ul>
+              <p class="tests__warn">
+                The one caveat is that the Gemini call depends on internet speed, and the game needs a connection to reach the API.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="limits light" id="s7" data-scene="limits" aria-labelledby="limits-title">
+        <p class="line"><span>07 / Limits and next</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="limits__wrap">
+          <h2 class="sr-only" id="limits-title">Limits and next</h2>
+          <div class="limits__col">
+            <h3 class="paper-title">Limits</h3>
+            <p class="limits__intro">The article lists three limits, and they are mine too:</p>
+            <ul class="ledger ledger--x">
+              <li>API usage has a cost.</li>
+              <li>Each API call is stateless, so the game cannot calibrate difficulty across sessions.</li>
+              <li>It supports only C, with a limited range of topics.</li>
+            </ul>
+            <p class="limits__out">
+              Difficulty selection, multiplayer, leaderboards and advanced enemy AI were out of scope for this version.
+            </p>
+          </div>
+          <div class="limits__col limits__col--next">
+            <h3 class="paper-title">Next</h3>
+            <p class="limits__intro">The next steps are:</p>
+            <ul class="ledger ledger--go">
+              <li>Let learners choose the topic</li>
+              <li>Support more programming languages</li>
+              <li>Calibrate difficulty from earlier sessions</li>
+              <li>Improve the notepad</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="exit" id="s8" data-scene="exit" aria-labelledby="exit-title">
+        <p class="line"><span>08 / Exit</span><i class="line__bar" style="--n: 8" aria-hidden="true"></i></p>
+        <div class="exit__wrap">
+          <div class="exit__prompt">
+            <h2 class="sr-only" id="exit-title">Exit</h2>
+            <p class="tty__in" aria-hidden="true">close<span class="cursor"></span></p>
+          </div>
+          <ul class="menu">
+            <li>
+              <button class="menu__row" type="button" data-play aria-haspopup="dialog">
+                <span class="menu__t">Play the demo</span><span class="menu__a" aria-hidden="true">▶</span>
+              </button>
+            </li>
+            <li>
+              <a class="menu__row" href="index.html#work">
+                <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__row menu__row--next" href="/work/csv-import-engine">
+                <span class="menu__t"><small class="label">Next · 03</small>CSV Import Engine</span>
+                <img src="assets/csv-import-engine.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+                <span class="menu__a" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="arcade" aria-labelledby="arcade-title">
+      <div class="arcade__panel">
+        <div class="arcade__bar">
+          <p id="arcade-title" class="label">02 / Coding Survival · concept demo</p>
+          <button class="arcade__close label" type="button" data-close>Close <kbd>Esc</kbd></button>
+        </div>
+        <div class="arcade__body">
+          <div class="arcade__stage">
+            <canvas class="arcade__screen" width="192" height="108" role="img" aria-label="Game scene: a programmer at a desk, skeletons walking in from a doorway on the right, a countdown and a threat meter."></canvas>
+            <p class="arcade__note">
+              Concept demo. The real game is built in Unreal Engine 5, and Gemini writes and grades the questions.
+            </p>
+          </div>
+          <section class="term" aria-label="In-game terminal">
+            <div class="scanlines"></div>
+            <p class="term__status">
+              <span>Score <b data-score>0000</b></span><span>Threat <b data-threat>0</b>/5</span><span>T-<b data-time>60</b></span>
+            </p>
+            <p class="term__cmd"><span data-cmd></span><span class="term__cursor" aria-hidden="true"></span></p>
+            <p class="term__topic" data-topic></p>
+            <pre class="term__code"><code data-code></code></pre>
+            <div class="term__answers" role="group" aria-label="Answers: press 1, 2 or 3">
+              <button type="button" data-answer="0" aria-disabled="true"><kbd>1</kbd><span>…</span></button>
+              <button type="button" data-answer="1" aria-disabled="true"><kbd>2</kbd><span>…</span></button>
+              <button type="button" data-answer="2" aria-disabled="true"><kbd>3</kbd><span>…</span></button>
+            </div>
+            <button class="term__again" type="button" data-restart hidden><kbd>R</kbd> Play again</button>
+            <p class="term__log" data-log aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

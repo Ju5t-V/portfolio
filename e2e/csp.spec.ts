@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test'
+import { isRebuilt } from '../src/lib/rebuild'
 
-for (const path of ['/', '/work/coding-survival', '/work/pkr-uhf2w-radio']) {
+for (const path of [
+  '/',
+  '/about',
+  '/work/coding-survival',
+  '/work/pkr-uhf2w-radio',
+  '/work/csv-import-engine',
+]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []
     page.on('console', (msg) => {
@@ -18,11 +25,32 @@ for (const path of ['/', '/work/coding-survival', '/work/pkr-uhf2w-radio']) {
       )
     })
     const res = await page.goto(path)
-    expect(res?.headers()['content-security-policy']).toContain(
-      "frame-ancestors 'none'",
+    const csp = res?.headers()['content-security-policy']
+    expect(csp).toContain("frame-ancestors 'none'")
+    expect(csp).toContain(
+      isRebuilt(path)
+        ? "script-src 'self';"
+        : "script-src 'self' 'unsafe-inline';",
     )
     expect(res?.headers()['cross-origin-opener-policy']).toBe('same-origin')
+    expect(res?.headers()['permissions-policy']).not.toContain(
+      'interest-cohort',
+    )
+    expect(res?.headers()).not.toHaveProperty('x-powered-by')
     await page.waitForLoadState('networkidle')
     expect(problems).toEqual([])
+  })
+}
+
+for (const path of ['/', '/work/pkr-uhf2w-radio']) {
+  test(`the radio embed on ${path} cannot navigate or open windows`, async ({
+    page,
+  }) => {
+    await page.goto(path)
+    await page.mouse.wheel(0, 200)
+    await expect(page.locator('iframe').first()).toHaveAttribute(
+      'sandbox',
+      'allow-scripts allow-same-origin',
+    )
   })
 }

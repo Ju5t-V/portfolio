@@ -1,123 +1,351 @@
-import { expect, test } from '@playwright/test'
-import { lab } from '../src/content/lab'
+import { expect, test, type Page } from '@playwright/test'
 import { profile } from '../src/content/profile'
 import { projects } from '../src/content/projects'
-import { timeline } from '../src/content/timeline'
+import { generatedUrl, rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
 
-test.use({ javaScriptEnabled: false })
+const cards = [
+  'pkr-uhf2w-radio',
+  'coding-survival',
+  'csv-import-engine',
+  'xauusd-breakout-systems',
+  'onebar-gold-ea',
+  'crypto-momentum',
+  'qqq-opening-range-breakout',
+  'fibonacci-bos-indicator',
+]
+const RADIO = 'https://pkr-uhf2w.vercel.app'
 
-for (const width of [375, 1440]) {
-  test(`home content and navigation work without JavaScript at ${width}px`, async ({
+function titleOf(slug: string) {
+  const project = projects.find((p) => p.slug === slug)
+  if (!project) throw new Error(`Unknown project ${slug}`)
+  return project.title
+}
+
+async function openHome(page: Page, url = '/') {
+  await page.goto(url)
+  await expect(page.locator('html')).toHaveClass(/is-live/)
+  await expect(page.locator('.loader')).toHaveCount(0)
+}
+
+async function focusCard(page: Page, index: number) {
+  await page.evaluate((i) => {
+    const run = document.querySelector('.work-run')!
+    const { top, height } = run.getBoundingClientRect()
+    scrollTo(0, scrollY + top + (i / 7) * (height - innerHeight))
+  }, index)
+  const card = page.locator('.card').nth(index)
+  await expect(card).toHaveClass(/is-focus/)
+  return card
+}
+
+for (const path of Object.values(rebuiltPages)) {
+  test(`${path} loads cleanly and asks only the radio site for anything else`, async ({
     page,
+    baseURL,
   }) => {
-    await page.setViewportSize({ width, height: 900 })
-    await page.goto('/')
-
-    const main = page.getByRole('main')
-    await expect(main.getByRole('heading', { level: 1 })).toHaveText(
-      profile.name,
-    )
-    for (const name of [
-      'Now',
-      'Selected work',
-      'Lab',
-      'How I build with AI',
-      'Timeline',
-      'Contact',
-    ]) {
-      await expect(
-        main.getByRole('heading', { level: 2, name, exact: true }),
-      ).toBeVisible()
-    }
-
-    const work = main.locator('section').filter({
-      has: page.getByRole('heading', { name: 'Selected work', exact: true }),
+    const problems: string[] = []
+    const foreign = new Set<string>()
+    page.on('console', (message) => {
+      const from = message.location().url
+      if (message.type() === 'error' && !from.startsWith(RADIO)) {
+        problems.push(message.text())
+      }
     })
-    await main.getByRole('link', { name: 'View work' }).click()
-    await expect(page).toHaveURL(/#work$/)
-    const featured = projects.filter((project) => project.featured)
-    const rows = work.locator('ol > li')
-    await expect(rows).toHaveCount(featured.length)
-    for (const [index, project] of featured.entries()) {
-      const link = rows.nth(index).getByRole('link')
-      await expect(link).toHaveAttribute('href', `/work/${project.slug}`)
-      await expect(link).not.toHaveAccessibleName('')
-      await expect(link).toContainText(project.title)
-      for (const technology of project.stack) {
-        await expect(link.getByText(technology, { exact: true })).toBeVisible()
-      }
-      if (project.results.length) {
-        const rowText = await link.innerText()
-        expect(project.results.some((result) => rowText.includes(result))).toBe(
-          true,
-        )
-      }
-    }
-    await expect(work.getByText('Personal best')).toBeVisible()
-    const stillImage = work.locator('.home-media img')
-    if (width === 1440) {
-      await expect(stillImage).toBeVisible()
-    } else {
-      await expect(stillImage).toBeHidden()
-    }
-
-    for (const item of lab) {
-      await expect(
-        main.getByRole('heading', { name: item.title, exact: true }),
-      ).toBeVisible()
-    }
-    const career = main.locator('section').filter({
-      has: page.getByRole('heading', { name: 'Timeline', exact: true }),
+    page.on('pageerror', (error) => problems.push(error.message))
+    page.on('requestfailed', (request) => {
+      if (request.frame() === page.mainFrame()) problems.push(request.url())
     })
-    for (const entry of timeline) {
-      if (entry.detail) {
-        await expect(
-          career.getByText(entry.detail, { exact: true }),
-        ).toBeVisible()
+    page.on('response', (response) => {
+      if (response.url().startsWith(baseURL!) && response.status() >= 400) {
+        problems.push(`${response.status()} ${response.url()}`)
       }
+    })
+    page.on('request', (request) => {
+      const { origin, protocol } = new URL(request.url())
+      const ours = request.frame() === page.mainFrame()
+      if (
+        protocol !== 'data:' &&
+        origin !== baseURL &&
+        (ours || request.isNavigationRequest())
+      ) {
+        foreign.add(origin)
+      }
+    })
+    await page.goto(path)
+    await page.waitForLoadState('load')
+    const height = await page.evaluate(() => document.body.scrollHeight)
+    for (let y = 0; y < height + 800; y += 700) {
+      await page.evaluate((top) => scrollTo(0, top), y)
+      await page.waitForTimeout(80)
     }
-
-    const github = profile.socials.find(({ id }) => id === 'github')
-    if (!github) throw new Error('Missing GitHub contact in the test fixture')
-    await expect(
-      main.getByRole('link', { name: github.label }),
-    ).toHaveAttribute('href', github.url)
-    const documentWidth = await page
-      .locator('html')
-      .evaluate((root) => root.scrollWidth)
-    expect(documentWidth).toBeLessThanOrEqual(width)
+    await page.waitForTimeout(500)
+    expect(problems).toEqual([])
+    expect([...foreign].filter((origin) => origin !== RADIO)).toEqual([])
   })
 }
 
-test.describe('contact and hero actions', () => {
-  test('the hero offers no CV download', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByText('Download CV')).toHaveCount(0)
-  })
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
 
-  test('the email link uses the real address', async ({ page }) => {
+  for (const width of [375, 1440]) {
+    test(`cards link to their case studies and nothing overflows at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      for (const [index, slug] of cards.entries()) {
+        const card = page.locator('.card').nth(index)
+        await expect(card.locator('.card__title')).toHaveText(titleOf(slug))
+        if (slug === 'coding-survival') continue
+        await expect(card.locator('a.card__hit')).toHaveAttribute(
+          'href',
+          `/work/${slug}`,
+        )
+        await expect(card.locator('.card__act')).toHaveText('Open case study')
+      }
+      await expect(
+        page.locator('.work__hint').getByRole('link'),
+      ).toHaveAttribute('href', '/work/coding-survival')
+      const scrollWidth = await page
+        .locator('html')
+        .evaluate((root) => root.scrollWidth)
+      expect(scrollWidth).toBeLessThanOrEqual(width)
+    })
+  }
+
+  test('contact has the email, GitHub and the way to the about page', async ({
+    page,
+  }) => {
     await page.goto('/')
     const contact = page.locator('#contact')
-    await expect(
-      contact.getByRole('link', { name: 'jerry.voonsz@gmail.com' }),
-    ).toHaveAttribute('href', 'mailto:jerry.voonsz@gmail.com')
+    for (const { id, url } of profile.socials) {
+      const link = contact.locator(`a[href="${url}"]`)
+      await expect(link, id).toHaveCount(1)
+    }
+    await contact
+      .getByRole('link', { name: 'About, timeline and how I build with AI' })
+      .click()
+    await expect(page).toHaveURL(/\/about$/)
+    for (const name of ['How I build with AI', 'Timeline']) {
+      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
+    }
   })
 })
 
-test.describe('copy email with JavaScript', () => {
-  test.use({
-    javaScriptEnabled: true,
-    permissions: ['clipboard-read', 'clipboard-write'],
+test.describe('gallery', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  for (const [index, slug] of cards.entries()) {
+    if (slug === 'coding-survival') continue
+    test(`card ${index + 1} opens /work/${slug}`, async ({ page }) => {
+      await openHome(page)
+      const card = await focusCard(page, index)
+      await card.locator('.card__media').click()
+      await expect(page).toHaveURL(new RegExp(`/work/${slug}$`))
+      await expect(page.locator('h1')).toHaveText(titleOf(slug))
+    })
+  }
+
+  test('card 3 names its action in the HUD', async ({ page }) => {
+    await openHome(page)
+    const card = await focusCard(page, 2)
+    await card.locator('.card__media').hover()
+    await expect(card.locator('.card__pop-act')).toBeVisible()
+    await expect(card.locator('.card__pop-act')).toHaveText('Open case study →')
   })
 
-  test('copies jerry.voonsz@gmail.com', async ({ page }) => {
-    await page.goto('/')
-    const copy = page.getByRole('button', { name: 'Copy email' })
-    await expect(copy).toBeEnabled()
-    await copy.click()
-    await expect(page.getByText('Copied ✓')).toBeVisible()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      'jerry.voonsz@gmail.com',
+  test('card 2 plays the demo and its overlay links to the case study', async ({
+    page,
+  }) => {
+    await openHome(page)
+    const card = await focusCard(page, 1)
+    await card.locator('.card__media').click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('link', { name: 'Read the case study' }).click()
+    await expect(page).toHaveURL(/\/work\/coding-survival$/)
+  })
+
+  test('the Coding Survival page leads on to CSV Import Engine', async ({
+    page,
+  }) => {
+    await page.goto('/work/coding-survival')
+    await page.getByRole('link', { name: /CSV Import Engine/ }).click()
+    await expect(page).toHaveURL(/\/work\/csv-import-engine$/)
+  })
+})
+
+test.describe('gallery on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  for (const index of [2, 7]) {
+    test(`tapping card ${index + 1} opens its page`, async ({ page }) => {
+      await openHome(page)
+      const card = page.locator('.card').nth(index)
+      await card.evaluate((node) => node.scrollIntoView())
+      await expect(card).toHaveClass(/is-focus/)
+      const box = await card.locator('.card__act').boundingBox()
+      await page.touchscreen.tap(
+        box!.x + box!.width / 2,
+        box!.y + box!.height / 2,
+      )
+      await expect(page).toHaveURL(new RegExp(`/work/${cards[index]}$`))
+    })
+  }
+})
+
+test.describe('old links', () => {
+  for (const id of ['now', 'lab', 'ai', 'timeline']) {
+    test(`/#${id} lands on the about page`, async ({ page }) => {
+      await page.goto(`/?ref=x#${id}`)
+      await expect(page).toHaveURL(new RegExp(`/about\\?ref=x#${id}$`))
+      await expect(page.locator(`#${id}-title`)).toBeInViewport()
+    })
+  }
+
+  for (const width of [390, 1440]) {
+    for (const [id, heading] of [
+      ['work', '#work-title'],
+      ['contact', '.foot__title'],
+    ]) {
+      test(`/#${id} lands on the new section at ${width}px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 844 })
+        await openHome(page, `/#${id}`)
+        await expect(page.locator(heading)).toBeInViewport()
+      })
+    }
+  }
+})
+
+test('the live radio board waits for the first scroll', async ({ page }) => {
+  const radio: string[] = []
+  page.on('request', (request) => {
+    if (request.url().startsWith(RADIO)) radio.push(request.url())
+  })
+  await openHome(page)
+  await page.evaluate(() => dispatchEvent(new Event('scroll')))
+  expect(await page.locator('iframe').count()).toBe(0)
+  await page.waitForLoadState('networkidle')
+  expect(radio).toEqual([])
+  await page.mouse.wheel(0, 200)
+  await expect.poll(() => radio.length).toBeGreaterThan(0)
+})
+
+test.describe('loader', () => {
+  for (const [url, shown] of [
+    ['/', true],
+    ['/?skip', false],
+    ['/?ref=cv', false],
+    ['/?utm_source=mail', false],
+    ['/#work', false],
+  ] as const) {
+    test(`${shown ? 'plays' : 'is skipped'} on ${url}`, async ({ page }) => {
+      await page.addInitScript(() => {
+        new MutationObserver(() => {
+          const { dataset } = document.documentElement
+          if (dataset.phase === 'loading') dataset.loaderPlayed = ''
+        }).observe(document, { subtree: true, attributeFilter: ['data-phase'] })
+      })
+      await openHome(page, url)
+      expect(
+        await page.evaluate(
+          () => 'loaderPlayed' in document.documentElement.dataset,
+        ),
+      ).toBe(shown)
+    })
+  }
+})
+
+test.describe('head and files', () => {
+  for (const path of [...Object.values(rebuiltPages), '/about']) {
+    test(`${path} has its own title, canonical and share image`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(path)
+      const project = projects.find(({ slug }) => path === `/work/${slug}`)
+      const title = project
+        ? `${project.title} — Voon Shao Zhe`
+        : {
+            '/': 'Voon Shao Zhe — Pit Wall',
+            '/about': 'About — Voon Shao Zhe',
+          }[path]
+      await expect(page).toHaveTitle(title!)
+      const canonical = page.locator('link[rel="canonical"]')
+      await expect(canonical).toHaveCount(1)
+      const href = await canonical.getAttribute('href')
+      expect(new URL(href!).pathname).toBe(path)
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+        'content',
+        title!,
+      )
+      for (const selector of [
+        'meta[property="og:image"]',
+        'link[rel="icon"]',
+      ]) {
+        const tag = page.locator(selector)
+        const url =
+          (await tag.getAttribute('content')) ??
+          (await tag.getAttribute('href'))
+        const { pathname } = new URL(url!, 'http://x')
+        const res = await request.get(pathname)
+        expect(res.headers()['content-type'], selector).toMatch(/^image[/]/)
+      }
+    })
+  }
+
+  test('generated and oddly encoded URLs redirect to the clean ones', async ({
+    request,
+  }) => {
+    const urls = [
+      ...rebuiltFiles.map((file) => [generatedUrl(file), rebuiltPages[file]]),
+      ['/work/coding%2Dsurvival', '/work/coding-survival'],
+    ]
+    for (const [from, to] of urls) {
+      const res = await request.get(from, { maxRedirects: 0 })
+      expect(res.status(), from).toBe(308)
+      expect(new URL(res.headers().location, 'http://x').pathname).toBe(to)
+    }
+  })
+
+  test('pages revalidate and their assets are cached by content hash', async ({
+    page,
+    request,
+  }) => {
+    const res = await page.goto('/')
+    expect(res?.headers()['cache-control']).toContain('max-age=0')
+    const assets = await page
+      .locator('script[src], link[rel="stylesheet"]')
+      .evaluateAll((nodes) =>
+        nodes.map((n) => n.getAttribute('src') ?? n.getAttribute('href')),
+      )
+    expect(assets.length).toBeGreaterThan(5)
+    for (const url of assets) {
+      expect(url).toMatch(/^[/]rebuild[/][0-9a-f]{12}[/]/)
+      const { status, headers } = await request
+        .get(url!)
+        .then((r) => ({ status: r.status(), headers: r.headers() }))
+      expect(status, url!).toBe(200)
+      expect(headers['cache-control']).toContain('immutable')
+    }
+  })
+
+  test('the sitemap lists home, about and every case study once', async ({
+    request,
+  }) => {
+    const xml = await (await request.get('/sitemap.xml')).text()
+    const paths = Array.from(
+      xml.matchAll(/<loc>([^<]+)/g),
+      ([, loc]) => new URL(loc).pathname,
+    )
+    expect(paths.sort()).toEqual(
+      [
+        '/',
+        '/about',
+        ...projects.filter((p) => p.featured).map((p) => `/work/${p.slug}`),
+      ].sort(),
     )
   })
 })

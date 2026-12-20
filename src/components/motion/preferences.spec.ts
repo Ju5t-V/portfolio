@@ -16,7 +16,7 @@ test('changing motion preferences while deep-linked rebuilds the home animations
   })
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/#timeline')
+  await page.goto('/about#timeline')
   const trace = page.locator('.home-trace')
   await expect(page.locator('#timeline-title')).toBeInViewport()
   await expect(trace).toBeHidden()

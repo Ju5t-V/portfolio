@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# generated from prototype/ by scripts/build-rebuild.ts
+/public/rebuild/
+
 # next.js
 /.next/
 /out/

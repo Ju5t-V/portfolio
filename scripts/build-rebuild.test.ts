@@ -1,0 +1,144 @@
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { projects } from '../src/content/projects'
+import { rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
+import { SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from '../src/lib/site'
+import { localRefs, renderPage } from './build-rebuild'
+
+const prototype = join(process.cwd(), 'prototype')
+const hasAsset = (path: string) => existsSync(join(prototype, path))
+const render = (file: (typeof rebuiltFiles)[number]) =>
+  renderPage(
+    file,
+    readFileSync(join(prototype, file), 'utf8'),
+    '/rebuild/hash',
+    hasAsset,
+  )
+const page = (body: string) =>
+  renderPage('index.html', `<title>x</title>${body}`, '/b', () => false)
+
+describe('the rebuilt pages', () => {
+  it.each(rebuiltFiles)(
+    '%s has no inline script or prototype wording',
+    (file) => {
+      const html = render(file)
+      const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>/g)]
+      expect(inline.every(([, attrs]) => attrs.includes('ld+json'))).toBe(true)
+      expect(html).not.toMatch(/\son[a-z]+="/)
+      expect(html).not.toMatch(/prototype|P12|not the live site/i)
+    },
+  )
+
+  it.each(rebuiltFiles)('%s takes its head from the site content', (file) => {
+    const html = render(file)
+    const url = absoluteUrl(rebuiltPages[file])
+    const project = projects.find(({ slug }) => url.endsWith(`/work/${slug}`))
+    expect(html).toContain(`<link rel="canonical" href="${url}" />`)
+    expect(html).toContain(
+      project ? `<title>${project.title} — ` : `<title>${SITE_TITLE}</title>`,
+    )
+    expect(html).toContain(
+      `name="description" content="${project?.tagline ?? SITE_DESCRIPTION}"`,
+    )
+  })
+
+  it('keeps gallery copy in step with the project content', () => {
+    const html = readFileSync(join(prototype, 'index.html'), 'utf8')
+    for (const { slug, title, tagline } of projects) {
+      if (slug === 'ag03mk2-deck-toggle') continue
+      expect(html).toContain(`<span class="card__title">${title}</span>`)
+      expect(html).toContain(`<span class="card__tag">${tagline}</span>`)
+    }
+  })
+})
+
+describe('renderPage', () => {
+  it('maps page links and assets to absolute URLs', () => {
+    const html = renderPage(
+      'index.html',
+      '<title>x</title><a href="index.html#work"></a><a href="coding-survival.html"></a><img src="assets/a.webp">',
+      '/b',
+      (path) => path === 'assets/a.webp',
+    )
+    expect(html).toContain('href="/#work"')
+    expect(html).toContain('href="/work/coding-survival"')
+    expect(html).toContain('src="/b/assets/a.webp"')
+  })
+
+  it.each([
+    ['a missing asset', '<img src="assets/gone.webp">'],
+    ['a missing page', '<a href="/work/gone"></a>'],
+    ['an external script', '<script src="https://cdn.example/x.js"></script>'],
+    [
+      'a protocol-relative script',
+      '<script src="//cdn.example/x.js"></script>',
+    ],
+    [
+      'an external stylesheet',
+      '<link rel="stylesheet" href="https://a.b/c.css">',
+    ],
+    ['a javascript: link', '<a href="javascript:alert(1)"></a>'],
+  ])('fails on %s', (_, body) => {
+    expect(() => page(body)).toThrow(/prototype\/index\.html/)
+  })
+})
+
+describe('localRefs', () => {
+  it('finds module and stylesheet references', () => {
+    expect(
+      localRefs(
+        'js/a.js',
+        `import { x } from './b.js'\nimport('../vendor/c.js')`,
+      ),
+    ).toEqual(['js/b.js', 'vendor/c.js'])
+    expect(localRefs('css/a.css', 'src: url(../fonts/d.woff2)')).toEqual([
+      'fonts/d.woff2',
+    ])
+  })
+})
+
+describe('vendored files', () => {
+  it.each([
+    [
+      'gsap@3.13.0/gsap.min.js',
+      'HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc',
+    ],
+    [
+      'gsap@3.13.0/ScrollTrigger.min.js',
+      'P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh',
+    ],
+    [
+      'three@0.170.0/three.custom.min.js',
+      'tc8jNL1U3xV0ssKaTFwJbKuCPOQMlKpkAKOp0GcbY/vhlhq6zcwoNptaOk8PpwY8',
+    ],
+  ])('%s is the checked file', (path, sha384) => {
+    const data = readFileSync(join(prototype, 'vendor', path))
+    expect(createHash('sha384').update(data).digest('base64')).toBe(sha384)
+  })
+
+  it('the trimmed three.js has every part the pages use', async () => {
+    const js = join(prototype, 'js')
+    const used = readdirSync(js).flatMap((name) =>
+      Array.from(
+        readFileSync(join(js, name), 'utf8').matchAll(/\bTHREE\.(\w+)/g),
+        ([, part]) => part,
+      ),
+    )
+    const three = await import(
+      pathToFileURL(join(prototype, 'vendor/three@0.170.0/three.custom.min.js'))
+        .href
+    )
+    expect(used.length).toBeGreaterThan(0)
+    expect(used.filter((part) => !(part in three))).toEqual([])
+  })
+
+  it('ships a licence next to the fonts', () => {
+    const fonts = readdirSync(join(prototype, 'fonts'))
+    for (const name of ['archivo', 'doto', 'ibmplexmono', 'ibmplexsans']) {
+      expect(fonts).toContain(`OFL-${name}.txt`)
+    }
+  })
+})

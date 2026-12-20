@@ -11,7 +11,7 @@ const sections = [
 ] as const
 
 export function SiteNav({ githubUrl }: { githubUrl?: string }) {
-  const base = usePathname() === '/' ? '' : '/'
+  const base = usePathname() === '/about' ? '' : '/about'
 
   return (
     <nav aria-label="Site" className="site-nav">

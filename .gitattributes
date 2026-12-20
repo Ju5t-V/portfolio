@@ -1,0 +1,2 @@
+# Keep the vendored files byte-identical to the published ones.
+prototype/vendor/** -text

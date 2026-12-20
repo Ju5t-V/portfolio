@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voon Shao Zhe</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/arcade.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/gallery-phone.css" media="(max-width: 760px)" />
+    <noscript>
+      <style>
+        .loader { display: none; }
+        .hero { height: auto; }
+        .hero h1 { width: auto; height: auto; inset: 0; clip: auto; display: grid; place-content: center; margin: 0; font: 900 var(--text-hero) / 0.9 var(--font-dot); text-align: center; text-transform: uppercase; white-space: normal; }
+        .work { margin-top: 0; }
+        [data-chrome] { opacity: 1; transform: none; }
+      </style>
+    </noscript>
+    <script src="js/old-links.js"></script>
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <link rel="modulepreload" href="vendor/three@0.170.0/three.custom.min.js" />
+    <link rel="modulepreload" href="js/dots.js" />
+    <link rel="modulepreload" href="js/gallery.js" />
+    <script type="module" src="js/home.js"></script>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <p class="loader__tag label">VSZ</p>
+      <p class="loader__count" data-count>000</p>
+      <div class="loader__bar" data-bar></div>
+      <p class="loader__label label">Loading<span class="blink">_</span></p>
+    </div>
+
+    <header class="hero" id="top">
+      <div class="hero__stage">
+        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="scanlines"></div>
+        <h1 class="sr-only">Voon Shao Zhe</h1>
+        <div class="chrome">
+          <p class="chrome__tl label" data-chrome>
+            <span class="ink">Voon Shao Zhe</span><br />Portfolio
+          </p>
+          <p class="chrome__tr label" data-chrome>
+            <span data-clock>Local --:--:--</span><br />Dots <span data-dots>0000</span>
+          </p>
+          <p class="chrome__bl label" data-chrome>
+            Final year · BSc Computer Science (Multimedia Computing) · UTHM<br />Industrial training · Celestica, Kulim
+          </p>
+          <p class="chrome__br label" data-chrome>
+            <a href="#work"><span class="dot-red"></span> Selected work</a><br />Scroll <span data-scroll>000</span>%
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="work-run" id="work">
+      <section class="work light" aria-labelledby="work-title">
+        <canvas class="work__gl" aria-hidden="true"></canvas>
+        <div class="work__head">
+          <p class="label">02 / Index</p>
+          <h2 id="work-title" class="work__title">Selected work</h2>
+          <p class="work__count" aria-hidden="true">08</p>
+          <p class="label work__hint">Each plate opens its case study. Coding Survival plays a demo first, or <a href="coding-survival.html">read its case study</a>.</p>
+        </div>
+
+        <ol class="grid">
+          <li class="card card--a">
+            <a class="card__hit" href="pkr-uhf2w-radio.html" data-open>
+              <span class="card__index">01</span>
+              <span class="card__media">
+                <img src="assets/pkr-uhf2w-radio.webp" alt="Still of the PKR-UHF2W board model from its project website." width="1600" height="900" decoding="async" />
+              </span>
+              <span class="card__info">
+                <span class="card__title">PKR-UHF2W kart radio</span>
+                <span class="card__tag">An open-source 0.5 W UHF FM radio for go-karting: a pocket handheld in the pits, a helmet harness in the kart.</span>
+                <span class="card__pop card__pop-role">Directed a Claude PM, which ran Codex and Claude workers</span>
+                <span class="card__pop card__pop-stack"><span>XIAO ESP32-C3</span><span>PlatformIO</span><span>C++</span><span>Python</span><span>three.js</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">A v1 architecture that wires the two most dangerous spec rules into hardware</span>
+                <span class="card__pop card__pop-li">Firmware logic for the transmit permit, button ladder, band lock and SA818 commands, tested on a PC</span>
+                <span class="card__pop card__pop-li">RF calculations that found errors in the spec sheet’s line impedance and low-pass filter</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="freq"></span><span class="label"><span class="card__status">In progress · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--b">
+            <button class="card__hit" type="button" data-game aria-haspopup="dialog">
+              <span class="card__index">02</span>
+              <span class="card__media">
+                <canvas class="card__game" width="192" height="108" role="img" aria-label="Pixel-art demo of Coding Survival: skeletons walk in toward a programmer answering C questions at a terminal."></canvas>
+              </span>
+              <span class="card__info">
+                <span class="card__title">Coding Survival</span>
+                <span class="card__tag">Answer C programming questions in an in-game terminal to survive skeleton attacks.</span>
+                <span class="card__pop card__pop-role">UTHM final year project</span>
+                <span class="card__pop card__pop-stack"><span>Unreal Engine 5</span><span>Blueprints</span><span>Gemini API</span><span>VaRest</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">Terminal with command history and commands such as generateQuestion and submitAnswer</span>
+                <span class="card__pop card__pop-li">AI question and grading pipeline</span>
+                <span class="card__pop card__pop-li">Notepad that autosaves your answer</span>
+                <span class="card__pop card__pop-h">Results</span>
+                <span class="card__pop card__pop-li">SUS 77.67 (B+, n=30)</span>
+                <span class="card__pop card__pop-li">Final-year report and a journal article written for AITCS</span>
+              </span>
+            </button>
+            <div class="card__meta"><span class="sig" data-sig="terminal"></span><span class="label"><span class="card__status">Shipped · 2025–early 2026</span><span class="card__sep"> · </span><span class="card__act">Play the demo</span></span></div>
+          </li>
+
+          <li class="card card--c">
+            <a class="card__hit" href="/work/csv-import-engine" data-open>
+              <span class="card__index">03</span>
+              <span class="card__media">
+                <img src="assets/csv-import-engine.webp" alt="Two completed imports of the same 96.6 MB file: the first inserted 97,011 rows, the re-import inserted 0 and updated 98,970, each in about 7 s." width="1600" height="900" loading="lazy" decoding="async" />
+              </span>
+              <span class="card__info">
+                <span class="card__title">CSV Import Engine</span>
+                <span class="card__tag">A Laravel CSV import built for the YoPrint assignment.</span>
+                <span class="card__pop card__pop-role">Directed a Claude PM, which ran Codex and Claude workers</span>
+                <span class="card__pop card__pop-stack"><span>Laravel</span><span>PHP</span><span>Horizon</span><span>Reverb</span><span>Docker</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">Streaming import</span>
+                <span class="card__pop card__pop-li">Chunked bulk upserts</span>
+                <span class="card__pop card__pop-li">Resumable checkpoint</span>
+                <span class="card__pop card__pop-h">Results</span>
+                <span class="card__pop card__pop-li">100k rows / ~97 MB imported in 6.6 s at a 38 MB memory peak (Docker on a Ryzen 5 7500F)</span>
+                <span class="card__pop card__pop-li">Re-import gives 0 inserted, all updated</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="chunks"></span><span class="label"><span class="card__status">Shipped · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--d">
+            <a class="card__hit" href="/work/xauusd-breakout-systems" data-open>
+              <span class="card__index">04</span>
+              <span class="card__media">
+                <canvas class="card__tester" width="1280" height="720" data-slug="xauusd-breakout-systems" data-src="assets/xauusd-backtest.json" role="img" aria-label="Strategy Tester replay of GoldBreakoutEA on XAUUSD M1, January 2020 to November 2026: the weekly balance grows from 10,000 to 157,148.55 USD over 1,278 trades, profit factor 1.69, maximum equity drawdown 25.67 percent."></canvas>
+              </span>
+              <span class="card__info">
+                <span class="card__title">XAUUSD breakout systems</span>
+                <span class="card__tag">MQL5/MT5 breakout expert advisors for gold.</span>
+                <span class="card__pop card__pop-role">Designed and backtested the EAs</span>
+                <span class="card__pop card__pop-stack"><span>MQL5</span><span>MT5</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">Donchian and previous-day high/low breakout EAs</span>
+                <span class="card__pop card__pop-li">ATR trailing and chandelier exits</span>
+                <span class="card__pop card__pop-li">Fixed-fractional sizing and a daily-loss breaker</span>
+                <span class="card__pop card__pop-h">Results</span>
+                <span class="card__pop card__pop-li">Fixed a 10x position-oversizing bug caused by the broker misreporting tick value, using OrderCalcProfit()</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="breakout"></span><span class="label"><span class="card__status">In progress · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--e">
+            <a class="card__hit" href="/work/onebar-gold-ea" data-open>
+              <span class="card__index">05</span>
+              <span class="card__media">
+                <canvas class="card__tester" width="1280" height="720" data-slug="onebar-gold-ea" data-src="assets/onebar-gold-ea.json" role="img" aria-label="Strategy Tester replay of OneBarGoldEA on XAUUSD H1, January 2015 to July 2026: the weekly balance grows from 10,000 to 172,267.60 USD over 1,071 trades, profit factor 1.84, maximum equity drawdown 21.53 percent."></canvas>
+              </span>
+              <span class="card__info">
+                <span class="card__title">OneBarGold EA</span>
+                <span class="card__tag">An MQL5 gold EA built to open and close every trade inside one daily candle.</span>
+                <span class="card__pop card__pop-role">Designed and backtested the EA</span>
+                <span class="card__pop card__pop-stack"><span>MQL5</span><span>MT5</span><span>Python</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">Previous-day-high breakout with an ATR-scaled trailing stop, set to close before midnight</span>
+                <span class="card__pop card__pop-li">Lot sizing from OrderCalcProfit() and a recovery mode</span>
+                <span class="card__pop card__pop-li">Strategy Tester ablations of every part</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="candle"></span><span class="label"><span class="card__status">Experiment · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--f">
+            <a class="card__hit" href="/work/crypto-momentum" data-open>
+              <span class="card__index">06</span>
+              <span class="card__media">
+                <picture>
+                  <source media="(max-width: 760px)" srcset="assets/crypto-momentum-phone.webp" />
+                  <img src="assets/crypto-momentum.webp" alt="Held-out results of the crypto momentum backtest: annual return, Sharpe ratio, maximum drawdown and permutation p, above the train-against-test table by round-trip cost." width="1600" height="900" loading="lazy" decoding="async" />
+                </picture>
+              </span>
+              <span class="card__info">
+                <span class="card__title">Crypto cross-sectional momentum</span>
+                <span class="card__tag">Long the strong coins, short the weak ones, tested on held-out data.</span>
+                <span class="card__pop card__pop-role">Solo project</span>
+                <span class="card__pop card__pop-stack"><span>Python</span><span>NumPy</span><span>pandas</span><span>Pine Script</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">A Pine indicator that ranks the coin on the chart</span>
+                <span class="card__pop card__pop-li">Python backtests with costs and real perp funding</span>
+                <span class="card__pop card__pop-li">A permutation test and a deflated Sharpe check</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="spread"></span><span class="label"><span class="card__status">Experiment · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--g">
+            <a class="card__hit" href="/work/qqq-opening-range-breakout" data-open>
+              <span class="card__index">07</span>
+              <span class="card__media">
+                <picture>
+                  <source media="(max-width: 760px)" srcset="assets/qqq-opening-range-breakout-phone.webp" />
+                  <img src="assets/qqq-opening-range-breakout.webp" alt="Held-out results of the QQQ opening range breakout: return, Sharpe ratio, maximum drawdown, profit factor and trades, above the tuning-against-held-out table." width="1600" height="900" loading="lazy" decoding="async" />
+                </picture>
+              </span>
+              <span class="card__info">
+                <span class="card__title">QQQ opening range breakout</span>
+                <span class="card__tag">An opening range breakout on QQQ, tuned on one period and judged on a held-out one.</span>
+                <span class="card__pop card__pop-role">Solo project</span>
+                <span class="card__pop card__pop-stack"><span>Python</span><span>pandas</span><span>Alpaca API</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">A minute-bar backtester with one trade per day, flat by the close</span>
+                <span class="card__pop card__pop-li">A parameter sweep with a held-out test period</span>
+                <span class="card__pop card__pop-li">A live runner for an Alpaca paper account with a pattern day trader guard</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="range"></span><span class="label"><span class="card__status">Experiment · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--h">
+            <a class="card__hit" href="/work/fibonacci-bos-indicator" data-open>
+              <span class="card__index">08</span>
+              <span class="card__media">
+                <picture>
+                  <source media="(max-width: 760px)" srcset="assets/fibonacci-bos-indicator-phone.webp" />
+                  <img src="assets/fibonacci-bos-indicator.webp" alt="The Fibonacci zone against a random walk on each timeframe from M1 to H1, above the mean R per trade after costs for each trade-management version." width="1600" height="900" loading="lazy" decoding="async" />
+                </picture>
+              </span>
+              <span class="card__info">
+                <span class="card__title">Fibonacci BOS Fast</span>
+                <span class="card__tag">An MT5 indicator that marks a break of structure and draws a Fibonacci zone with alerts, reworked from 523 - MDC v1.12, then tested.</span>
+                <span class="card__pop card__pop-role">Reworked an existing MT5 indicator and tested it</span>
+                <span class="card__pop card__pop-stack"><span>MQL5</span><span>MT5</span><span>Python</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">Reworked 523 - MDC v1.12 into v2.02: ATR filters, a structural stop and a quote-side alert monitor</span>
+                <span class="card__pop card__pop-li">Optional inputs, off by default, and a panel line stating the test result</span>
+                <span class="card__pop card__pop-li">Tests on every timeframe from M1 to H1: no edge found</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="fib"></span><span class="label"><span class="card__status">Experiment · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+        </ol>
+        <div class="track" aria-hidden="true">
+          <p class="track__now"><span data-track-n>01</span><span class="track__of"> / <span data-track-total>08</span></span></p>
+          <div class="track__copy" data-track-copy>
+            <p class="track__title" data-track-title></p>
+            <p class="track__tag" data-track-tag></p>
+          </div>
+          <div class="track__bar" data-track-bar><b></b></div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <dialog class="arcade" aria-labelledby="arcade-title">
+      <div class="arcade__panel">
+        <div class="arcade__bar">
+          <p id="arcade-title" class="label">02 / Coding Survival · concept demo</p>
+          <button class="arcade__close label" type="button" data-close>Close <kbd>Esc</kbd></button>
+        </div>
+        <div class="arcade__body">
+          <div class="arcade__stage">
+            <canvas class="arcade__screen" width="192" height="108" role="img" aria-label="Game scene: a programmer at a desk, skeletons walking in from a doorway on the right, a countdown and a threat meter."></canvas>
+            <p class="arcade__note">
+              Concept demo. The real game is built in Unreal Engine 5, and Gemini writes and grades the questions.
+              <a href="coding-survival.html">Read the case study</a>
+            </p>
+          </div>
+          <section class="term" aria-label="In-game terminal">
+            <div class="scanlines"></div>
+            <p class="term__status">
+              <span>Score <b data-score>0000</b></span><span>Threat <b data-threat>0</b>/5</span><span>T-<b data-time>60</b></span>
+            </p>
+            <p class="term__cmd"><span data-cmd></span><span class="term__cursor" aria-hidden="true"></span></p>
+            <p class="term__topic" data-topic></p>
+            <pre class="term__code"><code data-code></code></pre>
+            <div class="term__answers" role="group" aria-label="Answers: press 1, 2 or 3">
+              <button type="button" data-answer="0" aria-disabled="true"><kbd>1</kbd><span>…</span></button>
+              <button type="button" data-answer="1" aria-disabled="true"><kbd>2</kbd><span>…</span></button>
+              <button type="button" data-answer="2" aria-disabled="true"><kbd>3</kbd><span>…</span></button>
+            </div>
+            <button class="term__again" type="button" data-restart hidden><kbd>R</kbd> Play again</button>
+            <p class="term__log" data-log aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="foot" id="contact">
+      <div class="scanlines"></div>
+      <p class="label">03 / Contact</p>
+      <h2 class="foot__title">Let’s talk<span class="foot__dot">.</span></h2>
+      <p><a class="foot__mail" href="mailto:jerry.voonsz@gmail.com">jerry.voonsz@gmail.com</a></p>
+      <p class="label foot__row">
+        <a href="https://github.com/Ju5t-V">GitHub</a><a href="/about">About, timeline and how I build with AI</a><a href="#top">Back to top</a>
+      </p>
+    </footer>
+  </body>
+</html>

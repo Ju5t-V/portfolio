@@ -11,7 +11,7 @@ const pinnedToThisRepo =
   /^https:\/\/github\.com\/Ju5t-V\/portfolio\/blob\/[0-9a-f]{40}\/.+#L\d+-L\d+$/
 
 test('the hero line names AI agents and review', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/about')
   await expect(page.locator('.home-intro')).toHaveText(
     'CS graduate-to-be building software with AI agents, from game systems to trading engines, tested and reviewed before it ships.',
   )
@@ -22,7 +22,7 @@ for (const width of [375, 1440]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 })
-    await page.goto('/?skip')
+    await page.goto('/about?skip')
     const bar = page.locator('.site-bar')
     const nav = page.getByRole('navigation', { name: 'Site' })
 
@@ -36,7 +36,7 @@ for (const width of [375, 1440]) {
       const link = nav.getByRole('link', { name, exact: true })
       await expect(link).toHaveAttribute('href', `#${id}`)
       await link.click()
-      await expect(page).toHaveURL(new RegExp(`/\\?skip#${id}$`))
+      await expect(page).toHaveURL(new RegExp(`/about\\?skip#${id}$`))
       await expect(bar).toBeInViewport()
       const heading = page.locator(`#${id}-title`)
       await expect(heading).toBeInViewport()
@@ -63,29 +63,29 @@ for (const width of [375, 1440]) {
   })
 }
 
-test('case studies carry the same nav, pointing back to home sections', async ({
+test('case studies carry the same nav, pointing back to about sections', async ({
   page,
 }) => {
-  await page.goto('/work/coding-survival')
+  await page.goto('/work/csv-import-engine')
   const nav = page.getByRole('navigation', { name: 'Site' })
   for (const [name, id] of sections) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute(
       'href',
-      `/#${id}`,
+      `/about#${id}`,
     )
   }
 })
 
-test('the case-study nav lands on its home section with full motion', async ({
+test('the case-study nav lands on its about section with full motion', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/work/coding-survival')
+  await page.goto('/work/csv-import-engine')
   await page
     .getByRole('navigation', { name: 'Site' })
     .getByRole('link', { name: 'AI', exact: true })
     .click()
-  await expect(page).toHaveURL(/\/#ai$/)
+  await expect(page).toHaveURL(/\/about#ai$/)
   await page.waitForFunction(() => 'gsapVersions' in window)
   await page.evaluate(() => document.fonts.ready)
   await expect(page.locator('#ai-title')).toBeInViewport()
@@ -95,7 +95,7 @@ test('the sticky bar paints above content and nothing sticks under it', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/?skip')
+  await page.goto('/about?skip')
   await page.waitForFunction(() => 'gsapVersions' in window)
   const bar = page.locator('.site-bar')
   const barBottom = async () => {
@@ -126,7 +126,7 @@ test('scrolling is native: smooth only for anchor jumps, never under reduced mot
   page,
 }) => {
   const root = page.locator('html')
-  await page.goto('/?skip')
+  await page.goto('/about?skip')
   await page.waitForFunction(() => 'gsapVersions' in window)
   await expect(root).toHaveCSS('scroll-behavior', 'auto')
   await page
@@ -142,7 +142,7 @@ test('a deep link on load lands on its section with full motion', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/?skip#ai')
+  await page.goto('/about?skip#ai')
   await page.waitForFunction(() => 'gsapVersions' in window)
   await page.evaluate(() => document.fonts.ready)
   await expect(page.locator('#ai-title')).toBeInViewport()
@@ -151,7 +151,7 @@ test('a deep link on load lands on its section with full motion', async ({
 test('each AI principle links to the pinned file in this repo that enforces it', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/about')
   const principles = page.locator('#ai .home-principles > li')
   await expect(principles).toHaveCount(3)
   for (const principle of await principles.all()) {

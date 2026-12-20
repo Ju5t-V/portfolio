@@ -55,7 +55,7 @@ describe('content schema', () => {
 
   it('embeds only https pages whose origin the CSP lets the site frame', () => {
     const config = readFileSync(join(process.cwd(), 'next.config.ts'), 'utf8')
-    const frameSrc = config.match(/"frame-src ([^"]+)"/)?.[1].split(' ') ?? []
+    const frameSrc = config.match(/['"]frame-src ([^'"]+)['"]/)?.[1].split(' ') ?? []
     const embeds = projects.flatMap((p) =>
       p.media.filter((m) => m.type === 'embed'),
     )

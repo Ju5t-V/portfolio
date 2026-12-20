@@ -4,11 +4,11 @@ const video = (page: Page) => page.locator('video')
 const isPaused = (page: Page) =>
   video(page).evaluate((v: HTMLVideoElement) => v.paused)
 
-test('the home card shows the question terminal still, not No signal', async ({
+test('the about card shows the question terminal still, not No signal', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
+  await page.goto('/about')
   const image = page.locator('.home-board .home-media img')
   await expect(image).toBeVisible()
   await expect(image).toHaveAttribute('src', /question-terminal/)
@@ -23,21 +23,18 @@ test.describe('case study', () => {
   test('hero shows the question terminal still with alt text', async ({
     page,
   }) => {
-    const hero = page.locator('.work-media img')
+    const hero = page.locator('#s1 img')
     await expect(hero).toBeVisible()
     await expect(hero).toHaveAttribute('src', /question-terminal/)
     expect(((await hero.getAttribute('alt')) ?? '').trim()).not.toBe('')
   })
 
-  test('the AI pipeline diagram is named and has a text fallback', async ({
+  test('the AI pipeline is told in ten numbered text steps', async ({
     page,
   }) => {
-    const diagram = page.getByRole('img', {
-      name: /Coding Survival AI pipeline/i,
-    })
-    await expect(diagram).toBeVisible()
-    const figure = page.locator('figure').filter({ has: diagram })
-    await expect(figure.getByRole('list')).toContainText('Gemini')
+    const run = page.getByRole('region', { name: 'How the AI pipeline works' })
+    await expect(run.locator('ol > li')).toHaveCount(10)
+    await expect(run.locator('ol').first()).toContainText('Gemini')
   })
 
   test('the review page still has alt text', async ({ page }) => {
@@ -54,7 +51,9 @@ test.describe('case study', () => {
     expect(await clip.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true)
     await expect(clip).toHaveAttribute('playsinline', /.*/)
     await expect(clip).toHaveAttribute('loop', /.*/)
-    await expect(clip).toHaveAttribute('controls', /.*/)
+    await expect(
+      page.getByRole('button', { name: /^(Play|Pause) the clip$/ }),
+    ).toBeVisible()
     await expect(clip.locator('source').first()).toHaveAttribute(
       'src',
       /\.mp4$/,
@@ -77,8 +76,7 @@ test.describe('case study', () => {
         .toBeGreaterThan(0)
       const sized = await image.evaluate(
         (i: HTMLImageElement) =>
-          (i.hasAttribute('width') && i.hasAttribute('height')) ||
-          (i.dataset.nimg === 'fill' && !!i.closest('.work-media')),
+          i.hasAttribute('width') && i.hasAttribute('height'),
       )
       expect(sized).toBe(true)
     }
@@ -105,30 +103,27 @@ for (const [width, height, textFirst] of [
   [375, 812, true],
   [1440, 900, false],
 ] as const) {
-  test(`at ${width}px the ${textFirst ? 'problem section leads and the hero sits below the fold' : 'hero leads'}`, async ({
+  test(`at ${width}px the ${textFirst ? 'problem section leads' : 'hero leads'}`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
-    await page.goto('/work/coding-survival')
+    await page.goto('/work/csv-import-engine')
     const problem = await page
       .getByRole('heading', { level: 2, name: 'Problem' })
       .boundingBox()
     const hero = await page.locator('.work-media').boundingBox()
     expect((problem?.y ?? 0) < (hero?.y ?? 0)).toBe(textFirst)
-    if (textFirst) expect(hero?.y ?? 0).toBeGreaterThan(height)
   })
 }
 
-test('on phones every case study puts its hero right after the first section', async ({
+test('on phones every app case study puts its hero right after the first section', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   for (const slug of [
-    'coding-survival',
     'csv-import-engine',
     'xauusd-breakout-systems',
     'ag03mk2-deck-toggle',
-    'pkr-uhf2w-radio',
     'onebar-gold-ea',
     'crypto-momentum',
     'qqq-opening-range-breakout',

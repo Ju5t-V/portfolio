@@ -1,0 +1,217 @@
+/* Tablet: one column for scenes 4 and 6; the terminal still sits beside the steps */
+@media (max-width: 1000px) {
+  .boot {
+    min-height: 0;
+  }
+
+  .boot__fig {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .run__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .stepgroup {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    align-content: start;
+  }
+
+  .hp__value {
+    font-size: 24vw;
+  }
+
+  .attack__hud,
+  .score__head,
+  .score__low {
+    grid-template-columns: 1fr;
+  }
+
+  .score__big {
+    justify-content: flex-start;
+  }
+}
+
+/* Phone */
+@media (max-width: 760px) {
+  .boot__fig {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Trims only the empty edges, so the notepad and the terminal are both whole */
+  .boot__fig img {
+    object-position: 12% 0;
+  }
+
+  .boot__title {
+    padding-top: 0.25em;
+    font-size: calc((100vw - 2 * var(--gutter) - 0.25rem) / 4.8);
+    line-height: 0.88;
+  }
+
+  .boot__foot {
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+  }
+
+  .play {
+    width: 100%;
+    min-height: 3.25rem;
+    justify-content: center;
+  }
+
+  .problem__grid {
+    display: block;
+  }
+
+  .pad--main {
+    margin-right: 0.75rem;
+  }
+
+  .pad--side {
+    margin: 2rem 0.75rem 0 1rem;
+  }
+
+  .pad__body {
+    padding-right: 1.25rem;
+  }
+
+  /* Terminal and steps interleave: each command, then what it does */
+  .run__grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .run__tty,
+  .run__steps {
+    display: contents;
+  }
+
+  .run__tty .tty {
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--seam);
+  }
+
+  .stepgroup {
+    padding-block: 1.5rem 2.5rem;
+    border-top: 0;
+  }
+
+  .tty:nth-child(1) {
+    order: 1;
+  }
+
+  .tty:nth-child(2),
+  .stepgroup:nth-child(2) {
+    order: 2;
+  }
+
+  .tty:nth-child(3),
+  .stepgroup:nth-child(3) {
+    order: 3;
+  }
+
+  .tty:nth-child(4),
+  .stepgroup:nth-child(4) {
+    order: 4;
+  }
+
+  .tty__in--idle {
+    display: none;
+  }
+
+  .plate {
+    display: block;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  /* 4:3 crop shows source x 0 to 1200, so pin left = x / 1200 */
+  .plate__stage img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: -0.8rem 0 0 -0.8rem;
+    background: #111;
+    color: #fff;
+    font: 500 0.8125rem/1 var(--font-mono);
+  }
+
+  .pin--a {
+    left: 24%;
+    top: 46%;
+  }
+
+  .pin--b {
+    left: 89.75%;
+    top: 24%;
+  }
+
+  .pin--c {
+    left: 89.75%;
+    top: 58%;
+  }
+
+  .plate__notes {
+    container-type: normal;
+    padding: 1.25rem var(--gutter) 0;
+  }
+
+  .note {
+    position: static;
+    width: auto;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .note::before,
+  .note::after {
+    content: none;
+  }
+
+  .plate__cap {
+    min-height: 0;
+    margin: 0;
+    padding: 1rem var(--gutter) 0;
+  }
+
+  .score__num {
+    font-size: 25vw;
+  }
+
+  .score__grade {
+    font-size: 10vw;
+  }
+
+  .limits__wrap {
+    display: block;
+  }
+
+  .limits__col--next {
+    margin-top: 4rem;
+  }
+
+  .limits__out {
+    margin-top: 2.5rem;
+  }
+
+  .menu__row--next {
+    grid-template-columns: 1fr auto;
+  }
+
+  .menu__row--next img {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

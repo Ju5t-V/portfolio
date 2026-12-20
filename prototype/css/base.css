@@ -1,0 +1,220 @@
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --text: #ededed;
+  --muted: #8c8c8c;
+  --red: #ff514b;
+  --line: color-mix(in srgb, var(--text) 16%, var(--bg));
+
+  --font-display: 'Archivo', Arial, sans-serif;
+  --font-dot: 'Doto', monospace;
+  --font-sans: 'IBM Plex Sans', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --text-hero: clamp(3.5rem, 0.807rem + 11.492vw, 10rem);
+  --text-section: clamp(2rem, 1.378rem + 2.652vw, 3.5rem);
+  --text-body: clamp(1rem, 0.948rem + 0.221vw, 1.125rem);
+  --text-label: clamp(0.6875rem, 0.636rem + 0.221vw, 0.8125rem);
+  --tracking-label: 0.08em;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section: clamp(3rem, 8vw, 7rem);
+
+  --duration-fast: 0.2s;
+  --duration-base: 0.32s;
+  --duration-slow: 0.6s;
+  --duration-scene: 0.9s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.light {
+  color-scheme: light;
+  --bg: #f2f2ee;
+  --panel: #ffffff;
+  --text: #111111;
+  --muted: #5c5c5c;
+  --red: #b42324;
+  --line: color-mix(in srgb, var(--text) 16%, var(--bg));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.fallback-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: var(--text-hero);
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dot-red {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: 0.05em;
+}
+
+.blink {
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Tiny mono corners framing a full-screen scene */
+.chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: clamp(0.875rem, 2vw, 1.5rem) var(--gutter);
+  display: grid;
+  grid-template: auto 1fr auto / 1fr 1fr;
+  z-index: 2;
+}
+
+.chrome > * {
+  pointer-events: auto;
+}
+
+.chrome__tl {
+  grid-area: 1 / 1;
+}
+.chrome__tr {
+  grid-area: 1 / 2;
+  justify-self: end;
+  text-align: right;
+}
+.chrome__bl {
+  grid-area: 3 / 1;
+  align-self: end;
+}
+.chrome__br {
+  grid-area: 3 / 2;
+  justify-self: end;
+  align-self: end;
+  text-align: right;
+}
+
+.chrome p {
+  margin: 0;
+}
+
+.chrome a {
+  text-decoration: none;
+}
+
+.chrome a:hover {
+  color: var(--text);
+}
+
+/* Faint scanlines over every dark scene */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.025) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.8em 1.2em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--red);
+    background-color: color-mix(in srgb, var(--red) 12%, transparent);
+  }
+}
+
+.btn--red {
+  border-color: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .blink {
+    animation: none;
+  }
+}

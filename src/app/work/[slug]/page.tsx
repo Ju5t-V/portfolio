@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import type { ComponentType } from 'react'
 import { notFound } from 'next/navigation'
 import { ProjectJsonLd } from '@/components/seo/JsonLd'
@@ -8,16 +7,20 @@ import { PBMark } from '@/components/ui/PBMark'
 import { StatusChip } from '@/components/ui/StatusChip'
 import { ProjectMedia } from '@/components/work/ProjectMedia'
 import { projects } from '@/content/projects'
-import { SITE_NAME, absoluteUrl } from '@/lib/site'
+import { isRebuilt } from '@/lib/rebuild'
+import { ogImage, workMeta } from '@/lib/seo'
+import { absoluteUrl } from '@/lib/site'
 
-const featured = projects.filter((p) => p.featured)
+const caseStudies = projects.filter(
+  (p) => p.featured && !isRebuilt(`/work/${p.slug}`),
+)
 
 export function generateStaticParams() {
-  return featured.map(({ slug }) => ({ slug }))
+  return caseStudies.map(({ slug }) => ({ slug }))
 }
 
 function findProject(slug: string) {
-  return featured.find((p) => p.slug === slug)
+  return caseStudies.find((p) => p.slug === slug)
 }
 
 export async function generateMetadata({
@@ -26,18 +29,23 @@ export async function generateMetadata({
   const { slug } = await params
   const project = findProject(slug)
   if (!project) return {}
+  const { title, description, url } = workMeta(project)
   return {
-    title: `${project.title} — ${SITE_NAME}`,
-    description: project.tagline,
-    alternates: { canonical: absoluteUrl(`/work/${project.slug}`) },
+    title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${project.title} — ${SITE_NAME}`,
-      description: project.tagline,
-      url: absoluteUrl(`/work/${project.slug}`),
+      title,
+      description,
+      url,
       type: 'article',
       // The root opengraph-image is not inherited once openGraph is set here.
       images: [
-        { url: absoluteUrl('/opengraph-image'), width: 1200, height: 630 },
+        {
+          url: absoluteUrl(ogImage.path),
+          width: ogImage.width,
+          height: ogImage.height,
+        },
       ],
     },
   }
@@ -105,9 +113,9 @@ export default async function WorkPage({ params }: PageProps<'/work/[slug]'>) {
             ))}
           </ul>
         )}
-        <Link className="work-link" href="/#work">
+        <a className="work-link" href="/#work">
           ← Selected work
-        </Link>
+        </a>
       </footer>
       <ProjectJsonLd project={project} />
     </article>

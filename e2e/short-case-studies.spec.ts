@@ -11,17 +11,10 @@ const cases = [
     name: /AG03MK2 toggle path/i,
     steps: ['AG03Toggle.exe', 'mutex', 'SysEx', 'acknowledg'],
   },
-  {
-    slug: 'pkr-uhf2w-radio',
-    name: /PKR-UHF2W push-to-talk path/i,
-    steps: ['permit', 'Q3', 'H/L', 'Release'],
-  },
 ]
 
 for (const { slug, name, steps } of cases) {
-  test(`${slug} has a named diagram with a text fallback`, async ({
-    page,
-  }) => {
+  test(`${slug} has a named diagram with a text fallback`, async ({ page }) => {
     await page.goto(`/work/${slug}`)
     const diagram = page.getByRole('img', { name })
     await expect(diagram).toBeVisible()
@@ -33,16 +26,21 @@ for (const { slug, name, steps } of cases) {
   })
 }
 
-test('the radio case study links its live board site and says it is not built yet', async ({
+test('the radio page shows its push-to-talk path, live board and status', async ({
   page,
 }) => {
   await page.goto('/work/pkr-uhf2w-radio')
-  await expect(page.getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+  const path = page.getByRole('list', { name: 'PKR-UHF2W push-to-talk path' })
+  for (const step of ['permit', 'Q3', 'H/L', 'Release']) {
+    await expect(path).toContainText(step)
+  }
+  await expect(page.getByRole('link', { name: /Live site/ })).toHaveAttribute(
     'href',
     'https://pkr-uhf2w.vercel.app',
   )
-  await expect(
-    page.locator('.work-media iframe[title*="3D model"]'),
-  ).toHaveAttribute('src', 'https://pkr-uhf2w.vercel.app/?embed')
-  await expect(page.locator('.work-body')).toContainText('no boards built yet')
+  await expect(page.locator('main iframe[title*="3D model"]')).toHaveAttribute(
+    'src',
+    'https://pkr-uhf2w.vercel.app/?embed',
+  )
+  await expect(page.locator('main')).toContainText('no boards built yet')
 })
