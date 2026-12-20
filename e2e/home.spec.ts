@@ -276,6 +276,7 @@ for (const path of ['/', '/work/pkr-uhf2w-radio']) {
       }).observe({ type: 'layout-shift', buffered: true })
     })
     await page.goto(path)
+    await expect(page.locator('.fallback-title')).toHaveCount(1)
     await expect(page.locator('.fallback-title')).toBeVisible()
     await expect(page.locator('h1')).toHaveCount(1)
     await page.waitForTimeout(1000)
@@ -284,6 +285,18 @@ for (const path of ['/', '/work/pkr-uhf2w-radio']) {
     ).toBeLessThan(0.05)
   })
 }
+
+test('without 3D the name shows before the page code arrives', async ({
+  page,
+}) => {
+  await page.route('**/js/home.js', () => {})
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null
+  })
+  await page.goto('/', { waitUntil: 'commit' })
+  await expect(page.locator('.fallback-title')).toBeVisible()
+  await expect(page.locator('.loader')).toBeHidden()
+})
 
 test.describe('loader', () => {
   for (const [url, shown] of [

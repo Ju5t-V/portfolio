@@ -15,8 +15,3 @@ export function fallbackTitle(h) {
   copy.textContent = h.textContent;
   h.after(copy);
 }
-
-// Opens the hero canvas with the settings dots.js asks for, so the dots reuse this context instead of starting a second one.
-export function canDraw3d(canvas) {
-  return Boolean(canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'high-performance' }));
-}

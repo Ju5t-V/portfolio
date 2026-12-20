@@ -11,6 +11,9 @@
   border-bottom: 2px solid var(--red);
 }
 
+.no-3d .loader {
+  display: none;
+}
 .loader p {
   margin: 0;
 }

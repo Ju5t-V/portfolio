@@ -1,13 +1,13 @@
 import { mountSignatures } from './signatures.js';
-import { startClock, fallbackTitle, canDraw3d } from './chrome.js';
+import { startClock, fallbackTitle } from './chrome.js';
 import { createGame } from './coding-survival-game.js';
 import { mountArcade } from './arcade.js';
 import { mountTester } from './tester.js';
 import { createPhone, offsetIn } from './gallery-phone.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const has3d = canDraw3d(document.querySelector('.hero__canvas'));
 const root = document.documentElement;
+const has3d = !root.classList.contains('no-3d');
 gsap.registerPlugin(ScrollTrigger);
 
 startClock(document.querySelector('[data-clock]'));
@@ -201,7 +201,7 @@ if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'na
 }
 
 if (!hero) {
-  fallbackTitle(document.querySelector('.hero h1'));
+  if (has3d) fallbackTitle(document.querySelector('.hero h1'));
   root.dataset.phase = 'assembled';
 } else {
   document.querySelector('[data-dots]').textContent = String(hero.count).padStart(4, '0');
