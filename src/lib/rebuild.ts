@@ -6,6 +6,7 @@ export const rebuiltPages = {
   'mouse-shell.html': '/work/mouse-shell',
   'csv-import-engine.html': '/work/csv-import-engine',
   'xauusd-breakout-systems.html': '/work/xauusd-breakout-systems',
+  'onebar-gold-ea.html': '/work/onebar-gold-ea',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

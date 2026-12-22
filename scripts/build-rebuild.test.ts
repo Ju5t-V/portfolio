@@ -8,6 +8,9 @@ import { rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
 import { SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from '../src/lib/site'
 import backtest from '../src/content/xauusd-backtest.json'
 import { localRefs, renderPage } from './build-rebuild'
+import onebar from '../src/content/studies/onebar-gold-ea.json'
+import { groupDigits } from '../src/components/work/backtest-format'
+import { HELD_OUT_LAST, withReport as withOnebar } from './onebar-report'
 import { curveGeometry, withReport } from './xauusd-curve'
 
 const prototype = join(process.cwd(), 'prototype')
@@ -285,5 +288,192 @@ describe('the XAUUSD page', () => {
   it('has no price scale, date or money in the invented day chart', () => {
     const chart = html.match(/data-chart role[\s\S]*?<figcaption/)![0]
     expect(chart).not.toMatch(/USD|\$|\d{4}-\d\d/)
+  })
+})
+
+describe('the OneBarGold page', () => {
+  const html = readFileSync(join(prototype, 'onebar-gold-ea.html'), 'utf8')
+  const mdx = readFileSync(
+    join(process.cwd(), 'src/content/work/onebar-gold-ea.mdx'),
+    'utf8',
+  )
+  const card = projects.find((p) => p.slug === 'onebar-gold-ea')!
+  const plain = (text: string) =>
+    text
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim()
+
+  it('prints the figures, the candles and the tables exactly as the JSON has them', () => {
+    expect(withOnebar(html, onebar)).toBe(html)
+  })
+
+  it('draws twelve candles from the start and end balance of each year, and 2019 and 2020 fall', () => {
+    const rects = [
+      ...html.matchAll(
+        /<rect class="ob-c (ob-c--up|ob-c--dn)" x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)"\/>/g,
+      ),
+    ]
+    const first = rects.slice(0, onebar.years.length)
+    expect(first).toHaveLength(12)
+    expect(rects).toHaveLength(24)
+    const y = (v: number) => 400 - (v / 200000) * 400
+    onebar.years.forEach((r, i) => {
+      const start = i ? onebar.years[i - 1].end : onebar.deposit
+      expect(first[i][1], `${r.year} rises or falls`).toBe(
+        r.end >= start ? 'ob-c--up' : 'ob-c--dn',
+      )
+      const [top, height] = [Number(first[i][2]), Number(first[i][3])]
+      expect(top + height / 2).toBeCloseTo((y(start) + y(r.end)) / 2, 0)
+      expect(height).toBeGreaterThanOrEqual(
+        Math.min(3, Math.abs(y(start) - y(r.end))),
+      )
+    })
+    expect(onebar.years.filter((r) => r.net < 0).map((r) => r.year)).toEqual([
+      2019, 2020,
+    ])
+    expect(first.map((m) => m[1]).filter((c) => c === 'ob-c--dn')).toHaveLength(
+      2,
+    )
+  })
+
+  it('draws the weekly line from every one of its points', () => {
+    const line = html.match(/class="ob-week"[^>]*d="([^"]+)"/)![1]
+    expect(line.match(/[ML]/g)).toHaveLength(onebar.curve.length)
+  })
+
+  it('shows the headline figures of the data in the tiles', () => {
+    const tiles = html.match(/<dl class="ob-tiles">[\s\S]*?<\/dl>/)![0]
+    for (const key of [
+      'Total Net Profit',
+      'Profit Factor',
+      'Total Trades',
+      'Equity Drawdown Relative',
+      'Equity Drawdown Maximal',
+    ] as const) {
+      expect(plain(tiles)).toContain(groupDigits(onebar.figures[key]))
+    }
+    expect(
+      html.match(/<tbody>[\s\S]*?<\/tbody>/)![0].match(/<tr/g),
+    ).toHaveLength(onebar.years.length)
+  })
+
+  it('shows the longest and the average hold of the data', () => {
+    const hold = html.match(/<dl class="ob-hold">[\s\S]*?<\/dl>/)![0]
+    expect(hold).toContain(onebar.figures['Maximal position holding time'])
+    expect(hold).toContain(onebar.figures['Average position holding time'])
+  })
+
+  it('serves the same data file as the content folder', () => {
+    expect(
+      readFileSync(join(prototype, 'assets/onebar-gold-ea.json'), 'utf8'),
+    ).toBe(
+      readFileSync(
+        join(process.cwd(), 'src/content/studies/onebar-gold-ea.json'),
+        'utf8',
+      ),
+    )
+  })
+
+  it('lists the six steps of the trading day of the MDX in order', () => {
+    const steps = [...mdx.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1])
+    const list = html.match(/data-steps>([\s\S]*?)<\/ol>/)![1]
+    expect([...list.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1])).toEqual(
+      steps,
+    )
+    expect(steps).toHaveLength(6)
+  })
+
+  it('names the run, the card text and the caveat beside every profit figure', () => {
+    expect(html).toContain(card.tagline)
+    expect(html).toContain(card.role)
+    expect(html).toContain(card.stack.join(', '))
+    expect(html).toContain(
+      'OneBarGoldEA <span class="nb">v1.21</span>, long only',
+    )
+    const caveat =
+      'not a promise of future results. The later years were used to develop the EA, so most of this report is in-sample.'
+    for (const block of html
+      .match(/<dl class="ob-tiles">[\s\S]*?<\/dl>/)![0]
+      .split('</div>')
+      .filter((d) => /Net profit|drawdown/.test(d))) {
+      expect(block).toContain(caveat)
+    }
+    expect(
+      html.match(
+        /<caption>[^<]*not a promise of future results[^<]*in-sample[^<]*<\/caption>/g,
+      ),
+    ).toHaveLength(2)
+    expect(HELD_OUT_LAST).toBe(2019)
+    expect(mdx).toContain('Only 2015 to 2019 was held out')
+  })
+
+  it('takes every sentence of its prose from the MDX, apart from a short list of labels', () => {
+    const source = `${mdx.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ')} ${card.tagline}`
+    const labels = [
+      'It is a backtest on MetaQuotes demo price history, not a promise of future results.',
+      'Run in the Strategy Tester.',
+      'No result is published on this page.',
+      'The trade that got out',
+      'Scroll moves price up the inside of the candle.',
+      'Tap a part to take it out.',
+      'Scroll to climb the candle',
+      'The repo',
+    ]
+    const sentences = [
+      ...html.matchAll(
+        /<(?:p|p class="(?:lead|note|verdict)"|li><span)>([\s\S]*?)<\/(?:p|span)>/g,
+      ),
+    ]
+      .flatMap((m) => plain(m[1]).split(/(?<=\.)\s+/))
+      .filter((t) => t.length > 12)
+    const outside = sentences.filter(
+      (t) =>
+        !source.includes(t.replace(/\.$/, '')) &&
+        !labels.some((l) => t.includes(l)),
+    )
+    const generated = outside.filter(
+      (t) =>
+        !/^OneBarGoldEA v1\.21 on |^Backtest ·|^A backtest |^The same yearly|^Each candle|^Results by year|^Strategy Tester figures|^Pick a year/.test(
+          t,
+        ),
+    )
+    expect(generated).toEqual([])
+    expect(sentences.length).toBeGreaterThan(15)
+  })
+
+  it('has no hook that its script and styles never use', () => {
+    const code = [
+      'js/onebar.js',
+      'js/case-motion.js',
+      'css/onebar.css',
+      'css/onebar-chart.css',
+      'css/onebar-motion.css',
+      'css/onebar-report.css',
+    ]
+      .map((path) => readFileSync(join(prototype, path), 'utf8'))
+      .join('\n')
+    const hooks = new Set(
+      [...html.matchAll(/\sdata-([a-z0-9-]+)(?=[=\s>])/g)].map((m) => m[1]),
+    )
+    expect(hooks.size).toBeGreaterThan(20)
+    const unused = [...hooks].filter((hook) => {
+      const key = hook.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+      return !new RegExp(
+        `(data-${hook}|dataset\\.${key}|\\{[^}]*\\b${key}\\b[^}]*\\}\\s*=\\s*[\\w.]*dataset)(?![\\w-])`,
+      ).test(code)
+    })
+    expect(unused).toEqual([])
+  })
+
+  it('has no price scale, date or money in the invented candle and trade drawings', () => {
+    for (const drawing of [
+      html.match(/data-chart role[\s\S]*?<figcaption/)![0],
+      html.match(/class="two"[\s\S]*?<\/figure>/)![0],
+    ]) {
+      expect(drawing).not.toMatch(/USD|\$|\d{4}-\d\d/)
+    }
   })
 })

@@ -122,7 +122,6 @@ test('on phones every app case study puts its hero right after the first section
   await page.setViewportSize({ width: 375, height: 812 })
   for (const slug of [
     'ag03mk2-deck-toggle',
-    'onebar-gold-ea',
     'crypto-momentum',
     'qqq-opening-range-breakout',
     'fibonacci-bos-indicator',

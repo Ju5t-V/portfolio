@@ -8,7 +8,8 @@
         "http://localhost:3100/about",
         "http://localhost:3100/work/coding-survival",
         "http://localhost:3100/work/csv-import-engine",
-        "http://localhost:3100/work/xauusd-breakout-systems"
+        "http://localhost:3100/work/xauusd-breakout-systems",
+        "http://localhost:3100/work/onebar-gold-ea"
       ],
       "numberOfRuns": 3,
       "settings": {

@@ -1,32 +1,7 @@
 import { expect, test } from '@playwright/test'
-import { groupDigits } from '../src/components/work/backtest-format'
 import crypto from '../src/content/studies/crypto-momentum.json'
 import fib from '../src/content/studies/fibonacci-bos-indicator.json'
-import onebar from '../src/content/studies/onebar-gold-ea.json'
 import qqq from '../src/content/studies/qqq-opening-range-breakout.json'
-
-test('OneBarGold shows its Strategy Tester report from the data', async ({
-  page,
-}) => {
-  await page.goto('/work/onebar-gold-ea')
-  const report = page.getByRole('region', { name: 'Strategy Tester report' })
-  await expect(report).toContainText(onebar.quality)
-  for (const key of [
-    'Total Net Profit',
-    'Profit Factor',
-    'Total Trades',
-  ] as const) {
-    await expect(report.locator('.bt-tiles')).toContainText(
-      groupDigits(onebar.figures[key]),
-    )
-  }
-  await expect(
-    report.getByRole('table', { name: 'Results by year' }).locator('tbody tr'),
-  ).toHaveCount(onebar.years.length)
-  await expect(
-    page.getByRole('img', { name: 'OneBarGold trading day' }),
-  ).toBeVisible()
-})
 
 const studies = [
   {
@@ -66,7 +41,6 @@ for (const { slug, data, diagram } of studies) {
 }
 
 for (const slug of [
-  'onebar-gold-ea',
   'crypto-momentum',
   'qqq-opening-range-breakout',
   'fibonacci-bos-indicator',

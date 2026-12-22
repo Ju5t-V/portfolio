@@ -1,0 +1,86 @@
+/* States the motion script sets. With none of them, every scene shows its finished frame. */
+
+/* The open: one gold line through the title, then the candle opens from it. The title is painted from the first frame */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .open .hero__title {
+    animation: ob-ink 0.12s linear 0.62s backwards;
+  }
+
+  .open .hero__title::before,
+  .open .hero__title::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -50vw;
+    width: 200vw;
+    background: var(--night);
+    transform: scaleY(0);
+    animation: ob-shutter 0.95s cubic-bezier(0.65, 0, 0.35, 1) 0.4s backwards;
+  }
+
+  .open .hero__title::before {
+    bottom: calc(50% + 3px);
+    height: 24rem;
+    transform-origin: 50% 0;
+  }
+
+  .open .hero__title::after {
+    top: calc(50% + 3px);
+    height: max(110svh, 60rem);
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes ob-shutter {
+  from {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ob-ink {
+  from {
+    color: var(--gold);
+  }
+}
+
+.is-moving .open .how {
+  display: block;
+}
+
+.is-moving .how--hold {
+  display: inline;
+  visibility: hidden;
+}
+
+.is-moving .inside:has(.is-held) .how--hold {
+  visibility: visible;
+}
+
+.is-moving .plate {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Held scene: native sticky. The stage is held only if all of it fits under the top of the screen */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  min-height: max(var(--need), min(var(--view), 100svh));
+  padding-bottom: 0.6rem;
+}
+
+.is-held > .stage--out {
+  padding-block: 1rem 0.75rem;
+}
+
+.is-held .chart {
+  min-height: 19rem;
+}
+
+.is-held .two {
+  min-height: 15rem;
+}

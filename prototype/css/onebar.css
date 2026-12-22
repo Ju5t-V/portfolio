@@ -1,0 +1,590 @@
+/* OneBarGold EA: the page is the inside of one gold candle. Gold and midnight are the two inks; red marks what breaks */
+.st--ob {
+  --gold: #ffb81f;
+  --pale: #ffdc85;
+  --night: #160f3a;
+  --hot: #c81e1e;
+  --bg: var(--night);
+  --tty: var(--night);
+  --green: var(--gold);
+  --text: #fff1c9;
+  --muted: #b9aed6;
+  --line: #6d62a0;
+  --red: #ff7a6b;
+  --out-l: clamp(5px, 4vw - 10px, 44px);
+  --out-r: clamp(17px, 4vw, 48px);
+  --wall: 5px;
+}
+
+/* Text colours inside the candle, and the two walls that frame every scene */
+.st--ob main > section:not(.out) {
+  --bg: var(--gold);
+  --tty: var(--gold);
+  --green: var(--night);
+  --text: var(--night);
+  --muted: #453a4e;
+  --red: #9b1020;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  margin-inline: var(--out-l) var(--out-r);
+  background:
+    linear-gradient(var(--night), var(--night)) var(--wall) 0 / 3px 100% no-repeat,
+    linear-gradient(var(--night), var(--night)) calc(100% - var(--wall)) 0 / 3px 100% no-repeat,
+    var(--gold);
+  color-scheme: light;
+}
+
+.st--ob .nb {
+  white-space: nowrap;
+}
+
+.st--ob main :is(a, summary, h2, button, [tabindex]) {
+  scroll-margin-top: 4.5rem;
+}
+
+.st--ob .top {
+  position: relative;
+  min-height: 3.5rem;
+}
+
+.st--ob .top::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 72%;
+  background: var(--gold);
+}
+
+.st--ob .line {
+  padding-block: 0.8rem;
+  border: 0;
+  background: none;
+}
+
+.st--ob main > section:not(.open, .out) > .line {
+  border-top: 3px solid var(--night);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.2rem + 6.2vw, 7rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.st--ob .wrap {
+  padding-block: clamp(2.25rem, 5vw, 5rem) clamp(3rem, 7vw, 6.5rem);
+}
+
+.st--ob .lead {
+  max-width: 30ch;
+  font-size: clamp(1.3rem, 1rem + 1.35vw, 2.1rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.how {
+  display: none;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.note {
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.st--ob main p a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* The thin candle outside the right wall: where the reader is, from the open to the close */
+.gauge {
+  position: fixed;
+  top: 3.75rem;
+  right: calc(var(--out-r) / 2 - 5px);
+  bottom: 1rem;
+  z-index: 30;
+  width: 10px;
+  pointer-events: none;
+}
+
+.gauge::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 4px;
+  width: 2px;
+  background: var(--gold);
+}
+
+.gauge__body {
+  position: absolute;
+  inset: 7% 0;
+  border: 2px solid var(--gold);
+  background: var(--night);
+}
+
+.gauge__body i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleY(var(--p, 0));
+  transform-origin: 50% 100%;
+}
+
+/* 1. The open */
+.open {
+  isolation: isolate;
+  overflow: clip;
+}
+
+.open__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-content: space-between;
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 6vw, 6rem);
+  min-height: min(calc(var(--view, 100svh) - 6.75rem), 52rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.open__body > * {
+  margin: 0;
+}
+
+.st--ob .hero__title {
+  position: relative;
+  grid-column: 1 / -1;
+  font-size: 10.8vw;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+
+.st--ob .hero__tag {
+  max-width: 21ch;
+  font-size: clamp(1.6rem, 0.9rem + 2.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.st--ob .bios {
+  align-self: end;
+  font-family: inherit;
+}
+
+.st--ob .bios div {
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-top: 2px solid var(--night);
+}
+
+.st--ob .bios dt::after {
+  display: none;
+}
+
+.st--ob .bios dd {
+  font-weight: 500;
+}
+
+.run {
+  max-width: 52ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.open .how {
+  align-self: end;
+  justify-self: end;
+}
+
+/* 2. The plain version */
+.plain__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.plainfig {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-content: center;
+  gap: 0.75rem;
+  overflow: clip;
+  overflow-clip-margin: 1rem;
+}
+
+.pc {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 2.5rem;
+}
+
+.pc::before,
+.pc::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 4.4rem;
+  background: var(--night);
+}
+
+.pc::before {
+  top: 0;
+}
+
+.pc::after {
+  bottom: 0;
+}
+
+.pc__n {
+  max-width: calc(50% - 1.5rem);
+  font-weight: 500;
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+
+.pc__body {
+  position: relative;
+  z-index: 1;
+  height: clamp(17rem, var(--view, 100svh) * 0.58, 34rem);
+  overflow: hidden;
+  border: 6px solid var(--night);
+  background: var(--gold);
+}
+
+.pc__gain {
+  position: absolute;
+  inset: 0;
+  background: var(--pale);
+}
+
+.pc__slab {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(50% - 2px);
+  background: var(--night);
+  color: var(--gold);
+  font-style: normal;
+}
+
+.pc__slab--top {
+  top: 0;
+}
+
+.pc__slab--bot {
+  bottom: 0;
+}
+
+.pc__slab span {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pc__stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.35rem 1rem 0.45rem;
+  border: 5px solid var(--hot);
+  background: var(--gold);
+  color: var(--hot);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1rem + 4vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+/* 3. Inside the candle: the held scene is in onebar-chart.css and onebar-motion.css */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+.intro h2 {
+  grid-column: 1 / -1;
+}
+
+.intro .how--hold {
+  font-weight: 500;
+}
+
+/* 5. Take it apart */
+.parts__grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.parts .lead {
+  max-width: 48ch;
+}
+
+.parts .how:not([hidden]) {
+  display: inline;
+  font-size: inherit;
+}
+
+.plates {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding-block: 4.5rem;
+}
+
+.plates::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 4px);
+  width: 8px;
+  background: var(--night);
+}
+
+.plates li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 30rem) minmax(13rem, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  min-height: 6.25rem;
+}
+
+.plate {
+  grid-area: 1 / 2;
+  min-height: 5.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 3px solid var(--night);
+  background: var(--night);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  translate: 0 var(--shut, 0);
+  transform: translateX(var(--pull, 0));
+  cursor: pointer;
+}
+
+.plates p {
+  grid-row: 1;
+  max-width: 30ch;
+  font-size: clamp(1rem, 0.7rem + 0.6vw, 1.3rem);
+  line-height: 1.35;
+}
+
+.plates li:nth-child(odd) p {
+  grid-column: 3;
+}
+
+.plates li:nth-child(even) p {
+  grid-column: 1;
+  justify-self: end;
+  text-align: right;
+}
+
+.plate[aria-pressed='true'] {
+  border-style: dashed;
+  background: var(--gold);
+  color: var(--night);
+  text-decoration: line-through;
+}
+
+.plates li:nth-child(odd) .plate[aria-pressed='true'] {
+  --pull: -5rem;
+}
+
+.plates li:nth-child(even) .plate[aria-pressed='true'] {
+  --pull: 5rem;
+}
+
+/* 6 and 7. Report and held-out: the figures are in onebar-chart.css */
+.years__grid,
+.held__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.years__grid > :is(.title, .ob-bt),
+.held__grid > :is(.title, .ob-split) {
+  grid-column: 1 / -1;
+}
+
+.verdict {
+  max-width: 44ch;
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* 8. The close */
+.closing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+}
+
+.closing .title {
+  font-size: clamp(2.4rem, 1.2rem + 4vw, 4.75rem);
+}
+
+.closing .ledger {
+  margin-block: 1.75rem 2rem;
+}
+
+.closing .ledger li {
+  border-top: 2px solid var(--night);
+}
+
+.st--ob .exit__prompt,
+.st--ob .menu {
+  --bg: var(--night);
+  --tty: var(--night);
+  --green: var(--gold);
+  --text: #fff1c9;
+  --muted: #b9aed6;
+  --red: #ff7a6b;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  margin-inline: calc(var(--out-l) * -1) calc(var(--out-r) * -1);
+  padding-right: var(--out-r);
+  background: var(--night);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.st--ob .exit__prompt {
+  position: relative;
+  padding-top: clamp(6rem, 12vw, 9rem);
+  color: var(--gold);
+}
+
+.st--ob .exit__prompt::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: clamp(4rem, 9vw, 7rem);
+  background: var(--gold);
+}
+
+@media (max-width: 1000px) {
+  .open__body {
+    min-height: min(calc(var(--view, 100svh) - 6.75rem), 40rem);
+  }
+
+  .plates {
+    gap: 1.25rem;
+    padding-block: 3rem;
+  }
+
+  .plates::before {
+    left: calc(21% - 3px);
+    width: 6px;
+  }
+
+  .plates li,
+  .plates li:nth-child(n) {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: 0 1rem;
+    min-height: 7rem;
+  }
+
+  .plate {
+    grid-column: 1;
+    min-height: 5.5rem;
+    padding-inline: 0.4rem;
+  }
+
+  .plates li:nth-child(n) p {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+
+  .plates li:nth-child(n) .plate[aria-pressed='true'] {
+    --pull: -0.85rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .open__body,
+  .plain__grid,
+  .intro,
+  .years__grid,
+  .held__grid,
+  .closing__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .st--ob .hero__title {
+    font-size: 14.6vw;
+  }
+
+  .st--ob .line {
+    font-size: 0.8125rem;
+  }
+
+  .st--ob .line__bar {
+    flex: none;
+  }
+
+  .open__body {
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .open .how {
+    justify-self: start;
+  }
+
+  .plainfig {
+    grid-area: auto;
+  }
+
+  .pc__body {
+    height: 20rem;
+  }
+
+  .menu__row--next {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .menu__row--next img {
+    display: none;
+  }
+
+  .menu__t {
+    min-width: 0;
+    overflow-wrap: break-word;
+    font-size: min(clamp(2rem, 0.9rem + 5vw, 5.5rem), 9vw);
+  }
+}

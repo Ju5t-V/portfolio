@@ -10,6 +10,7 @@ for (const path of [
   '/work/mouse-shell',
   '/work/csv-import-engine',
   '/work/xauusd-breakout-systems',
+  '/work/onebar-gold-ea',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []

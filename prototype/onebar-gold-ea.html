@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OneBarGold EA — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/onebar.css" />
+    <link rel="stylesheet" href="css/onebar-chart.css" />
+    <link rel="stylesheet" href="css/onebar-report.css" />
+    <link rel="stylesheet" href="css/onebar-motion.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/onebar.js"></script>
+  </head>
+  <body class="st st--ob">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 05 / 10</span>
+    </header>
+
+    <main>
+      <section class="open" id="s1" data-scene="open" aria-labelledby="hero-title">
+        <p class="line"><span>01 / The open</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="open__body">
+          <h1 class="hero__title" id="hero-title">OneBarGold EA</h1>
+          <p class="hero__tag">An MQL5 gold EA built to open and close every trade inside one daily candle.</p>
+          <dl class="bios">
+            <div><dt>Status</dt><dd>Experiment</dd></div>
+            <div><dt>Period</dt><dd>2026</dd></div>
+            <div><dt>Role</dt><dd>Designed and backtested the EA</dd></div>
+            <div><dt>Stack</dt><dd>MQL5, MT5, Python</dd></div>
+          </dl>
+          <p class="run"><!--run-->
+OneBarGoldEA <span class="nb">v1.21</span>, long only, no trend filter, compiled defaults, <span class="nb">XAUUSD H1</span>, <span class="nb">2015-01-01</span> to <span class="nb">2026-07-18</span>, MetaQuotes demo history
+<!--/run--></p>
+          <p class="how">Scroll to climb the candle</p>
+        </div>
+      </section>
+
+      <section class="plain" id="s2" data-scene="plain" aria-labelledby="plain-title">
+        <p class="line"><span>02 / The plain version</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="wrap plain__grid">
+          <h2 class="title" id="plain-title">The plain version</h2>
+          <div class="copy">
+            <p class="lead">An MQL5 expert advisor for gold, built to open and close every trade inside one daily candle.</p>
+            <p>I first tried the plain version: enter at a candle's open, exit at its close, and pick the direction from earlier candles. A Python sweep of years of MT5 history found one setup that passed every rule on the training years, and it fell apart on the untouched test years. A plain open-to-close hold cannot pay the spread on gold, so that family was rejected and the rest of the work manages the trade inside the candle.</p>
+          </div>
+          <figure class="plainfig" data-plain>
+            <div class="pc" role="img" aria-label="Illustration: a plain candle, entered at its open and exited at its close, with the spread taking the whole gain. The family is rejected.">
+              <span class="pc__n pc__n--close" aria-hidden="true">Exit at the close</span>
+              <div class="pc__body" aria-hidden="true">
+                <i class="pc__gain" data-gain></i>
+                <i class="pc__slab pc__slab--top" data-slab></i>
+                <i class="pc__slab pc__slab--bot" data-slab><span>The spread</span></i>
+                <span class="pc__stamp" data-stamp>Rejected</span>
+              </div>
+              <span class="pc__n pc__n--open" aria-hidden="true">Enter at the open</span>
+            </div>
+            <figcaption class="tagline">Illustration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="inside" id="s3" data-scene="inside" aria-labelledby="inside-title">
+        <p class="line"><span>03 / Inside the candle</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="wrap intro">
+          <h2 class="title" id="inside-title">One trading day</h2>
+          <p><a href="https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/OneBarGoldEA.mq5" rel="noopener">OneBarGoldEA v1.21</a>: a buy stop at the previous day's high, a stop loss, take profit and trailing stop scaled by ATR, and a close before midnight meant to keep every trade inside one daily candle.</p>
+          <p><a href="https://github.com/Ju5t-V/mt5-expert-advisors/blob/0c9dbc10c605de03c7ba7cba0680c9730dd792ff/gold/OneBarGoldEA.mq5#L323-L326" rel="noopener">Lot sizing from OrderCalcProfit()</a>, the same fix as the XAUUSD breakout EAs, and a recovery mode that cuts risk while the recent trades are net negative.</p>
+          <p>What the EA does on each daily candle, from the v1.21 source. <span class="how how--hold">Scroll moves price up the inside of the candle.</span></p>
+        </div>
+        <div class="hold" data-hold>
+          <div class="stage">
+            <figure class="board">
+              <div class="chart">
+                <div class="room" data-chart role="img" aria-label="Illustration of one daily candle forming: a buy stop at the previous day's high, a stop loss and target, a fill, a trailing stop that only climbs, and a close before midnight. The price path is invented, with no scale.">
+                  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-y0="806" data-k="0.58" data-series="0,-28,-29,-47,-69,-60,-93,-110,-131,-151,-176,-156,-120,-114,-85,-58,-33,-27,-18,4,37,42,51,58,61,73,96,70,70,77,76,61,75,93,87,80,98,114,102,124,105,130,139,137,112,103,114,113,131,164,183,198,218,258,272,328,354,365,403,402,445,485,506,543,570,567,541,542,599,638,635,612,590,571,557,564,657,776,759,732,712,679,807,921,907,881,867,819,968,1094,1068,1042,1016,1010,1064,1120,1150,1191,1150,1136,1090" data-order="0.2" data-fill="0.545" data-trail="0.69" data-flat="0.95" data-rungs="0.69:488,0.76:507,0.77:626,0.82:657,0.83:771,0.88:818,0.89:944,0.95:970">
+<!--day-->
+<rect class="ob-body" data-body x="0" width="1000" y="173.8" height="632.2" />
+<line class="ob-open" data-line="open" x1="0" x2="1000" y1="806" y2="806" />
+<line class="ob-pdh" data-line="pdh" x1="0" x2="1000" y1="632" y2="632" />
+<line class="ob-order" data-line="order" x1="200" x2="545" y1="632" y2="632" />
+<line class="ob-tp" data-line="tp" x1="240" x2="950" y1="52" y2="52" />
+<line class="ob-sl" data-line="sl" x1="240" x2="545" y1="922" y2="922" />
+<line class="ob-wick" data-wick="hi" x1="500" x2="500" y1="115.2" y2="173.8" />
+<line class="ob-wick" data-wick="lo" x1="500" x2="500" y1="806" y2="908.1" />
+<path class="ob-floor" data-floor d="M545 1000V922H690V523H760V511.9H770V442.9H820V424.9H830V358.8H880V331.6H890V258.5H950V243.4H950V1000Z" />
+<path class="ob-price" data-price d="M0 806L10 822.2L20 822.8L30 833.3L40 846L50 840.8L60 859.9L70 869.8L80 882L90 893.6L100 908.1L110 896.5L120 875.6L130 872.1L140 855.3L150 839.6L160 825.1L170 821.7L180 816.4L190 803.7L200 784.5L210 781.6L220 776.4L230 772.4L240 770.6L250 763.7L260 750.3L270 765.4L280 765.4L290 761.3L300 761.9L310 770.6L320 762.5L330 752.1L340 755.5L350 759.6L360 749.2L370 739.9L380 746.8L390 734.1L400 745.1L410 730.6L420 725.4L430 726.5L440 741L450 746.3L460 739.9L470 740.5L480 730L490 710.9L500 699.9L510 691.2L520 679.6L530 656.4L540 648.2L550 615.8L560 600.7L570 594.3L580 572.3L590 572.8L600 547.9L610 524.7L620 512.5L630 491.1L640 475.4L650 477.1L660 492.2L670 491.6L680 458.6L690 436L700 437.7L710 451L720 463.8L730 474.8L740 482.9L750 478.9L760 424.9L770 355.9L780 365.8L790 381.4L800 393L810 412.2L820 337.9L830 271.8L840 279.9L850 295L860 303.1L870 331L880 244.6L890 171.5L900 186.6L910 201.6L920 216.7L930 220.2L940 188.9L950 156.4L960 139L970 115.2L980 139L990 147.1L1000 173.8" />
+<path class="ob-point ob-fill" data-mark="fill" d="M545 632h.01" />
+<path class="ob-point ob-close" data-mark="close" d="M950 156.4h.01" />
+<path class="ob-point ob-px" data-mark="px" d="M1000 173.8h.01" />
+<!--/day-->
+                  </svg>
+                  <i class="post" data-post></i>
+                  <i class="post post--r" data-post></i>
+                  <span class="nm nm--open" data-side="open">The open</span>
+                  <span class="nm nm--wick" data-name="wick">Wick</span>
+                  <span class="nm nm--pdh" data-side="pdh">Previous day's high</span>
+                  <span class="nm nm--order" data-name="order" data-side="order">Buy stop</span>
+                  <span class="nm nm--tp" data-name="tp">Target</span>
+                  <span class="nm nm--sl" data-name="sl">Stop loss</span>
+                  <span class="nm nm--fill" data-name="fill">Filled</span>
+                  <span class="nm nm--trail" data-name="trail">Trailing stop, up only</span>
+                  <span class="nm nm--close" data-name="close">Trade closed</span>
+                </div>
+              </div>
+              <div class="foot">
+                <p class="ends" aria-hidden="true"><span>Day opens</span><span>Midnight</span></p>
+                <p class="key"><span><i class="sw sw--price"></i>Price</span><span>Illustration, no scale</span></p>
+              </div>
+              <figcaption class="say">
+                <p class="readout" data-readout>One daily candle · price path invented</p>
+                <ol class="steps" data-steps>
+                  <li>New daily candle opens</li>
+                  <li>Buy stop at previous day high</li>
+                  <li>Stops and target scaled by ATR</li>
+                  <li>In profit: trail the stop</li>
+                  <li>Unfilled order expires at midnight</li>
+                  <li>Any open trade closes before midnight</li>
+                </ol>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="out" id="s4" data-scene="out" aria-labelledby="out-title">
+        <p class="line"><span>04 / The one that got out</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="hold" data-escape>
+          <div class="stage stage--out">
+            <div class="out__head">
+              <h2 class="title" id="out-title">The one that got out</h2>
+              <p class="lead">The close before midnight did not always work.</p>
+            </div>
+            <figure class="outfig" data-out>
+              <div class="two" role="img" aria-label="Illustration: a trade opened inside one daily candle, held through midnight, out through the wall of that candle and into the next, until its stop loss closes it. The only line on this page that crosses a wall.">
+                <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path class="tw" d="M230 40V130M230 880V960" /><path class="tw" d="M805 150V230M805 840V885" />
+                  <path class="wall" d="M-20 130H470V290L410 370L452 440L395 520L470 620V880H-20Z" />
+                  <path class="wall" d="M650 230H960V840H650V480L705 430L665 390L690 345L650 300Z" />
+<!--stops-->
+<path class="tsl" d="M70 760H440" /><path class="tsl" d="M675 760H935" />
+<!--/stops-->
+                  <g data-shards>
+                    <path class="shard" data-at="455" style="--dx: 46px; --dy: -90px; --r: 64deg" d="M470 290L410 370L470 420Z" />
+                    <path class="shard" data-at="455" style="--dx: 138px; --dy: -140px; --r: -50deg" d="M410 370L452 440L470 420Z" />
+                    <path class="shard" data-at="455" style="--dx: 116px; --dy: 120px; --r: 38deg" d="M470 420L452 440L395 520L470 530Z" />
+                    <path class="shard" data-at="455" style="--dx: 68px; --dy: 270px; --r: -64deg" d="M395 520L470 530L470 620Z" />
+                    <path class="shard" data-at="655" style="--dx: -42px; --dy: 430px; --r: 80deg" d="M650 480L705 430L665 390L650 410Z" />
+                    <path class="shard" data-at="655" style="--dx: -62px; --dy: 330px; --r: -44deg" d="M650 410L665 390L690 345L650 300Z" />
+                  </g>
+<!--trade-->
+<path class="trade" data-trade d="M70 430L110 385L150 455L200 350L240 425L300 520L340 455L400 500L440 440L470 455L520 415L560 440L620 380L650 388L700 340L740 405L775 345L820 480L850 445L885 650L905 760" />
+<!--/trade-->
+                </svg>
+                <i class="hit" data-hit></i>
+                <span class="tn tn--trade">The trade, held past midnight</span>
+                <span class="tn tn--mid">Midnight</span>
+                <span class="tn tn--next">The next day</span>
+                <span class="tn tn--sl">Its stop loss</span>
+                <span class="tn tn--sl2">Its stop loss</span>
+                <span class="tn tn--hit" data-hit>The stop loss closes it</span>
+              </div>
+              <figcaption class="tagline">Illustration, no scale</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="wrap out__copy">
+          <p>A few trades in this run were held over into the next day until their stop loss closed them, which is why the maximal position holding time in the full report figures is more than a day.</p>
+<!--hold-->
+<dl class="ob-hold">
+<div style="--h: 35.05"><dt>Longest hold</dt><dd class="nb">35:02:52</dd></div>
+<div style="--h: 0.57"><dt>Average hold</dt><dd class="nb">0:34:02</dd></div>
+</dl>
+<p class="ob-day"><i class="sw sw--day"></i>One daily candle, 24 hours <i class="sw sw--trade"></i>The hold</p>
+<!--/hold-->
+        </div>
+      </section>
+
+      <section class="parts" id="s5" data-scene="parts" aria-labelledby="parts-title">
+        <p class="line"><span>05 / Take it apart</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap parts__grid">
+          <h2 class="title" id="parts-title">Take it apart</h2>
+          <p class="lead">Ablations in the MT5 Strategy Tester: long-only against both sides, no trailing stop, entry at midnight, no ATR scaling, no recovery mode and no end-of-day close. <span class="how how--tap" hidden>Tap a part to take it out.</span></p>
+          <ol class="plates" data-plates>
+            <li>
+              <button type="button" class="plate" aria-pressed="false">Long-only against both sides</button>
+              <p>Shorts were dead weight: breaks below the previous day's low were bought back, so v1.21 trades long only.</p>
+            </li>
+            <li>
+              <button type="button" class="plate" aria-pressed="false">No trailing stop</button>
+              <p>In the ablation runs, switching off the trailing stop turned the same entries into a loss, so the trail does most of the work.</p>
+            </li>
+            <li>
+              <button type="button" class="plate" aria-pressed="false">Entry at midnight</button>
+              <p>Run in the Strategy Tester. No result is published on this page.</p>
+            </li>
+            <li>
+              <button type="button" class="plate" aria-pressed="false">No ATR scaling</button>
+              <p>Run in the Strategy Tester. No result is published on this page.</p>
+            </li>
+            <li>
+              <button type="button" class="plate" aria-pressed="false">No recovery mode</button>
+              <p>Run in the Strategy Tester. No result is published on this page.</p>
+            </li>
+            <li>
+              <button type="button" class="plate" aria-pressed="false">No end-of-day close</button>
+              <p>Run in the Strategy Tester. No result is published on this page. In the v1.21 run, where the close was on: <a href="#s4">The trade that got out</a></p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="years" id="s6" data-scene="years" aria-labelledby="years-title">
+        <p class="line"><span>06 / The report</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap years__grid">
+          <h2 class="title" id="years-title">Twelve candles, one for each year</h2>
+          <p class="lead">The v1.21 defaults in the MT5 Strategy Tester: long-only, no trend filter, run from the compiled defaults with no saved inputs.</p>
+          <p class="verdict">It is a backtest on MetaQuotes demo price history, not a promise of future results. Costs are the demo server's own spreads from its tick history. Not every year wins. The chop years lose a little, and the by-year table shows which.</p>
+<!--report-->
+<section class="ob-bt" aria-label="Strategy Tester report">
+<p class="ob-caveat">Backtest · not a promise of future results · most of this report is in-sample</p>
+<p class="ob-run">OneBarGoldEA v1.21 on XAUUSD H1, 1 Jan 2015 to 18 Jul 2026, 65% real ticks, USD 10,000.00 deposit, leverage 1:100, MetaQuotes-Demo (Build 6033).</p>
+<dl class="ob-tiles">
+<div><dt>Net profit, USD</dt><dd><span class="nb">162,267.60</span></dd><dd class="ob-cav">A backtest on MetaQuotes demo price history, not a promise of future results. The later years were used to develop the EA, so most of this report is in-sample.</dd></div>
+<div><dt>Profit factor</dt><dd><span class="nb">1.84</span></dd></div>
+<div><dt>Trades</dt><dd><span class="nb">1,071</span></dd></div>
+<div class="ob-dd"><dt>Max equity drawdown</dt><dd><span class="nb">21.53%</span> <span class="nb">(4,982.73)</span><small>relative</small></dd><dd><span class="nb">17,754.34</span> <span class="nb">(13.25%)</span><small>in money</small></dd><dd class="ob-cav">A backtest on MetaQuotes demo price history, not a promise of future results. The later years were used to develop the EA, so most of this report is in-sample.</dd></div>
+</dl>
+<figure class="ob-fig" data-candle-chart>
+<div class="ob-plot" role="img" aria-label="Balance from USD 10,000.00 to USD 172,267.60, one candle for each calendar year and one thin line for the weekly balance">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1000 400" preserveAspectRatio="none">
+<line class="ob-deposit" x1="0" x2="1000" y1="380" y2="380"/>
+<defs><clipPath id="ob-draw"><rect data-draw x="0" y="0" width="1000" height="400"/></clipPath></defs>
+<path class="ob-week" clip-path="url(#ob-draw)" d="M0.0 380.0L1.8 380.1L3.4 380.1L4.8 380.1L8.0 380.1L9.8 380.0L10.5 380.0L12.8 380.4L14.4 380.5L16.0 380.5L17.8 380.5L19.2 380.4L20.5 380.4L22.6 380.8L23.7 380.8L25.3 380.9L26.7 380.8L29.0 380.9L30.4 380.9L32.2 380.9L33.8 380.9L34.5 380.8L36.5 381.2L38.4 381.2L40.2 381.3L41.8 381.3L43.2 381.2L46.3 381.2L48.2 381.5L49.8 381.4L50.9 381.5L52.5 381.5L53.7 381.5L56.2 381.6L57.1 381.6L59.4 381.6L62.6 381.5L64.2 381.5L65.5 380.5L67.4 380.0L68.5 379.6L73.7 380.0L74.7 379.6L76.9 379.2L78.5 378.6L79.7 378.1L80.8 377.9L82.4 378.4L84.5 378.8L86.5 379.0L87.7 379.1L89.3 379.3L91.3 379.3L92.0 379.3L94.3 379.3L95.4 379.3L97.7 379.7L99.3 379.7L100.6 379.7L101.8 379.6L103.6 379.5L105.4 378.9L106.6 378.7L108.6 378.0L110.2 377.7L112.0 377.3L113.4 377.1L118.4 376.5L120.0 376.9L121.1 374.6L123.0 375.1L124.3 374.9L127.0 375.4L131.1 375.6L132.7 375.7L134.3 375.6L137.5 375.6L139.1 375.6L140.3 375.2L142.1 374.8L143.7 375.0L145.5 375.2L150.0 375.2L151.9 375.2L153.5 375.3L156.2 375.8L158.2 375.8L159.8 375.9L161.0 375.9L162.6 375.9L164.6 376.0L167.4 376.1L169.2 376.1L170.3 376.1L175.6 376.1L177.4 376.1L179.0 375.7L179.7 376.2L183.3 376.1L185.2 376.2L187.7 376.2L189.7 376.6L191.8 376.6L194.1 376.6L196.6 376.6L197.9 376.7L199.8 376.8L201.4 376.7L206.2 376.7L207.3 376.7L211.0 376.7L212.6 375.8L214.2 374.2L215.1 373.9L217.4 374.2L218.9 372.9L220.5 372.2L222.1 369.2L223.5 368.7L228.5 367.8L231.7 368.4L233.1 368.7L234.7 368.8L236.3 368.6L237.9 368.7L239.3 368.6L240.9 368.4L242.9 368.9L243.8 369.0L246.1 369.0L247.7 369.0L248.9 369.0L250.7 369.0L252.1 369.0L254.1 368.9L255.3 368.6L257.1 368.2L260.5 367.2L263.7 366.7L264.6 366.1L266.4 365.3L268.0 363.9L269.4 364.3L271.7 364.7L272.8 364.5L274.4 364.2L277.9 363.2L279.7 361.2L281.3 362.0L282.9 361.1L284.2 359.7L285.8 360.7L287.4 362.2L289.3 362.3L290.9 362.4L291.8 362.3L293.2 362.2L295.7 362.2L296.8 362.2L298.2 362.3L300.2 362.4L303.7 360.8L305.3 360.7L308.2 359.9L310.0 360.3L312.6 359.7L314.6 358.2L316.4 358.3L318.0 356.8L319.4 356.4L320.8 358.1L322.8 357.4L324.0 358.4L325.8 358.6L327.6 358.6L328.3 358.7L330.6 358.5L332.4 358.5L333.8 358.1L335.2 357.8L337.0 358.8L338.8 359.1L340.2 359.1L342.0 359.0L343.6 358.8L344.5 358.8L348.4 359.8L349.3 359.9L351.1 359.9L354.8 360.0L355.9 359.9L359.6 360.0L361.2 360.0L362.8 360.1L363.5 360.0L365.8 359.8L367.4 359.0L369.2 357.6L370.5 358.4L371.9 357.7L373.1 357.2L374.9 356.8L376.7 355.7L378.5 355.5L380.1 355.5L382.0 357.0L382.9 357.0L384.9 356.9L386.8 357.0L388.1 356.9L389.5 356.8L391.3 357.7L393.2 357.6L394.1 357.6L396.1 357.7L397.5 357.8L399.3 358.0L401.1 357.9L402.7 358.1L405.7 357.9L407.1 358.2L409.1 358.3L410.7 358.7L412.1 358.5L413.7 358.6L416.9 358.8L420.3 358.8L421.9 358.6L423.5 358.3L425.1 357.7L426.7 358.1L428.1 358.9L429.6 359.0L431.5 359.1L432.6 359.2L434.7 359.3L436.0 359.5L437.8 359.7L439.2 359.9L440.8 360.0L442.4 360.0L444.0 360.1L445.8 360.4L447.4 360.4L450.6 360.3L451.5 360.4L453.6 360.5L455.4 361.2L457.0 361.4L458.1 361.4L459.7 361.3L461.3 361.2L463.3 361.4L464.9 361.5L466.5 361.7L467.9 361.8L468.8 361.9L471.1 361.6L472.0 361.7L474.3 361.6L475.6 362.8L479.3 362.8L480.6 363.1L482.5 363.2L483.2 363.3L485.7 363.2L487.2 363.5L488.8 363.4L490.4 363.5L491.8 363.5L493.6 363.5L494.3 363.4L496.6 362.5L498.2 362.1L499.8 362.6L501.1 362.4L502.5 361.8L504.1 362.6L506.4 360.9L509.1 360.5L511.2 360.1L511.9 359.3L515.5 358.0L517.4 358.4L518.9 358.0L520.5 358.4L522.1 358.6L524.0 358.1L524.7 358.1L526.5 358.0L528.8 357.8L530.4 358.6L532.0 358.6L532.9 358.6L534.2 358.6L536.8 357.9L540.0 355.3L541.6 354.3L542.9 355.2L544.5 355.3L546.3 357.1L547.5 357.9L549.1 358.0L551.1 357.9L552.1 358.0L554.3 358.1L555.9 358.3L557.5 358.2L558.4 358.3L560.3 358.3L562.3 358.3L563.9 358.1L565.3 356.7L567.1 354.6L570.3 357.3L571.9 357.3L573.3 354.8L576.7 353.3L578.3 354.8L579.0 354.1L581.1 353.6L582.9 354.1L584.2 355.0L586.3 355.1L587.7 353.7L588.8 354.4L591.1 354.9L592.7 355.8L593.4 355.9L595.0 355.8L597.5 355.9L598.4 355.8L602.1 355.6L603.7 355.6L605.5 356.7L606.6 356.4L611.4 356.2L615.1 356.2L616.7 357.1L618.3 357.1L619.9 357.1L621.2 357.0L622.6 356.9L624.2 356.9L626.3 356.8L627.4 357.6L629.5 357.7L631.1 357.5L632.4 357.4L634.2 356.6L637.2 356.7L639.0 354.9L640.6 355.4L641.3 354.3L643.4 353.8L645.4 351.7L646.3 348.8L648.4 348.2L650.2 347.8L651.4 347.6L653.4 344.3L655.0 336.1L655.9 334.2L657.8 332.3L659.4 330.7L661.2 330.3L662.3 327.2L664.2 324.9L666.2 323.5L667.8 321.3L669.4 315.9L671.0 307.6L672.4 304.9L674.0 308.7L675.6 305.0L676.7 301.3L678.5 301.9L680.6 296.4L682.2 295.2L683.8 293.2L685.2 288.9L687.0 293.3L688.1 296.1L690.0 298.3L691.6 298.1L692.9 297.9L694.5 297.9L696.1 297.6L699.3 297.5L701.4 296.9L703.0 299.4L704.6 299.1L706.2 299.3L707.8 299.5L709.4 299.3L710.3 299.5L711.9 298.4L713.7 296.4L715.8 291.0L720.3 290.1L722.1 280.5L724.4 282.9L726.5 278.5L728.5 281.0L730.1 279.9L731.7 277.1L733.1 278.2L734.9 273.3L736.5 270.8L739.7 257.4L741.3 253.9L742.9 248.8L744.3 244.4L745.7 247.6L747.5 244.1L748.9 247.2L750.9 245.7L752.5 240.4L754.1 238.8L755.7 237.7L757.1 234.1L758.4 230.6L760.5 231.3L762.1 229.5L763.7 225.7L765.3 215.6L768.0 213.4L769.8 206.2L771.6 211.5L773.0 205.5L774.1 204.1L776.4 190.0L779.4 181.4L781.2 181.9L784.4 180.6L786.0 189.5L787.6 187.2L789.2 190.2L790.8 190.2L792.3 189.1L793.7 188.5L794.9 187.9L796.4 188.3L798.7 163.2L800.3 149.3L801.9 153.6L803.5 151.6L804.9 150.2L806.7 136.9L808.1 147.6L809.9 141.9L811.2 145.9L813.1 151.6L814.4 152.1L816.0 152.5L817.9 152.5L820.4 152.2L823.8 152.7L825.4 152.4L827.0 152.7L828.3 156.8L830.6 156.4L831.3 156.9L835.4 157.2L836.8 157.1L840.2 157.0L841.8 148.6L843.4 151.7L844.7 154.0L845.7 159.2L848.2 157.3L849.3 156.4L851.1 155.2L852.3 154.8L855.7 155.3L857.5 160.2L865.8 160.3L867.1 160.0L868.7 160.4L870.1 160.0L872.8 159.6L874.9 159.5L878.5 165.9L879.7 166.6L881.7 166.7L883.3 166.4L884.5 166.9L886.5 163.4L888.1 152.5L889.7 153.5L890.4 159.5L892.9 149.5L894.5 143.4L895.9 145.0L897.0 150.6L898.9 146.4L900.0 145.4L902.5 148.8L904.1 153.8L905.3 153.6L906.8 153.2L908.0 152.2L910.5 151.8L912.1 151.3L913.5 146.3L915.3 143.8L920.0 147.3L922.1 140.0L925.5 134.2L927.6 120.8L930.6 116.6L933.9 110.5L937.7 102.6L940.7 100.8L948.2 99.0L952.4 94.7L954.5 90.6L957.1 88.3L961.3 85.9L967.2 75.4L969.7 73.0L975.6 69.8L979.0 64.0L981.5 59.7L984.8 53.1L987.0 45.8L990.7 48.5L993.3 40.6L996.2 47.9L998.3 55.5"/>
+<g data-candles>
+<rect class="ob-c ob-c--up" x="16.7" y="377.7" width="50" height="3"/>
+<rect class="ob-c ob-c--up" x="100" y="375.7" width="50" height="3"/>
+<rect class="ob-c ob-c--up" x="183.3" y="369" width="50" height="7"/>
+<rect class="ob-c ob-c--up" x="266.7" y="358.5" width="50" height="10.5"/>
+<rect class="ob-c ob-c--dn" x="350" y="357.1" width="50" height="3"/>
+<rect class="ob-c ob-c--dn" x="433.3" y="358.7" width="50" height="3.9"/>
+<rect class="ob-c ob-c--up" x="516.7" y="354.1" width="50" height="8.5"/>
+<rect class="ob-c ob-c--up" x="600" y="323.5" width="50" height="30.6"/>
+<rect class="ob-c ob-c--up" x="683.3" y="247.2" width="50" height="76.3"/>
+<rect class="ob-c ob-c--up" x="766.7" y="156.9" width="50" height="90.3"/>
+<rect class="ob-c ob-c--up" x="850" y="143.8" width="50" height="13.1"/>
+<rect class="ob-c ob-c--up" x="933.3" y="55.5" width="50" height="88.3"/>
+</g>
+</svg>
+<span class="ob-y" style="top:100.0%" aria-hidden="true">0</span>
+<span class="ob-y" style="top:75.0%" aria-hidden="true">50K</span>
+<span class="ob-y" style="top:50.0%" aria-hidden="true">100K</span>
+<span class="ob-y" style="top:25.0%" aria-hidden="true">150K</span>
+<span class="ob-y" style="top:0.0%" aria-hidden="true">200K</span>
+<span class="ob-x" style="left:4.17%" aria-hidden="true">2015</span>
+<span class="ob-x ob-x--alt" style="left:12.50%" aria-hidden="true">2016</span>
+<span class="ob-x" style="left:20.83%" aria-hidden="true">2017</span>
+<span class="ob-x ob-x--alt" style="left:29.17%" aria-hidden="true">2018</span>
+<span class="ob-x" style="left:37.50%" aria-hidden="true">2019</span>
+<span class="ob-x ob-x--alt" style="left:45.83%" aria-hidden="true">2020</span>
+<span class="ob-x" style="left:54.17%" aria-hidden="true">2021</span>
+<span class="ob-x ob-x--alt" style="left:62.50%" aria-hidden="true">2022</span>
+<span class="ob-x" style="left:70.83%" aria-hidden="true">2023</span>
+<span class="ob-x ob-x--alt" style="left:79.17%" aria-hidden="true">2024</span>
+<span class="ob-x" style="left:87.50%" aria-hidden="true">2025</span>
+<span class="ob-x ob-x--alt" style="left:95.83%" aria-hidden="true">2026</span>
+<button class="ob-pick" type="button" hidden data-year="2015" style="left:0.00%;width:8.33%" aria-pressed="false" aria-label="2015, rising year: balance from USD 10,000.00 to USD 10,803.62, net 803.62, 84 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2016" style="left:8.33%;width:8.33%" aria-pressed="false" aria-label="2016, rising year: balance from USD 10,803.62 to USD 11,976.92, net 1,173.30, 86 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2017" style="left:16.67%;width:8.33%" aria-pressed="false" aria-label="2017, rising year: balance from USD 11,976.92 to USD 15,508.76, net 3,531.84, 85 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2018" style="left:25.00%;width:8.33%" aria-pressed="false" aria-label="2018, rising year: balance from USD 15,508.76 to USD 20,774.54, net 5,265.78, 84 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2019" style="left:33.33%;width:8.33%" aria-pressed="false" aria-label="2019, falling year: balance from USD 20,774.54 to USD 20,639.05, net -135.49, 96 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2020" style="left:41.67%;width:8.33%" aria-pressed="false" aria-label="2020, falling year: balance from USD 20,639.05 to USD 18,707.60, net -1,931.45, 107 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2021" style="left:50.00%;width:8.33%" aria-pressed="false" aria-label="2021, rising year: balance from USD 18,707.60 to USD 22,971.08, net 4,263.48, 96 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2022" style="left:58.33%;width:8.33%" aria-pressed="false" aria-label="2022, rising year: balance from USD 22,971.08 to USD 38,242.49, net 15,271.41, 99 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2023" style="left:66.67%;width:8.33%" aria-pressed="false" aria-label="2023, rising year: balance from USD 38,242.49 to USD 76,395.58, net 38,153.09, 102 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2024" style="left:75.00%;width:8.33%" aria-pressed="false" aria-label="2024, rising year: balance from USD 76,395.58 to USD 121,572.17, net 45,176.59, 109 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2025" style="left:83.33%;width:8.33%" aria-pressed="false" aria-label="2025, rising year: balance from USD 121,572.17 to USD 128,097.55, net 6,525.38, 88 trades"></button>
+<button class="ob-pick" type="button" hidden data-year="2026" style="left:91.67%;width:8.33%" aria-pressed="false" aria-label="2026, rising year: balance from USD 128,097.55 to USD 172,267.60, net 44,170.05, 35 trades"></button>
+</div>
+<p class="key"><span><i class="sw sw--up"></i>Rising year</span><span><i class="sw sw--dn"></i>Falling year</span><span><i class="sw sw--week"></i>Weekly balance</span><span><i class="sw sw--dep"></i>The deposit</span></p>
+<p class="ob-read" data-read hidden></p>
+<figcaption>A backtest on MetaQuotes demo price history, not a promise of future results. The later years were used to develop the EA, so most of this report is in-sample. Each candle runs from the balance at the start of a year to the balance at its end. It has no wicks: the weekly balance is not a year's true high and low. The thin line is the weekly balance, after the last trade of each week. Every year gets the same width, and the last year ends on 18 Jul 2026. <a href="assets/onebar-gold-ea.json">The weekly data (JSON)</a></figcaption>
+</figure>
+<figure class="ob-fig ob-zoom">
+<p class="ob-zoom__t"><b>2019 and 2020, enlarged</b> <span>Own scale: 18K to 23K, not from zero</span></p>
+<div class="ob-plot" role="img" aria-label="2019 fell from USD 20,774.54 to USD 20,639.05. 2020 fell from USD 20,639.05 to USD 18,707.60. Enlarged on its own scale from 18K to 23K">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1000 400" preserveAspectRatio="none">
+<rect class="ob-z" x="60" y="178" width="380" height="10.9"/>
+<rect class="ob-z" x="560" y="188.9" width="380" height="154.5"/>
+<path class="ob-week" d="M2.7 164.1L11.0 151.8L21.9 193.8L32.9 204.3L41.1 202.5L52.1 199.4L61.6 193.9L67.1 191.5L90.4 232.5L95.9 235.7L106.8 236.6L128.8 240L135.6 234.5L157.5 239.3L167.1 240.2L176.7 245.4L180.8 239.3L194.5 232.9L204.1 198.5L215.1 142.7L223.3 177L231.5 146.2L238.4 130L249.3 112.9L260.3 66.2L271.2 61.4L280.8 60.9L291.8 120.5L297.3 119.5L309.6 115.6L320.5 119.2L328.8 115.4L337.0 113.9L347.9 148.5L358.9 144.5L364.4 142.5L376.7 149.5L384.9 151.7L395.9 158.6L406.8 155.8L416.4 163L434.2 155.9L442.5 166.3L454.8 173.3L464.4 188.6L472.6 180.8L482.2 185.6L501.4 192.5L521.9 190.5L531.4 182.8L541.0 171.4L550.5 147.3L560.1 163.5L568.3 196.3L577.9 199.6L588.8 203.1L595.6 206.4L607.9 211.3L616.1 219.6L627.0 227.9L635.2 238L644.8 238.8L654.4 241L663.9 244.7L674.9 254.9L684.4 254.9L703.6 252.5L709.0 255.7L721.3 260.6L732.2 289.6L741.8 295.2L748.6 294.7L758.2 292.3L767.8 288.9L780.1 297.3L789.6 300.5L799.2 308.5L807.4 311.5L812.8 314.6L826.5 304.9L832.0 308.2L845.6 304.6L853.8 350L875.7 353.4L883.9 362.8L894.8 368.9L898.9 371.8L913.9 369.3L923.5 379.8L933.1 376.6L942.6 378.1L950.8 381.3L961.7 380.7L965.8 374.3L979.5 340L989.1 323.1L998.6 343.4"/>
+</svg>
+<span class="ob-y" style="top:100.0%" aria-hidden="true">18K</span>
+<span class="ob-y" style="top:80.0%" aria-hidden="true">19K</span>
+<span class="ob-y" style="top:60.0%" aria-hidden="true">20K</span>
+<span class="ob-y" style="top:40.0%" aria-hidden="true">21K</span>
+<span class="ob-y" style="top:20.0%" aria-hidden="true">22K</span>
+<span class="ob-y" style="top:0.0%" aria-hidden="true">23K</span>
+<span class="ob-x" style="left:25.00%" aria-hidden="true">2019<b class="ob-fall">Falling, -135.49</b></span>
+<span class="ob-x" style="left:75.00%" aria-hidden="true">2020<b class="ob-fall">Falling, -1,931.45</b></span>
+</div>
+<p class="key"><span><i class="sw sw--dn"></i>Falling year</span><span><i class="sw sw--week"></i>Weekly balance</span></p>
+<figcaption>The same two candles as above. A backtest on MetaQuotes demo price history, not a promise of future results. The later years were used to develop the EA, so most of this report is in-sample.</figcaption>
+</figure>
+<div class="ob-scroll" tabindex="0" role="region" aria-label="Results by year">
+<table class="ob-table ob-years">
+<caption>Results by year. A backtest, not a promise of future results. Most of this report is in-sample.</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Trades</th><th scope="col">Net, USD</th><th scope="col">End balance, USD</th></tr></thead>
+<tbody>
+<tr><th scope="row">2015</th><td>84</td><td>803.62</td><td>10,803.62</td></tr>
+<tr><th scope="row">2016</th><td>86</td><td>1,173.30</td><td>11,976.92</td></tr>
+<tr><th scope="row">2017</th><td>85</td><td>3,531.84</td><td>15,508.76</td></tr>
+<tr><th scope="row">2018</th><td>84</td><td>5,265.78</td><td>20,774.54</td></tr>
+<tr class="is-loss"><th scope="row">2019 <small>falling</small></th><td>96</td><td>-135.49</td><td>20,639.05</td></tr>
+<tr class="is-loss"><th scope="row">2020 <small>falling</small></th><td>107</td><td>-1,931.45</td><td>18,707.60</td></tr>
+<tr><th scope="row">2021</th><td>96</td><td>4,263.48</td><td>22,971.08</td></tr>
+<tr><th scope="row">2022</th><td>99</td><td>15,271.41</td><td>38,242.49</td></tr>
+<tr><th scope="row">2023</th><td>102</td><td>38,153.09</td><td>76,395.58</td></tr>
+<tr><th scope="row">2024</th><td>109</td><td>45,176.59</td><td>121,572.17</td></tr>
+<tr><th scope="row">2025</th><td>88</td><td>6,525.38</td><td>128,097.55</td></tr>
+<tr><th scope="row">2026 (to 18 Jul)</th><td>35</td><td>44,170.05</td><td>172,267.60</td></tr>
+</tbody>
+</table>
+</div>
+<details class="ob-details">
+<summary>All report figures and inputs</summary>
+<div class="ob-scroll" tabindex="0" role="region" aria-label="All report figures and inputs">
+<table class="ob-table">
+<caption>Strategy Tester figures. A backtest, not a promise of future results. Most of this report is in-sample.</caption>
+<tbody>
+<tr><th scope="row">Gross Profit</th><td>356,094.19</td></tr>
+<tr><th scope="row">Gross Loss</th><td>-193,826.59</td></tr>
+<tr><th scope="row">Expected Payoff</th><td>151.51</td></tr>
+<tr><th scope="row">Recovery Factor</th><td>9.14</td></tr>
+<tr><th scope="row">Balance Drawdown Maximal</th><td>15,964.65 (12.06%)</td></tr>
+<tr><th scope="row">Balance Drawdown Relative</th><td>20.52% (4,706.44)</td></tr>
+<tr><th scope="row">Equity Drawdown Maximal</th><td>17,754.34 (13.25%)</td></tr>
+<tr><th scope="row">Equity Drawdown Relative</th><td>21.53% (4,982.73)</td></tr>
+<tr><th scope="row">Profit Trades (% of total)</th><td>668 (62.37%)</td></tr>
+<tr><th scope="row">Loss Trades (% of total)</th><td>403 (37.63%)</td></tr>
+<tr><th scope="row">Short Trades (won %)</th><td>0 (0.00%)</td></tr>
+<tr><th scope="row">Long Trades (won %)</th><td>1,071 (62.37%)</td></tr>
+<tr><th scope="row">Largest profit trade</th><td>6,916.76</td></tr>
+<tr><th scope="row">Largest loss trade</th><td>-3,773.92</td></tr>
+<tr><th scope="row">Average profit trade</th><td>533.08</td></tr>
+<tr><th scope="row">Average loss trade</th><td>-480.96</td></tr>
+<tr><th scope="row">Maximum consecutive wins ($)</th><td>14 (30,561.95)</td></tr>
+<tr><th scope="row">Maximum consecutive losses ($)</th><td>9 (-435.86)</td></tr>
+<tr><th scope="row">Average position holding time</th><td>0:34:02</td></tr>
+<tr><th scope="row">Maximal position holding time</th><td>35:02:52</td></tr>
+<tr><th scope="row">InpTakeProfitPts</th><td>1000.0</td></tr>
+<tr><th scope="row">InpStopLossPts</th><td>500.0</td></tr>
+<tr><th scope="row">InpEntryHour</th><td>6</td></tr>
+<tr><th scope="row">InpLastEntryHour</th><td>24</td></tr>
+<tr><th scope="row">InpEODFlat</th><td>true</td></tr>
+<tr><th scope="row">InpFlatHour</th><td>23</td></tr>
+<tr><th scope="row">InpFlatMin</th><td>50</td></tr>
+<tr><th scope="row">InpTradeLong</th><td>true</td></tr>
+<tr><th scope="row">InpTradeShort</th><td>false</td></tr>
+<tr><th scope="row">InpTrendSmaDays</th><td>0</td></tr>
+<tr><th scope="row">InpUseTrail</th><td>true</td></tr>
+<tr><th scope="row">InpTrailStartPts</th><td>300.0</td></tr>
+<tr><th scope="row">InpTrailDistPts</th><td>150.0</td></tr>
+<tr><th scope="row">InpAtrRefPts</th><td>14000.0</td></tr>
+<tr><th scope="row">InpAutoLot</th><td>true</td></tr>
+<tr><th scope="row">InpRiskPercent</th><td>2.0</td></tr>
+<tr><th scope="row">InpBelowSmaLongRisk</th><td>0.0</td></tr>
+<tr><th scope="row">InpBelowSmaShortRisk</th><td>0.0</td></tr>
+<tr><th scope="row">InpLotSize</th><td>0.1</td></tr>
+<tr><th scope="row">InpRecoveryMode</th><td>true</td></tr>
+<tr><th scope="row">InpRecentTrades</th><td>10</td></tr>
+<tr><th scope="row">InpMagicNumber</th><td>20260718</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+<!--/report-->
+        </div>
+      </section>
+
+      <section class="held" id="s7" data-scene="held" aria-labelledby="held-title">
+        <p class="line"><span>07 / What was held out</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap held__grid">
+          <h2 class="title" id="held-title">What was held out</h2>
+          <p class="lead">Only 2015 to 2019 was held out when the final configuration was chosen. The later years were used to develop the EA, so most of this report is in-sample.</p>
+          <p class="note">A fresh holdout: 2015 to 2019 had not been touched by any earlier project, so it decided between the last two configurations. History before about 2018 is built from M1 bars, which is why the report shows a mix of real and generated ticks.</p>
+<!--split-->
+<figure class="ob-fig ob-split">
+<p class="ob-caveat">Backtest · not a promise of future results · most of this report is in-sample</p>
+<div class="ob-groups" aria-hidden="true">
+<span style="flex:5">Held out · 2015 to 2019</span><span style="flex:7">Used to develop · 2020 to 2026</span>
+</div>
+<div class="ob-plot" role="img" aria-label="The same 12 yearly candles, split between the years that were held out and the years used to develop the EA">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1000 400" preserveAspectRatio="none">
+<rect class="ob-side" x="0" y="0" width="416.7" height="400"/>
+<line class="ob-deposit" x1="0" x2="1000" y1="380" y2="380"/>
+<g data-candles>
+<rect class="ob-c ob-c--up" x="16.7" y="377.7" width="50" height="3"/>
+<rect class="ob-c ob-c--up" x="100" y="375.7" width="50" height="3"/>
+<rect class="ob-c ob-c--up" x="183.3" y="369" width="50" height="7"/>
+<rect class="ob-c ob-c--up" x="266.7" y="358.5" width="50" height="10.5"/>
+<rect class="ob-c ob-c--dn" x="350" y="357.1" width="50" height="3"/>
+<rect class="ob-c ob-c--dn" x="433.3" y="358.7" width="50" height="3.9"/>
+<rect class="ob-c ob-c--up" x="516.7" y="354.1" width="50" height="8.5"/>
+<rect class="ob-c ob-c--up" x="600" y="323.5" width="50" height="30.6"/>
+<rect class="ob-c ob-c--up" x="683.3" y="247.2" width="50" height="76.3"/>
+<rect class="ob-c ob-c--up" x="766.7" y="156.9" width="50" height="90.3"/>
+<rect class="ob-c ob-c--up" x="850" y="143.8" width="50" height="13.1"/>
+<rect class="ob-c ob-c--up" x="933.3" y="55.5" width="50" height="88.3"/>
+</g>
+<line class="ob-cut" data-cut x1="416.7" x2="416.7" y1="0" y2="400"/>
+</svg>
+<span class="ob-y" style="top:100.0%" aria-hidden="true">0</span>
+<span class="ob-y" style="top:50.0%" aria-hidden="true">100K</span>
+<span class="ob-y" style="top:0.0%" aria-hidden="true">200K</span>
+<span class="ob-x" style="left:4.17%" aria-hidden="true">2015</span>
+<span class="ob-x ob-x--alt" style="left:12.50%" aria-hidden="true">2016</span>
+<span class="ob-x" style="left:20.83%" aria-hidden="true">2017</span>
+<span class="ob-x ob-x--alt" style="left:29.17%" aria-hidden="true">2018</span>
+<span class="ob-x" style="left:37.50%" aria-hidden="true">2019</span>
+<span class="ob-x ob-x--alt" style="left:45.83%" aria-hidden="true">2020</span>
+<span class="ob-x" style="left:54.17%" aria-hidden="true">2021</span>
+<span class="ob-x ob-x--alt" style="left:62.50%" aria-hidden="true">2022</span>
+<span class="ob-x" style="left:70.83%" aria-hidden="true">2023</span>
+<span class="ob-x ob-x--alt" style="left:79.17%" aria-hidden="true">2024</span>
+<span class="ob-x" style="left:87.50%" aria-hidden="true">2025</span>
+<span class="ob-x ob-x--alt" style="left:95.83%" aria-hidden="true">2026</span>
+</div>
+<p class="key"><span><i class="sw sw--up"></i>Rising year</span><span><i class="sw sw--dn"></i>Falling year</span><span><i class="sw sw--cut"></i>End of the held-out years</span><span><i class="sw sw--dep"></i>The deposit</span></p>
+<figcaption>The same yearly candles as above, cut where the held-out years end. A backtest on MetaQuotes demo price history, not a promise of future results. The later years were used to develop the EA, so most of this report is in-sample.</figcaption>
+</figure>
+<!--/split-->
+        </div>
+      </section>
+
+      <section class="closing" id="s8" data-scene="exit" aria-labelledby="rejected-title">
+        <p class="line"><span>08 / The close</span><i class="line__bar" style="--n: 8" aria-hidden="true"></i></p>
+        <div class="wrap closing__grid">
+          <div>
+            <h2 class="title" id="rejected-title">Rejected ideas</h2>
+            <ul class="ledger ledger--x">
+              <li><span>A later round of ideas (gap-day entries, dip buys, adding to winners, re-arming after a stop) all lost to v1.21 on the same tests and were rejected.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="title" id="limits-title">Limits</h2>
+            <ul class="ledger ledger--go">
+              <li><span>Strategy Tester results only. It has not traded a live account.</span></li>
+              <li><span>One broker's demo history and spread. Live spreads on gold can be wider.</span></li>
+              <li><span>Research and educational code only. Backtests are not a promise of future results.</span></li>
+            </ul>
+            <p class="note"><a href="https://github.com/Ju5t-V/mt5-expert-advisors" rel="noopener">The repo</a></p>
+          </div>
+        </div>
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">close<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row" href="index.html#work">
+              <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu__row menu__row--next" href="/work/crypto-momentum">
+              <span class="menu__t"><small class="label">Next · 06</small>Crypto cross-sectional momentum</span>
+              <img src="assets/crypto-momentum.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

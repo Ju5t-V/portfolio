@@ -1,0 +1,456 @@
+/* 6 and 7. The report and the held-out split */
+.ob-bt > :not(:first-child) {
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.ob-caveat {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.5rem var(--gutter);
+  background: var(--night);
+  color: var(--gold);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ob-run {
+  max-width: 78ch;
+  line-height: 1.5;
+}
+
+.ob-tiles {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.ob-tiles div {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--night);
+}
+
+.ob-tiles div:nth-child(1) {
+  grid-column: span 6;
+}
+
+.ob-tiles div:nth-child(2),
+.ob-tiles div:nth-child(3) {
+  grid-column: span 3;
+}
+
+.ob-tiles .ob-dd {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.ob-tiles .ob-dd :is(dt, .ob-cav) {
+  grid-column: 1 / -1;
+}
+
+.ob-tiles dt {
+  font-weight: 500;
+}
+
+.ob-tiles dd {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 1.1rem + 3vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.ob-tiles dd small {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.ob-tiles dd.ob-cav {
+  max-width: 62ch;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.ob-fig {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ob-fig figcaption {
+  max-width: 86ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ob-fig figcaption a {
+  color: var(--text);
+  text-underline-offset: 0.2em;
+}
+
+.ob-plot {
+  position: relative;
+  height: clamp(17rem, var(--view, 100svh) * 0.6, 34rem);
+  margin: 0.75rem 0 1.75rem 3rem;
+  border-bottom: 3px solid var(--night);
+  border-left: 3px solid var(--night);
+}
+
+.ob-deposit {
+  stroke: var(--night);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.ob-week {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ob-c,
+.ob-z {
+  stroke-width: 3;
+}
+
+.ob-c--up {
+  fill: var(--night);
+  stroke: var(--night);
+}
+
+.ob-c--dn,
+.ob-z {
+  fill: var(--pale);
+  stroke: var(--hot);
+}
+
+.ob-c--up.is-dim {
+  opacity: 0.6;
+}
+
+.ob-side {
+  fill: var(--pale);
+}
+
+.ob-cut {
+  stroke: var(--hot);
+  stroke-width: 5;
+}
+
+.ob-y,
+.ob-x {
+  position: absolute;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ob-y {
+  right: 100%;
+  padding-right: 0.6rem;
+  transform: translateY(-50%);
+}
+
+.ob-x {
+  top: 100%;
+  font-size: min(0.875rem, 2.2vw);
+  padding-top: 0.6rem;
+  transform: translateX(-50%);
+}
+
+.ob-pick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ob-pick[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--night);
+}
+
+.ob-pick:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+
+.ob-read:not([hidden]) {
+  min-height: 3.4em;
+  padding: 0.7rem 1rem;
+  background: var(--night);
+  color: var(--gold);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* A block, not a grid: a sticky line in a grid stays in its own row */
+.ob-split {
+  display: block;
+}
+
+.ob-split > :not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+/* Falling years, larger than the true scale allows, on an axis of their own */
+.ob-zoom {
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background: var(--pale);
+}
+
+.ob-zoom__t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  line-height: 1.3;
+}
+
+.ob-zoom__t b {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.ob-zoom .ob-plot {
+  height: clamp(15rem, var(--view, 100svh) * 0.46, 26rem);
+  margin-bottom: 3.5rem;
+}
+
+.ob-zoom .ob-z {
+  fill: var(--gold);
+  stroke-width: 5;
+}
+
+.ob-zoom .ob-x {
+  font-size: 1rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ob-fall {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--red);
+}
+
+.ob-groups {
+  display: flex;
+  margin: 1rem 0 -0.75rem 3rem;
+  font-size: clamp(0.875rem, 0.7rem + 0.8vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ob-groups span {
+  padding: 0.6rem 0.6rem;
+  background: var(--pale);
+}
+
+.ob-groups span + span {
+  background: var(--night);
+  color: var(--gold);
+}
+
+.ob-scroll {
+  overflow-x: auto;
+}
+
+.ob-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.ob-table caption {
+  padding-bottom: 0.6rem;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.ob-table th,
+.ob-table td {
+  padding: 0.5rem;
+  border-top: 2px solid var(--night);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ob-table th[scope='row'],
+.ob-table thead th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.ob-table thead th {
+  border-top: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.ob-years td,
+.ob-years th[scope='row'] {
+  padding-block: 0.6rem;
+  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.375rem);
+  line-height: 1.25;
+}
+
+.ob-years .is-loss {
+  background: var(--pale);
+}
+
+.ob-years .is-loss :is(th, td:nth-child(3)) {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.ob-years th small {
+  font-size: 0.7em;
+  font-weight: 400;
+}
+
+.ob-details {
+  border-block: 3px solid var(--night);
+}
+
+.ob-details summary {
+  padding: 0.9rem 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ob-c,
+.ob-cut {
+  transform-box: fill-box;
+}
+
+.ob-c--up {
+  transform-origin: 50% 100%;
+}
+
+.ob-c--dn,
+.ob-cut {
+  transform-origin: 50% 0;
+}
+
+.ob-fig .key {
+  margin-top: 0.1rem;
+}
+
+.sw--up,
+.sw--dn {
+  height: 0.9em;
+  width: 0.9em;
+  border: 3px solid var(--night);
+}
+
+.sw--up {
+  background: var(--night);
+}
+
+.sw--dn {
+  border-color: var(--hot);
+  background: var(--pale);
+}
+
+.sw--week {
+  border-top-width: 2px;
+}
+
+.sw--dep {
+  border-top: 2px dashed var(--night);
+}
+
+.sw--cut {
+  border-top-color: var(--hot);
+}
+
+@media (max-width: 760px) {
+  .ob-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  .ob-tiles div:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .ob-tiles div:nth-child(2),
+  .ob-tiles div:nth-child(3) {
+    grid-column: span 1;
+  }
+
+  .ob-tiles .ob-dd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ob-plot {
+    height: 17rem;
+    margin-left: 2.6rem;
+  }
+
+  .ob-groups {
+    margin-left: 2.6rem;
+  }
+
+  .ob-y {
+    font-size: 0.75rem;
+    padding-right: 0.4rem;
+  }
+
+  .ob-x {
+    font-size: min(0.75rem, 3.6vw);
+  }
+
+  .ob-zoom .ob-x {
+    font-size: 0.8125rem;
+  }
+
+  .ob-years td,
+  .ob-years th[scope='row'] {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .ob-table th,
+  .ob-table td {
+    font-size: 0.8125rem;
+  }
+
+  .ob-table thead th {
+    line-height: 1.25;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 560px) {
+  .ob-x--alt {
+    display: none;
+  }
+}

@@ -1,0 +1,520 @@
+/* Scene 3, the candle that forms; scene 4, the trade that escapes */
+.hold {
+  position: relative;
+}
+
+.stage {
+  padding: 0 var(--wall) clamp(2rem, 5vw, 4rem);
+}
+
+.board {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.chart {
+  position: relative;
+  grid-row: 2;
+  min-height: clamp(28rem, var(--view, 100svh) * 0.66, 44rem);
+  overflow: clip;
+  background: var(--pale);
+}
+
+.room {
+  --post: clamp(8px, 1.3vw, 18px);
+  position: absolute;
+  inset: 0.5rem var(--post) 0;
+  font-size: clamp(0.8125rem, 0.6rem + 0.75vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.room svg,
+.two svg,
+.ob-plot svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.room svg *,
+.two svg *,
+.ob-plot svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.post {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: var(--post);
+  height: 100%;
+  background: var(--night);
+  transform: translateY(17.38%) scaleY(0.6322);
+  transform-origin: 50% 0;
+}
+
+.post--r {
+  right: auto;
+  left: 100%;
+}
+
+.ob-body {
+  fill: var(--gold);
+}
+
+.ob-open,
+.ob-pdh,
+.ob-order,
+.ob-tp,
+.ob-sl,
+.ob-wick {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.ob-pdh,
+.ob-tp,
+.ob-sl {
+  stroke-dasharray: 8 6;
+}
+
+.ob-order {
+  stroke-width: 7;
+}
+
+.ob-wick {
+  stroke-width: 6;
+}
+
+.ob-floor {
+  fill: var(--night);
+}
+
+.ob-price {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.ob-point {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.ob-close {
+  stroke-linecap: square;
+}
+
+.ob-px {
+  stroke-width: 24;
+}
+
+.nm {
+  position: absolute;
+}
+
+.nm--open {
+  top: calc(80.6% + 0.35em);
+  left: 27%;
+}
+
+/* A name stands on the side of its line that the candle's edge is not on */
+.nm--open.is-over {
+  top: auto;
+  bottom: calc(19.4% + 0.35em);
+}
+
+.nm--pdh.is-over,
+.nm--order.is-over {
+  top: auto;
+  bottom: calc(36.8% + 0.35em);
+}
+
+.nm--wick {
+  top: calc(80.6% + 0.35em);
+  left: calc(50% + 0.75em);
+}
+
+.nm--pdh {
+  top: calc(63.2% + 0.35em);
+  left: 0.6rem;
+}
+
+.nm--order {
+  top: calc(63.2% + 0.35em);
+  left: max(20%, 0.6rem + 9.8em);
+  white-space: nowrap;
+}
+
+.nm--tp {
+  bottom: calc(94.8% + 0.2em);
+  right: 5%;
+}
+
+.nm--sl {
+  top: calc(92.2% + 0.35em);
+  left: 24%;
+}
+
+.nm--fill {
+  top: calc(63.2% + 1em);
+  left: 57%;
+}
+
+.nm--trail {
+  right: 6%;
+  bottom: 14%;
+  max-width: 22%;
+  background: var(--night);
+  color: var(--gold);
+  font-size: clamp(0.8125rem, 0.2rem + 2.3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+.nm--close {
+  top: calc(5.2% + 0.15em);
+  right: 10%;
+}
+
+/* What is happening, and the six steps, stand in the sky above the drawing, where the candle never reaches */
+.say {
+  display: grid;
+  grid-row: 1;
+  align-items: start;
+  gap: clamp(0.3rem, var(--view, 100svh) * 0.012, 1.25rem);
+  padding: clamp(0.5rem, var(--view, 100svh) * 0.02, 1.5rem) calc(clamp(8px, 1.3vw, 18px) + 0.6rem) 0;
+  background: var(--pale);
+}
+
+.readout {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, min(9.6vw, var(--view, 100svh) * 0.105), 6rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.steps {
+  display: grid;
+  gap: clamp(0.1rem, var(--view, 100svh) * 0.006, 0.35rem);
+  counter-reset: s;
+  font-size: clamp(0.8125rem, min(0.3rem + 2.2vw, 0.2rem + var(--view, 100svh) * 0.019), 1.4rem);
+  line-height: 1.15;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr);
+  justify-self: start;
+  margin-left: -0.35em;
+  padding: 0.1em 0.35em 0.15em;
+  counter-increment: s;
+}
+
+.steps li::before {
+  content: counter(s);
+}
+
+.steps li.is-todo {
+  color: var(--muted);
+}
+
+.steps li.is-on {
+  background: var(--night);
+  color: var(--gold);
+}
+
+.foot {
+  display: grid;
+  grid-row: 3;
+  gap: 0.1rem 1rem;
+  padding: 0.5rem calc(var(--wall) + 0.8rem) 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1em;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.sw {
+  display: inline-block;
+  flex: none;
+  width: 1.6em;
+  height: 0;
+  border-top: 5px solid var(--text);
+}
+
+/* 4. The one that got out: two candles in the dark, and the only line that crosses a wall */
+.stage--out {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+}
+
+.out__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.6rem 3rem;
+  padding-inline: var(--gutter) calc(var(--gutter) + 0.5rem);
+}
+
+.st--ob .out__head .lead {
+  max-width: 24ch;
+  font-size: clamp(1.2rem, 0.9rem + 0.9vw, 1.6rem);
+}
+
+.outfig {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.outfig .tagline {
+  padding-inline: var(--gutter);
+}
+
+.two {
+  position: relative;
+  min-height: clamp(19rem, var(--view, 100svh) * 0.62, 40rem);
+  overflow: clip;
+  font-size: clamp(0.8125rem, 0.6rem + 0.75vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.wall,
+.shard {
+  fill: var(--gold);
+}
+
+.shard {
+  transform: translate(calc(var(--dx) * var(--q, 1)), calc(var(--dy) * var(--q, 1))) rotate(calc(var(--r) * var(--q, 1)));
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.tw {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 7;
+}
+
+.tsl {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.trade {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: clamp(8px, 1.15vw, 18px);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hit {
+  position: absolute;
+  top: 76%;
+  left: 90.5%;
+  width: clamp(2rem, 4vw, 3.5rem);
+  aspect-ratio: 1;
+  background: var(--hot);
+  clip-path: polygon(14% 0, 50% 36%, 86% 0, 100% 14%, 64% 50%, 100% 86%, 86% 100%, 50% 64%, 14% 100%, 0 86%, 36% 50%, 0 14%);
+  translate: -50% -50%;
+}
+
+.tn {
+  position: absolute;
+  color: var(--text);
+}
+
+.tn--trade,
+.tn--sl,
+.tn--sl2 {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.tn--trade {
+  top: 16%;
+  left: 3%;
+  max-width: 22%;
+  font-size: 1.15em;
+}
+
+.tn--mid {
+  top: 13%;
+  left: 48.5%;
+}
+
+.tn--next {
+  bottom: 78%;
+  left: 65%;
+  max-width: 13%;
+}
+
+.tn--sl {
+  bottom: calc(24% + 0.3em);
+  left: 7%;
+}
+
+.tn--sl2 {
+  bottom: calc(24% + 0.3em);
+  left: 66%;
+  max-width: 17%;
+}
+
+.tn--hit {
+  top: 90%;
+  right: 4%;
+}
+
+.out__copy {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.out__copy > p:first-child {
+  max-width: 48ch;
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4rem);
+  line-height: 1.4;
+}
+
+.ob-hold {
+  display: grid;
+  gap: 2rem;
+}
+
+.ob-hold div {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 3.5rem;
+  background:
+    linear-gradient(var(--hot), var(--hot)) 0 calc(100% - 0.75rem) / calc(var(--h) / 36 * 100%) 1rem no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 100% / 66.667% 2.5rem no-repeat;
+}
+
+.ob-hold dt {
+  color: var(--muted);
+}
+
+.ob-hold dd {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 1rem + 10vw, 9.5rem);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.ob-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sw--day {
+  height: 0.9em;
+  border: 0;
+  background: var(--gold);
+}
+
+.sw--trade {
+  border-top: 6px solid var(--hot);
+}
+
+@media (min-width: 761px) and (min-aspect-ratio: 1 / 1) {
+  .say {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0 clamp(1.5rem, 3vw, 4rem);
+  }
+
+  .readout {
+    font-size: clamp(2rem, min(5.6vw, var(--view, 100svh) * 0.105), 7.5rem);
+  }
+}
+
+@media (min-width: 1000px) {
+  .out__head {
+    flex-wrap: nowrap;
+  }
+
+  .out__head .title {
+    font-size: clamp(4rem, 6vw, 7rem);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .foot,
+  .foot .key {
+    font-size: 0.8125rem;
+  }
+
+  .room {
+    font-size: min(clamp(0.8125rem, 0.6rem + 0.75vw, 1.1875rem), 4.1vw);
+  }
+
+  .nm--pdh {
+    max-width: 5em;
+  }
+
+  .nm--trail {
+    font-size: min(clamp(0.8125rem, 0.2rem + 2.3vw, 2.25rem), 4.1vw);
+  }
+
+  .nm--order {
+    left: calc(0.6rem + 5.4em);
+  }
+
+  .nm--fill {
+    font-size: min(1em, 3.6vw);
+  }
+
+  .tn--trade {
+    max-width: 38%;
+    font-size: 1em;
+  }
+
+  .tn--mid {
+    top: auto;
+    right: 53%;
+    bottom: calc(87% + 0.3em);
+    left: auto;
+  }
+}
