@@ -42,7 +42,7 @@ Every push to `main` runs CI (`.github/workflows/ci.yml`, Node 24), in this orde
 5. `npm run check:links`
 6. `npm run build` (its `prebuild` step runs `check-confirm.ts` and `build-rebuild.ts`)
 7. `npm run test:e2e`: Playwright with axe accessibility checks
-8. `npx lhci autorun`: Lighthouse CI, mobile, 3 runs each on home, about and two case studies. It fails the build below performance 0.95, accessibility 1.0, best practices 0.95, SEO 1.0, or LCP above 2 s.
+8. `npx lhci autorun`: Lighthouse CI, mobile, 3 runs each on home, about and two case studies. It fails the build below performance 0.95 (0.90 on home), accessibility 1.0, best practices 0.95, SEO 1.0, or LCP above 2 s.
 
 Rules the team works to: a task is done only when it has run for real and the evidence is linked; bugs need a failing reproduction first; V approves frames and wording before any commit or deploy; only `main` is pushed.
 

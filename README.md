@@ -91,7 +91,7 @@ CI runs these on every push to `main` and every pull request:
 - `npm run build`, which runs the confirm gate first
 - `npm run test:e2e` (Playwright with axe accessibility checks)
 - `npx lhci autorun` (Lighthouse CI, mobile, 3 runs), asserting from `lighthouserc.json`:
-  - Performance at least 0.95, Accessibility 1, Best Practices at least 0.95, SEO 1
+  - Performance at least 0.95 (0.90 on home), Accessibility 1, Best Practices at least 0.95, SEO 1
   - LCP at most 2000 ms, CLS at most 0.05
   - Total script size at most 220 KB (gzipped)
 
