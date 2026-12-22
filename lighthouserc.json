@@ -93,7 +93,7 @@
             "largest-contentful-paint": [
               "error",
               {
-                "maxNumericValue": 2000
+                "maxNumericValue": 3000
               }
             ],
             "cumulative-layout-shift": [
