@@ -1,0 +1,9 @@
+## Problem
+
+Turn one product photo into a short product video without modelling by hand. A photo goes in, and a 10 s, 1080x1920 H.264 video, a poster still and a .blend file come out.
+
+## What I built
+
+The pipeline is a graph of nodes, from product photos to export, saved as one JSON file. TripoSR builds a 3D model from the photo and a clean body is rebuilt from its silhouette. Blender renders the shots, with EEVEE for previews and Cycles for finals, and ffmpeg joins them.
+
+This case study is a rebuilt page: the live version is `prototype/blender-product-video.html`, and this file only keeps the facts the project list reads.

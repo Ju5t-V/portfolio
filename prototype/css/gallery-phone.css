@@ -60,7 +60,7 @@
 }
 
 .card__index::after {
-  content: ' / 08';
+  content: ' / 10';
   font-size: 0.45em;
   color: var(--muted);
 }
@@ -74,7 +74,7 @@
   object-fit: contain;
 }
 
-:is(.card--f, .card--g, .card--h) .card__media {
+:is(.card--f, .card--g, .card--h, .card--i, .card--j) .card__media {
   aspect-ratio: 4 / 3;
 }
 
@@ -155,7 +155,7 @@
 
 /* Short phones: these cards have the tallest plates, so the signature takes only the space left over. */
 @media (max-height: 620px) {
-  :is(.card--f, .card--g, .card--h) .sig {
+  :is(.card--f, .card--g, .card--h, .card--i, .card--j) .sig {
     flex-basis: 0;
     padding: 0;
   }

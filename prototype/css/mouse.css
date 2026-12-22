@@ -1,0 +1,341 @@
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+}
+
+.hero__title {
+  grid-column: 1 / -1;
+}
+
+.hero__copy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero__fig img {
+  width: 100%;
+  height: auto;
+  background: #3b3b3b;
+}
+
+.hero__fig figcaption {
+  max-width: 60ch;
+}
+
+/* 2. Problem */
+.problem {
+  --bg: #dcdcd8;
+}
+
+.problem__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  padding: var(--section) var(--gutter);
+}
+
+.problem .paper-title {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.problem__copy {
+  grid-column: 1 / 8;
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.facts {
+  grid-column: 9 / -1;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.facts div {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--text);
+}
+
+.facts dd {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
+  line-height: 1;
+}
+
+/* 3. What changed */
+.changes .wrap {
+  display: grid;
+  gap: 2rem;
+}
+
+.plate img {
+  width: 100%;
+  height: auto;
+  background: #3b3b3b;
+}
+
+.plate--fit {
+  max-width: 22rem;
+  margin-top: 0.5rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.steps b {
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.steps h3 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.steps p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.note {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+/* 4. The live shell */
+.live .wrap {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.live__head {
+  display: grid;
+  gap: 1rem;
+  max-width: 60ch;
+}
+
+.shell {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 70svh;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 40%, #2a2a2a, #0f0f0f 70%);
+  overflow: hidden;
+}
+
+.shell__still img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shell__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.shell__gl:active {
+  cursor: grabbing;
+}
+
+.shell__cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cut, 50) * 1%);
+  width: 1px;
+  background: var(--red);
+  pointer-events: none;
+}
+
+.shell__tag {
+  position: absolute;
+  top: 0.75rem;
+  margin: 0;
+  pointer-events: none;
+}
+
+.shell__tag--a {
+  left: 0.75rem;
+}
+
+.shell__tag--b {
+  right: 0.75rem;
+}
+
+.shell.is-live .shell__still {
+  visibility: hidden;
+}
+
+.wipe {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wipe__range {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--red);
+  background: none;
+}
+
+/* 5. Simulated result */
+.result {
+  --bg: #dcdcd8;
+}
+
+.result .wrap {
+  display: grid;
+  gap: 2rem;
+}
+
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.gauge {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--text);
+}
+
+.gauge h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.gauge__rows {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.gauge__rows li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 6rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.gauge__bar {
+  height: 1.5rem;
+  background: var(--muted);
+  transform-origin: 0 0;
+  transform: scaleX(calc(var(--v) / var(--max, 1)));
+}
+
+.gauge:nth-child(1) {
+  --max: 0.1513;
+}
+
+.gauge:nth-child(2) {
+  --max: 3.178;
+}
+
+.is-new .gauge__bar {
+  background: var(--red);
+}
+
+.gauge__rows b {
+  text-align: right;
+  font-weight: 500;
+}
+
+.gauge__drop {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.gauge__drop b {
+  font-size: clamp(2.5rem, 1rem + 4vw, 4.5rem);
+  line-height: 1;
+  color: var(--red);
+}
+
+/* 6. Limits and next */
+.limits-s .paper-title {
+  font-size: clamp(2.5rem, 0.8rem + 6vw, 6rem);
+}
+
+@media (max-width: 760px) {
+  .hero__grid {
+    display: block;
+  }
+
+  .hero__copy {
+    margin: 1.5rem 0;
+  }
+
+  .problem__grid {
+    display: block;
+  }
+
+  .facts {
+    margin-top: 2.5rem;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .shell {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gauges {
+    grid-template-columns: 1fr;
+  }
+
+  .gauge__rows li {
+    grid-template-columns: 4.25rem minmax(0, 1fr) 5.25rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.credit--exit {
+  padding: 1.5rem var(--gutter) 2.5rem;
+}
+
+.wipe[hidden] {
+  display: none;
+}

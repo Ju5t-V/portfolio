@@ -98,7 +98,7 @@ function buildPanel(card) {
   group('tl', line('card__pop-n', n), info.querySelector('.card__title'), info.querySelector('.card__tag'));
   group('tr', line('card__pop-status', parts.join(' · ')), pop('role'));
   group('l', pop('stack'));
-  for (const [h, items] of runs) group(h.textContent === 'Results' ? 'b' : 'r', h, ...items);
+  for (const [h, items] of runs) group(/^(Results|Credit)$/.test(h.textContent) ? 'b' : 'r', h, ...items);
   if (act) group('b', line('card__pop-act', `${act} →`));
   // Keeps the button's accessible name to title and tag.
   Object.values(groups).forEach((g) => g.querySelectorAll('.card__pop').forEach((el) => (el.ariaHidden = 'true')));
@@ -162,6 +162,8 @@ export function createGallery({ canvas, cards, section, pulls, onFocus = () => {
       },
     });
     const ready = () => {
+      // A placeholder is smaller than its box, and three sizes the mip levels from the box.
+      if (img.hasAttribute('data-src')) return;
       // Crossing 760 px can swap the <picture> source for one of another size, which needs fresh GPU storage.
       tex.dispose();
       tex.needsUpdate = true;

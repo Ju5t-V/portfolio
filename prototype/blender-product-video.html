@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blender product video — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/blender.css" />
+    <link rel="stylesheet" href="css/blender-motion.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/blender.js"></script>
+  </head>
+  <body class="st st--blender">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 09 / 10</span>
+    </header>
+
+    <main>
+      <section class="hero" id="s1" data-scene="photo" aria-labelledby="hero-title">
+        <p class="line"><span>01 / Photo in</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="hero__grid">
+          <h1 class="hero__title" id="hero-title">Blender product video</h1>
+          <div class="hero__copy">
+            <p class="hero__tag">One product photo in. A ten-second vertical video out, built in Blender from a node graph.</p>
+            <dl class="bios">
+              <div><dt>Status</dt><dd>In progress</dd></div>
+              <div><dt>Period</dt><dd>2026</dd></div>
+              <div><dt>Role</dt><dd>Directed a Claude PM, which ran Codex and Claude workers</dd></div>
+              <div><dt>Stack</dt><dd>Blender, Python, TripoSR, ffmpeg</dd></div>
+            </dl>
+          </div>
+          <div class="pair">
+            <figure class="pair__in">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/photo-phone.webp" />
+                <img src="assets/blender/photo.webp" alt="A clear glass perfume bottle with a ribbed front and a black cap, standing on a pale wooden shelf." width="960" height="720" fetchpriority="high" />
+              </picture>
+              <figcaption class="label figtag">In · the test photo</figcaption>
+            </figure>
+            <p class="pair__arrow" aria-hidden="true"></p>
+            <figure class="pair__out">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/hero-phone.webp" />
+                <img src="assets/blender/hero.webp" alt="A rendered perfume bottle with ribbed glass and a plain label reading PERFUME, lit from the side in a dark teal studio, standing on a mirror floor." width="720" height="1280" fetchpriority="high" />
+              </picture>
+              <figcaption class="label figtag">Out · a frame it rendered</figcaption>
+            </figure>
+          </div>
+          <p class="credit" data-credit>
+            <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Test photo</a> by Santeri Viinamäki,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> (cropped and resized); the bottle in the renders is modelled from it.
+          </p>
+        </div>
+      </section>
+
+      <section class="graph light" id="s2" data-scene="graph" aria-labelledby="graph-title">
+        <p class="line"><span>02 / The graph</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="paper-title" id="graph-title">The graph</h2>
+          <p class="lead">Every stage is a node. The graph is saved as one JSON file, and it is the only thing the canvas, the runner and Blender share.</p>
+          <div class="graph__nodes">
+            <i class="graph__wire" aria-hidden="true"></i>
+            <ol class="nodes">
+              <li class="node"><b>01</b><h3>Product photos</h3><p>The photo goes in.</p></li>
+              <li class="node"><b>02</b><h3>Product info</h3><p>Its name and real-world size.</p></li>
+              <li class="node"><b>03</b><h3>Brief to storyboard</h3><p>An AI agent writes the shot list; the graph checks it against a schema.</p></li>
+              <li class="node"><b>04</b><h3>3D model</h3><p>TripoSR builds a mesh from the photo; a clean body is fitted over it.</p></li>
+              <li class="node"><b>05</b><h3>Look</h3><p>Glass and liquid, the set, the lights, optional haze.</p></li>
+              <li class="node"><b>06</b><h3>Shots</h3><p>Nine shot types, such as orbit, push-in, spray and bloom.</p></li>
+              <li class="node"><b>07</b><h3>Edit</h3><p>ffmpeg joins the clips and adds an end card.</p></li>
+              <li class="node node--out"><b>08</b><h3>Export</h3><p>H.264 in 9:16, 1:1 and 16:9.</p></li>
+            </ol>
+          </div>
+          <p class="note">Each node has a cache key made from its own settings and the nodes before it. Change only the look, and Blender runs again but the 3D model is not made again.</p>
+        </div>
+      </section>
+
+      <section class="build" id="s3" data-scene="build" aria-labelledby="build-title">
+        <p class="line"><span>03 / Build and render</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="build__grid">
+          <div class="copy">
+            <h2 class="game-title" id="build-title">Build and render</h2>
+            <p>Blender builds the scene from the graph: clear glass with a tinted liquid, a studio set, a light rig and a camera that fits the bottle. EEVEE draws quick previews. Cycles draws the finals on the GPU.</p>
+            <p>The hero frame was rendered at four sample counts. Sixty-four samples was chosen: it shows no visible difference to 256.</p>
+          </div>
+          <figure class="spp" role="group" aria-labelledby="spp-cap">
+            <ul class="spp__rows">
+              <li style="--s: 10.4"><span class="spp__n">32 samples</span><i class="spp__bar" aria-hidden="true"></i><b class="spp__t"><span data-from="0" data-to="10.4" data-dp="1">10.4</span> s</b></li>
+              <li class="is-pick" style="--s: 12.1"><span class="spp__n">64 samples</span><i class="spp__bar" aria-hidden="true"></i><b class="spp__t"><span data-from="0" data-to="12.1" data-dp="1">12.1</span> s</b></li>
+              <li style="--s: 15.4"><span class="spp__n">128 samples</span><i class="spp__bar" aria-hidden="true"></i><b class="spp__t"><span data-from="0" data-to="15.4" data-dp="1">15.4</span> s</b></li>
+              <li style="--s: 21.7"><span class="spp__n">256 samples</span><i class="spp__bar" aria-hidden="true"></i><b class="spp__t"><span data-from="0" data-to="21.7" data-dp="1">21.7</span> s</b></li>
+            </ul>
+            <figcaption class="label" id="spp-cap">One 1080×1920 hero frame, seconds per run. One or two other Blender processes were seen on the machine, so the times may be slow.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="frames" id="s4" data-scene="frames" aria-labelledby="frames-title">
+        <p class="line"><span>04 / Frames so far</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="frames__stage">
+          <div class="frames__head">
+            <h2 class="game-title" id="frames-title">Frames so far</h2>
+            <p>Nine frames from the test renders: three stills and six key frames of the bloom shot, where a flower grows and the bottle slides out of it.</p>
+          </div>
+          <ol class="reel">
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/hero-phone.webp" />
+                <img src="assets/blender/hero.webp" alt="The dark studio hero frame: a ribbed glass bottle with a black cap and a plain label, lit in teal." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Hero</b> 64 samples, 12.1 s</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/cinematic-phone.webp" />
+                <img src="assets/blender/cinematic.webp" alt="The bottle in a warm cinematic world: amber glass, sparks drifting in the dark and chunks of ice at its base." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Cinematic</b> 256 samples, 57.5 s</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/pastel-phone.webp" />
+                <img src="assets/blender/pastel.webp" alt="The bottle in a pastel world: a lilac backdrop, a rose on a dark branch and pale petals on the floor." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Pastel</b> 256 samples, 37.9 s</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/bloom-1-phone.webp" />
+                <img src="assets/blender/bloom-1.webp" alt="A green bud breaking out of cracked soil on a lilac ground." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Bloom</b> frame 20 of 192</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/bloom-2-phone.webp" />
+                <img src="assets/blender/bloom-2.webp" alt="A pale blue flower fully open on its stem, with the top of a bottle cap just showing in its centre." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Bloom</b> frame 76 of 192</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/bloom-3-phone.webp" />
+                <img src="assets/blender/bloom-3.webp" alt="The bottle rising out of the centre of the open flower." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Bloom</b> frame 100 of 192</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/bloom-4-phone.webp" />
+                <img src="assets/blender/bloom-4.webp" alt="The flower tilted over, with the bottle sliding down one of its petals." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Bloom</b> frame 134 of 192</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/bloom-5-phone.webp" />
+                <img src="assets/blender/bloom-5.webp" alt="The bottle standing on the floor beneath the flower, which has rolled up toward the top of the frame." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Bloom</b> frame 156 of 192</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/bloom-6-phone.webp" />
+                <img src="assets/blender/bloom-6.webp" alt="A close view of the bottle on the floor with its plain label, and two petals beside it." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Bloom</b> frame 192 of 192</p>
+            </li>
+          </ol>
+          <p class="credit">
+            <a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg" rel="noopener">Test photo</a> by Santeri Viinamäki,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> (cropped and resized); the bottle in the renders is modelled from it.
+          </p>
+        </div>
+      </section>
+
+      <section class="motion light" id="s5" data-scene="motion" aria-labelledby="motion-title">
+        <p class="line"><span>05 / Motion</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="paper-title" id="motion-title">Motion</h2>
+          <ul class="clips">
+            <li>
+              <figure class="clip">
+                <video aria-label="The perfume bottle rocking as the liquid inside it slops from side to side" poster="assets/blender/slosh-poster.webp" width="540" height="960" muted playsinline loop preload="none">
+                  <source src="assets/blender/slosh.mp4" type="video/mp4" />
+                </video>
+                <button class="clipbtn" type="button" hidden></button>
+              </figure>
+              <p class="label"><b>Slosh</b> a 3 s test</p>
+            </li>
+            <li>
+              <figure class="clip">
+                <video aria-label="A fine mist spraying from the perfume bottle's atomizer" poster="assets/blender/spray-poster.webp" width="540" height="960" muted playsinline loop preload="none">
+                  <source src="assets/blender/spray.mp4" type="video/mp4" />
+                </video>
+                <button class="clipbtn" type="button" hidden></button>
+              </figure>
+              <p class="label"><b>Spray</b> a 3 s test</p>
+            </li>
+            <li>
+              <figure class="clip">
+                <video aria-label="A flower grows from the soil, opens, and the perfume bottle slides out of it" poster="assets/blender/bloom-poster.webp" width="540" height="960" muted playsinline loop preload="none">
+                  <source src="assets/blender/bloom.mp4" type="video/mp4" />
+                </video>
+                <button class="clipbtn" type="button" hidden></button>
+              </figure>
+              <p class="label"><b>Bloom</b> the 8 s preview</p>
+            </li>
+          </ul>
+          <p class="note">Silent loops. The renders have no sound track here.</p>
+        </div>
+      </section>
+
+      <section class="out" id="s6" data-scene="out" aria-labelledby="out-title">
+        <p class="line"><span>06 / Video out</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="game-title" id="out-title">Video out</h2>
+          <dl class="specs">
+            <div><dt class="label">Length</dt><dd>10.0 s</dd></div>
+            <div><dt class="label">Size</dt><dd>1080×1920</dd></div>
+            <div><dt class="label">Rate</dt><dd>24 fps</dd></div>
+            <div><dt class="label">Frames</dt><dd>240</dd></div>
+          </dl>
+          <p class="note">An H.264 video, plus a poster still and the .blend file it was built from.</p>
+          <div class="limits">
+            <div class="limits__col">
+              <h3 class="game-title">Limits</h3>
+              <ul class="ledger ledger--x">
+                <li>One photo gives a lumpy 3D shape. The body is rebuilt from the photo’s silhouette and matches its slices to a mean error of 1.69 mm.</li>
+                <li>The label reads PERFUME: it is placeholder art on a test bottle.</li>
+                <li>The soda ads are not shown, because their bottle photo carries a real brand’s label.</li>
+                <li>The six bloom frames and the 8 s clip were rendered before the last bloom fixes (crack outline, petal cut at the edge, stamens over the label). The fixed version is not shown here.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exit" id="s7" data-scene="exit" aria-labelledby="exit-title">
+        <p class="line"><span>07 / Exit</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">close<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row" href="index.html#work">
+              <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu__row menu__row--next" href="mouse-shell.html">
+              <span class="menu__t"><small class="label">Next · 10</small>3D mouse shell</span>
+              <img src="assets/mouse-shell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

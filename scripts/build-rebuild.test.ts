@@ -59,17 +59,20 @@ describe('renderPage', () => {
   it('maps page links and assets to absolute URLs', () => {
     const html = renderPage(
       'index.html',
-      '<title>x</title><a href="index.html#work"></a><a href="coding-survival.html"></a><img src="assets/a.webp">',
+      '<title>x</title><a href="index.html#work"></a><a href="coding-survival.html"></a><img src="assets/a.webp" data-src="assets/a.webp"><source data-srcset="assets/a.webp">',
       '/b',
       (path) => path === 'assets/a.webp',
     )
     expect(html).toContain('href="/#work"')
     expect(html).toContain('href="/work/coding-survival"')
     expect(html).toContain('src="/b/assets/a.webp"')
+    expect(html).toContain('data-src="/b/assets/a.webp"')
+    expect(html).toContain('data-srcset="/b/assets/a.webp"')
   })
 
   it.each([
     ['a missing asset', '<img src="assets/gone.webp">'],
+    ['a missing late asset', '<source data-srcset="assets/gone.webp">'],
     ['a missing page', '<a href="/work/gone"></a>'],
     ['an external script', '<script src="https://cdn.example/x.js"></script>'],
     [
@@ -140,5 +143,50 @@ describe('vendored files', () => {
     for (const name of ['archivo', 'doto', 'ibmplexmono', 'ibmplexsans']) {
       expect(fonts).toContain(`OFL-${name}.txt`)
     }
+  })
+})
+
+describe('the Blender and mouse pages', () => {
+  const read = (path: string) => readFileSync(join(prototype, path), 'utf8')
+
+  it('credit the bottle photo and the original shell', () => {
+    const blender = read('blender-product-video.html')
+    expect(blender).toContain('Santeri Viinamäki')
+    expect(blender).toContain('CC BY-SA 4.0')
+    expect(blender).toContain(
+      'https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg',
+    )
+    const mouse = read('mouse-shell.html')
+    expect(mouse).toContain('The Hummingbird by Penn15')
+    expect(mouse).toContain('https://www.youtube.com/watch?v=q8HAn7ooznY')
+    expect(mouse).not.toMatch(/<DESIGNER>|&lt;DESIGNER/)
+  })
+
+  it('ship videos with no sound track', () => {
+    const dir = join(prototype, 'assets', 'blender')
+    const clips = readdirSync(dir).filter((name) => name.endsWith('.mp4'))
+    expect(clips.length).toBeGreaterThan(0)
+    for (const name of clips) {
+      expect(readFileSync(join(dir, name)).includes('soun')).toBe(false)
+    }
+  })
+
+  it.each(['original', 'standard'])('has a whole %s mesh', (name) => {
+    const data = readFileSync(join(prototype, 'assets', 'mouse', `${name}.bin`))
+    const verts = data.readUInt32LE(0)
+    const tris = data.readUInt32LE(4)
+    expect(data.length).toBe(32 + verts * 6 + tris * 6)
+    const indices = new Uint16Array(
+      data.buffer.slice(data.byteOffset + 32 + verts * 6),
+    )
+    expect(Math.max(...indices)).toBeLessThan(verts)
+  })
+
+  it('lists every project once in the gallery, counted to the card', () => {
+    const html = read('index.html')
+    const cards = html.match(/<li class="card card--[a-j]">/g) ?? []
+    expect(cards).toHaveLength(10)
+    expect(html).toContain('data-track-total>10<')
+    expect(read('css/gallery-phone.css')).toContain("content: ' / 10'")
   })
 })

@@ -2,6 +2,8 @@ export const rebuiltPages = {
   'index.html': '/',
   'coding-survival.html': '/work/coding-survival',
   'pkr-uhf2w-radio.html': '/work/pkr-uhf2w-radio',
+  'blender-product-video.html': '/work/blender-product-video',
+  'mouse-shell.html': '/work/mouse-shell',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

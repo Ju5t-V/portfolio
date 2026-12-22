@@ -92,6 +92,18 @@ const builders = {
     dotPath(s, ys);
     root.append(s);
   },
+  frames(root) {
+    const s = svg();
+    for (let i = 0; i < 9; i++) el('circle', { cx: 3 + i * 8, cy: H / 2, r: 2, class: `sd${i < 3 ? ' sd--red' : ''}` }, s).style.animationDelay = `${i * 60}ms`;
+    root.append(s, Object.assign(document.createElement('span'), { className: 'sig__txt', textContent: '10 s · 24 fps' }));
+  },
+  shell(root) {
+    const s = svg();
+    [22, 11].forEach((n, row) => {
+      for (let col = 0; col < n; col++) el('circle', { cx: 3 + col * 5.5, cy: 10 + row * 14, r: 1.7, class: `sd${row ? ' sd--red' : ''}` }, s).style.animationDelay = `${col * 40}ms`;
+    });
+    root.append(s, Object.assign(document.createElement('span'), { className: 'sig__txt', textContent: '52 % less bend, simulated' }));
+  },
   fib(root) {
     const s = svg();
     for (const y of [8, 17, 22, 28]) el('line', { x1: 0, y1: y, x2: W, y2: y, class: 'sl sl--dash' }, s);

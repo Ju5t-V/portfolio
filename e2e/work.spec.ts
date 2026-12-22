@@ -43,6 +43,8 @@ test('every featured case study returns 200', async ({ request }) => {
     'crypto-momentum',
     'qqq-opening-range-breakout',
     'fibonacci-bos-indicator',
+    'blender-product-video',
+    'mouse-shell',
   ]) {
     expect((await request.get('/work/' + slug)).status()).toBe(200)
   }

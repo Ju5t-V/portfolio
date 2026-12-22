@@ -6,6 +6,8 @@ for (const path of [
   '/about',
   '/work/coding-survival',
   '/work/pkr-uhf2w-radio',
+  '/work/blender-product-video',
+  '/work/mouse-shell',
   '/work/csv-import-engine',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {

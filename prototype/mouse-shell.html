@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D mouse shell — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/mouse.css" />
+    <link rel="stylesheet" href="css/mouse-motion.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/mouse.js"></script>
+  </head>
+  <body class="st st--mouse">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 10 / 10</span>
+    </header>
+
+    <main>
+      <section class="hero" id="s1" data-scene="shell" aria-labelledby="hero-title">
+        <p class="line"><span>01 / The shell</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="hero__grid">
+          <h1 class="hero__title" id="hero-title">3D mouse shell</h1>
+          <div class="hero__copy">
+            <p class="hero__tag">A lightweight wireless mouse shell, redesigned to flex less. Designed and simulated, not printed and tested yet.</p>
+            <dl class="bios">
+              <div><dt>Status</dt><dd>Design</dd></div>
+              <div><dt>Period</dt><dd>2026</dd></div>
+              <div><dt>Role</dt><dd>Redesigned the shell and simulated it</dd></div>
+              <div><dt>Stack</dt><dd>Python, FEA, PLA on an FDM printer</dd></div>
+            </dl>
+            <p class="credit" data-credit>
+              Based on <a href="https://www.youtube.com/watch?v=q8HAn7ooznY" rel="noopener">The Hummingbird by Penn15</a>. This is a stiffened redesign of that shell, not the original.
+            </p>
+          </div>
+          <figure class="hero__fig">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/mouse/both-versions-phone.webp" />
+              <img src="assets/mouse/both-versions.webp" alt="The shell seen from underneath in three versions side by side: the original with the removed parts in red, and two stiffened versions with the added parts in orange and the slimmed parts in blue." width="1500" height="667" fetchpriority="high" />
+            </picture>
+            <figcaption class="label figtag">Fig. 01 · The original, then two stiffened versions: Custom has its M1 button angled 10° outward, Standard keeps it straight.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="problem light" id="s2" data-scene="problem" aria-labelledby="problem-title">
+        <p class="line"><span>02 / Problem</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="problem__grid">
+          <h2 class="paper-title" id="problem-title">Problem</h2>
+          <div class="problem__copy">
+            <p class="lead">The shell flexes when you click.</p>
+            <div class="copy">
+              <p>An off-centre click bends the button pad between its plunger and its edge. A sideways push twists the thin front wall and sags the front bar at the USB notch.</p>
+              <p>The goal was a sturdier shell with less flex in the two main buttons, at the same weight.</p>
+            </div>
+          </div>
+          <dl class="facts">
+            <div><dt class="label">Whole mouse</dt><dd>17.4 g</dd></div>
+            <div><dt class="label">Shell material</dt><dd>PLA</dd></div>
+            <div><dt class="label">Printing</dt><dd>FDM</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="changes" id="s3" data-scene="changes" aria-labelledby="changes-title">
+        <p class="line"><span>03 / What changed</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="game-title" id="changes-title">What changed</h2>
+          <figure class="plate">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/mouse/changes-phone.webp" />
+              <img src="assets/mouse/changes.webp" alt="One stiffened shell from the front, underneath and the side, with the added parts in orange, the slimmed parts in blue and the angled button in green." width="1800" height="600" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption class="label figtag">Fig. 02 · Orange added, blue slimmed, green the angled button, red removed.</figcaption>
+          </figure>
+          <ol class="steps">
+            <li><b>01</b><div><h3>A braced hinge</h3><p>A braced post and short 0.9 mm hinge strips replace one tall 1.27 mm wall.</p></div></li>
+            <li><b>02</b><div><h3>Ribs under the pads</h3><p>The ribs under the button pads came back after the simulation showed they give most of the click improvement at the same weight.</p></div></li>
+            <li><b>03</b><div><h3>A collar on the plunger</h3><p>A collar inside the pad thickness raises the plunger-to-pad joint from 7.2 to 25 mm².</p></div></li>
+            <li><b>04</b><div><h3>Heavier crossbars</h3><p>The side-panel ribs came out and their weight went into the crossbars, which keep their full height.</p></div></li>
+          </ol>
+          <p class="note">The outside size is the same as the original.</p>
+          <figure class="plate plate--wide">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/mouse/all-versions-phone.webp" />
+              <img src="assets/mouse/all-versions.webp" alt="Every version from the front and from underneath, labelled original, Custom, Standard, Custom Light and Standard Light, with a colour key under each." width="1800" height="941" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption class="label figtag">Fig. 03 · Every version, from the original to the light ones.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="live" id="s4" data-scene="live" aria-labelledby="live-title">
+        <p class="line"><span>04 / The live shell</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="live__head">
+            <h2 class="game-title" id="live-title">The live shell</h2>
+            <p class="live__hint">Drag to turn it. The slider wipes from the original on the left to the Standard version on the right. Both are the same size.</p>
+          </div>
+          <div class="shell" data-shell>
+            <picture class="shell__still">
+              <source media="(max-width: 760px)" srcset="assets/mouse/both-versions-phone.webp" />
+              <img src="assets/mouse/both-versions.webp" alt="The original shell and the two stiffened versions from underneath." width="1500" height="667" loading="lazy" decoding="async" />
+            </picture>
+            <canvas class="shell__gl" role="img" aria-label="The original shell and the Standard stiffened shell, drawn in 3D. Drag to turn them." hidden></canvas>
+            <i class="shell__cut" aria-hidden="true" hidden></i>
+            <p class="shell__tag shell__tag--a label" aria-hidden="true" hidden>Original</p>
+            <p class="shell__tag shell__tag--b label" aria-hidden="true" hidden>Standard</p>
+          </div>
+          <div class="wipe" hidden>
+            <label class="label" for="wipe">Original</label>
+            <input id="wipe" class="wipe__range" type="range" min="0" max="100" value="50" />
+            <label class="label" for="wipe">Standard</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="result light" id="s5" data-scene="result" aria-labelledby="result-title">
+        <p class="line"><span>05 / Simulated result</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="paper-title" id="result-title">Simulated result</h2>
+          <div class="gauges">
+            <figure class="gauge" role="group" aria-labelledby="g1">
+              <h3 id="g1">M1 pressed off-centre</h3>
+              <ul class="gauge__rows">
+                <li style="--v: 0.1513"><span class="label">Original</span><i class="gauge__bar" aria-hidden="true"></i><b><span data-to="0.151" data-dp="3">0.151</span> mm</b></li>
+                <li class="is-new" style="--v: 0.0731"><span class="label">New</span><i class="gauge__bar" aria-hidden="true"></i><b><span data-to="0.073" data-dp="3">0.073</span> mm</b></li>
+              </ul>
+              <p class="gauge__drop"><b>52 %</b> less bend</p>
+            </figure>
+            <figure class="gauge" role="group" aria-labelledby="g2">
+              <h3 id="g2">Base twist, one foot lifted</h3>
+              <ul class="gauge__rows">
+                <li style="--v: 3.178"><span class="label">Original</span><i class="gauge__bar" aria-hidden="true"></i><b><span data-to="3.18" data-dp="2">3.18</span> mm</b></li>
+                <li class="is-new" style="--v: 1.857"><span class="label">New</span><i class="gauge__bar" aria-hidden="true"></i><b><span data-to="1.86" data-dp="2">1.86</span> mm</b></li>
+              </ul>
+              <p class="gauge__drop"><b>42 %</b> less twist</p>
+            </figure>
+          </div>
+          <p class="note">Simulated per 1 N of force, with PLA assumed. The ratios matter, not the absolute millimetres, and repeat meshes differ by up to about 10 %. The volume is almost the same: 5,656 mm³ for the original and 5,676 mm³ for the new shell.</p>
+        </div>
+      </section>
+
+      <section class="limits-s light" id="s6" data-scene="limits" aria-labelledby="limits-title">
+        <p class="line"><span>06 / Limits and next</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="sr-only" id="limits-title">Limits and next</h2>
+          <div class="limits">
+            <div class="limits__col">
+              <h3 class="paper-title">Limits</h3>
+              <ul class="ledger ledger--x">
+                <li>It is designed and simulated, not printed and tested yet.</li>
+                <li>The side panels come out slightly softer: up to 9 % more deflection, such as 0.132 to 0.144 mm at the right panel’s front corner.</li>
+                <li>The design is close to its weight limit. About 1 g carries almost no grip or click load, but nearly all of it is the side buttons, wheel supports, board cage and screw posts.</li>
+              </ul>
+              <figure class="plate plate--fit">
+                <img src="assets/mouse/board-fit.webp" alt="The new shell’s outline, in orange and blue, laid over the circuit board around the USB-C port and the wheel." width="720" height="1016" loading="lazy" decoding="async" />
+                <figcaption class="label figtag">Fig. 04 · A fit check against the circuit board.</figcaption>
+              </figure>
+            </div>
+            <div class="limits__col limits__col--next">
+              <h3 class="paper-title">Next</h3>
+              <ul class="ledger ledger--go">
+                <li>Print it and measure the same spots.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exit" id="s7" data-scene="exit" aria-labelledby="exit-title">
+        <p class="line"><span>07 / Exit</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">close<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row" href="index.html#work">
+              <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu__row menu__row--next" href="/work/csv-import-engine">
+              <span class="menu__t"><small class="label">Next · 03</small>CSV Import Engine</span>
+              <img src="assets/csv-import-engine.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+        <p class="credit credit--exit">
+          Based on <a href="https://www.youtube.com/watch?v=q8HAn7ooznY" rel="noopener">The Hummingbird by Penn15</a>. This is a stiffened redesign of that shell, not the original.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -121,7 +121,7 @@ export function renderPage(
   if (/<link[^>]+href="(?:https?:|[/]{2})/.test(body)) fail('external <link>')
   return body
     .replace(
-      /(?<=\s)(href|src|srcset|poster|data-src)="([^"]*)"/g,
+      /(?<=\s)(href|src|srcset|poster|data-src|data-srcset)="([^"]*)"/g,
       (_, attr: string, value: string) => `${attr}="${resolve(attr, value)}"`,
     )
     .replace(/<title>[^<]*<\/title>/, () => renderHead(file))

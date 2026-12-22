@@ -12,6 +12,8 @@ const cards = [
   'crypto-momentum',
   'qqq-opening-range-breakout',
   'fibonacci-bos-indicator',
+  'blender-product-video',
+  'mouse-shell',
 ]
 const RADIO = 'https://pkr-uhf2w.vercel.app'
 
@@ -28,11 +30,14 @@ async function openHome(page: Page, url = '/') {
 }
 
 async function focusCard(page: Page, index: number) {
-  await page.evaluate((i) => {
-    const run = document.querySelector('.work-run')!
-    const { top, height } = run.getBoundingClientRect()
-    scrollTo(0, scrollY + top + (i / 7) * (height - innerHeight))
-  }, index)
+  await page.evaluate(
+    ([i, total]) => {
+      const run = document.querySelector('.work-run')!
+      const { top, height } = run.getBoundingClientRect()
+      scrollTo(0, scrollY + top + (i / (total - 1)) * (height - innerHeight))
+    },
+    [index, cards.length],
+  )
   const card = page.locator('.card').nth(index)
   await expect(card).toHaveClass(/is-focus/)
   return card
@@ -198,7 +203,7 @@ test.describe('gallery', () => {
 test.describe('gallery on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
-  for (const index of [2, 7]) {
+  for (const index of [2, 7, 8, 9]) {
     test(`tapping card ${index + 1} opens its page`, async ({ page }) => {
       await openHome(page)
       const card = page.locator('.card').nth(index)

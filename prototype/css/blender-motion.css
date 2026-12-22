@@ -1,0 +1,34 @@
+/* Every state here is switched on by JS; with none of them set the page is the still layout */
+
+/* 4. Frames: the reel rides a sticky stage while the page scrolls */
+.frames.is-sticky {
+  position: relative;
+}
+
+.frames.is-sticky .frames__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.frames.is-sticky .frames__head {
+  padding-block: clamp(1rem, 3vh, 2.5rem) 0.75rem;
+}
+
+.frames.is-sticky .reel {
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.frames.is-sticky .frame img {
+  height: min(52svh, 34rem);
+}
+
+.frames.is-sticky .credit {
+  padding-block: 0.75rem clamp(1rem, 3vh, 2rem);
+}

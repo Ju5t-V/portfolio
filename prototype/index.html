@@ -18,6 +18,7 @@
         .hero h1 { width: auto; height: auto; inset: 0; clip: auto; display: grid; place-content: center; margin: 0; font: 900 var(--text-hero) / 0.9 var(--font-dot); text-align: center; text-transform: uppercase; white-space: normal; }
         .work { margin-top: 0; }
         [data-chrome] { opacity: 1; transform: none; }
+        .late { display: none; }
       </style>
     </noscript>
     <script src="js/old-links.js"></script>
@@ -66,7 +67,7 @@
         <div class="work__head">
           <p class="label">02 / Index</p>
           <h2 id="work-title" class="work__title">Selected work</h2>
-          <p class="work__count" aria-hidden="true">08</p>
+          <p class="work__count" aria-hidden="true">10</p>
           <p class="label work__hint">Each plate opens its case study. Coding Survival plays a demo first, or <a href="coding-survival.html">read its case study</a>.</p>
         </div>
 
@@ -247,9 +248,61 @@
             </a>
             <div class="card__meta"><span class="sig" data-sig="fib"></span><span class="label"><span class="card__status">Experiment · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
           </li>
+
+          <li class="card card--i">
+            <a class="card__hit" href="blender-product-video.html" data-open>
+              <span class="card__index">09</span>
+              <span class="card__media">
+                <picture class="late">
+                  <source media="(max-width: 760px)" data-srcset="assets/blender-product-video-phone.webp" />
+                  <img src="assets/blender-product-video-tiny.webp" data-src="assets/blender-product-video.webp" alt="Three frames the pipeline rendered of a perfume bottle: a warm cinematic scene with sparks, a pastel scene with a rose, and the bottle among the petals of a large pale blue flower." width="1600" height="900" decoding="async" />
+                </picture>
+                <noscript><picture><source media="(max-width: 760px)" srcset="assets/blender-product-video-phone.webp" /><img src="assets/blender-product-video.webp" alt="Three frames the pipeline rendered of a perfume bottle: a warm cinematic scene with sparks, a pastel scene with a rose, and the bottle among the petals of a large pale blue flower." width="1600" height="900" /></picture></noscript>
+              </span>
+              <span class="card__info">
+                <span class="card__title">Blender product video</span>
+                <span class="card__tag">One product photo in, a ten-second vertical video out, built in Blender from a node graph.</span>
+                <span class="card__pop card__pop-role">Directed a Claude PM, which ran Codex and Claude workers</span>
+                <span class="card__pop card__pop-stack"><span>Blender</span><span>Python</span><span>TripoSR</span><span>ffmpeg</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">A node graph from product photos to export, saved as one JSON file</span>
+                <span class="card__pop card__pop-li">A 3D model from the photo with TripoSR, rebuilt into a clean body</span>
+                <span class="card__pop card__pop-li">Nine shot types, with EEVEE previews and Cycles finals</span>
+                <span class="card__pop card__pop-h">Credit</span>
+                <span class="card__pop card__pop-li">Test photo by Santeri Viinamäki, CC BY-SA 4.0 (cropped and resized); the bottle in the renders is modelled from it</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="frames"></span><span class="label"><span class="card__status">In progress · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
+
+          <li class="card card--j">
+            <a class="card__hit" href="mouse-shell.html" data-open>
+              <span class="card__index">10</span>
+              <span class="card__media">
+                <picture class="late">
+                  <source media="(max-width: 760px)" data-srcset="assets/mouse-shell-phone.webp" />
+                  <img src="assets/mouse-shell-tiny.webp" data-src="assets/mouse-shell.webp" alt="The mouse shell from underneath in three versions: the original with its removed parts in red, and two stiffened versions with the added parts in orange and the slimmed parts in blue." width="1600" height="900" decoding="async" />
+                </picture>
+                <noscript><picture><source media="(max-width: 760px)" srcset="assets/mouse-shell-phone.webp" /><img src="assets/mouse-shell.webp" alt="The mouse shell from underneath in three versions: the original with its removed parts in red, and two stiffened versions with the added parts in orange and the slimmed parts in blue." width="1600" height="900" /></picture></noscript>
+              </span>
+              <span class="card__info">
+                <span class="card__title">3D mouse shell</span>
+                <span class="card__tag">A lightweight wireless mouse shell, redesigned to flex less. Designed and simulated, not printed and tested yet.</span>
+                <span class="card__pop card__pop-role">Redesigned the shell and simulated it</span>
+                <span class="card__pop card__pop-stack"><span>Python</span><span>FEA</span><span>PLA</span><span>FDM</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">A braced hinge, ribs under the button pads and a collar on each plunger</span>
+                <span class="card__pop card__pop-li">A finite-element check against the original</span>
+                <span class="card__pop card__pop-li">A live 3D view that wipes between the original and the new shell</span>
+                <span class="card__pop card__pop-h">Credit</span>
+                <span class="card__pop card__pop-li">Based on The Hummingbird by Penn15</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="shell"></span><span class="label"><span class="card__status">Design · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
         </ol>
         <div class="track" aria-hidden="true">
-          <p class="track__now"><span data-track-n>01</span><span class="track__of"> / <span data-track-total>08</span></span></p>
+          <p class="track__now"><span data-track-n>01</span><span class="track__of"> / <span data-track-total>10</span></span></p>
           <div class="track__copy" data-track-copy>
             <p class="track__title" data-track-title></p>
             <p class="track__tag" data-track-tag></p>

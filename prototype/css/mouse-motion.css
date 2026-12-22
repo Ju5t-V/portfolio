@@ -1,0 +1,11 @@
+/* Every state here is switched on by JS; with none of them set the page is the still layout */
+@media (prefers-reduced-motion: no-preference) {
+  .shell__gl {
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+
+  .shell.is-live .shell__gl {
+    opacity: 1;
+  }
+}

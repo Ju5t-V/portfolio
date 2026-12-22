@@ -265,6 +265,60 @@ const raw: Project[] = [
     ],
     featured: true,
   },
+  {
+    slug: 'blender-product-video',
+    title: 'Blender product video',
+    tagline:
+      'One product photo in, a ten-second vertical video out, built in Blender from a node graph.',
+    status: 'in-progress',
+    period: '2026',
+    role: 'Directed a Claude PM, which ran Codex and Claude workers',
+    stack: ['Blender', 'Python', 'TripoSR', 'ffmpeg'],
+    problem:
+      'Turn one product photo into a short product video without modelling by hand: a photo goes in, and a 10 s, 1080x1920 H.264 video, a poster and a .blend file come out.',
+    built: [
+      'A node graph from product photos to export, saved as one JSON file',
+      'A 3D model from the photo with TripoSR, rebuilt into a clean body',
+      'Nine shot types, with EEVEE previews and Cycles finals',
+    ],
+    results: [],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/blender-product-video/hero.webp',
+        alt: 'A rendered perfume bottle with ribbed glass and a plain label, lit in a dark teal studio on a mirror floor.',
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: 'mouse-shell',
+    title: '3D mouse shell',
+    tagline:
+      'A lightweight wireless mouse shell, redesigned to flex less. Designed and simulated, not printed and tested yet.',
+    status: 'design',
+    period: '2026',
+    role: 'Redesigned the shell and simulated it',
+    stack: ['Python', 'FEA', 'PLA', 'FDM'],
+    problem:
+      'The shell of a lightweight wireless mouse flexes when you click: off-centre clicks bend the button pad, and sideways pushes twist the front wall. The goal was a sturdier shell with less flex at the same weight.',
+    built: [
+      'A braced hinge, ribs under the button pads and a collar on each plunger',
+      'A finite-element check against the original',
+      'A live 3D view that wipes between the original and the new shell',
+    ],
+    results: [],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/mouse-shell/changes.webp',
+        alt: 'One stiffened shell from the front, underneath and the side, with the added parts in orange, the slimmed parts in blue and the angled button in green.',
+      },
+    ],
+    featured: true,
+  },
 ]
 
 export const projects: readonly Project[] = raw.map((p) =>

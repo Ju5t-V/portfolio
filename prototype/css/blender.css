@@ -1,0 +1,348 @@
+/* 1. Photo in */
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+}
+
+.hero__title {
+  grid-column: 1 / -1;
+}
+
+.hero__copy {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.pair {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pair img {
+  width: 100%;
+  height: auto;
+  background: var(--panel);
+}
+
+.pair__in img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pair__out img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.pair__arrow {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--red);
+  position: relative;
+}
+
+.pair__arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid var(--red);
+  border-right: 1px solid var(--red);
+  transform: rotate(45deg);
+}
+
+.hero .credit {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+}
+
+/* 2. The graph */
+.graph {
+  --bg: #dcdcd8;
+}
+
+.graph .wrap {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.graph__nodes {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.graph__wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.5rem;
+  height: 3px;
+  background: var(--red);
+  transform-origin: 0 0;
+}
+
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.node {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem 1rem 1.25rem;
+  background: #f4f4f2;
+  color: #111;
+  box-shadow: 0.5rem 0.5rem 0 rgb(0 0 0 / 0.2);
+}
+
+.node b {
+  font-family: var(--font-dot);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.node h3 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.node p {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.node--out {
+  background: #111;
+  color: #f4f4f2;
+}
+
+.note {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+/* 3. Build and render */
+.build__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding: var(--section) var(--gutter);
+}
+
+.spp {
+  --max: 21.7;
+  display: grid;
+  gap: 1rem;
+}
+
+.spp__rows {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.spp__rows li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.spp__bar {
+  height: 1.25rem;
+  background: var(--muted);
+  transform-origin: 0 0;
+  transform: scaleX(calc(var(--s) / var(--max)));
+}
+
+.is-pick .spp__bar {
+  background: var(--red);
+}
+
+.spp__t {
+  text-align: right;
+  font-weight: 500;
+}
+
+/* 4. Frames */
+.frames__head {
+  display: grid;
+  gap: 1rem;
+  max-width: 60ch;
+  padding: var(--section) var(--gutter) 1.5rem;
+}
+
+.frames .credit {
+  padding: 1.5rem var(--gutter) var(--section);
+}
+
+.reel {
+  display: flex;
+  gap: 1rem;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--gutter);
+}
+
+.frame {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+}
+
+.frame img {
+  width: auto;
+  height: min(62svh, 34rem);
+  aspect-ratio: 9 / 16;
+  background: var(--panel);
+}
+
+.frame b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* 5. Motion */
+.motion {
+  --bg: #dcdcd8;
+}
+
+.motion .wrap {
+  display: grid;
+  gap: 2rem;
+}
+
+.clips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 18rem));
+  gap: clamp(1rem, 3vw, 3rem);
+  justify-content: start;
+}
+
+.clips li {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.clips b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* 6. Video out */
+.out .wrap {
+  display: grid;
+  gap: 2rem;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--seam);
+}
+
+.specs div {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 0;
+}
+
+.specs div + div {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--seam);
+}
+
+.specs dd {
+  font-family: var(--font-dot);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 0.5rem + 2.9vw, 3rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.out .limits {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .hero__grid {
+    display: block;
+  }
+
+  .hero__copy {
+    margin: 1.5rem 0;
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
+    margin-bottom: 1.25rem;
+  }
+
+  .nodes {
+    grid-template-columns: 1fr;
+  }
+
+  .build__grid {
+    display: block;
+  }
+
+  .spp {
+    margin-top: 2rem;
+  }
+
+  .spp__rows li {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 3.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .frame img {
+    height: auto;
+    width: 55vw;
+  }
+
+  .clips {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+  .clips li {
+    max-width: 18rem;
+  }
+
+  .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .specs div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .specs div:nth-child(n + 3) {
+    border-top: 1px solid var(--seam);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
