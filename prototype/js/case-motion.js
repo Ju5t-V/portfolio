@@ -17,8 +17,8 @@ export function scene(trigger, start, build) {
   });
 }
 
-/* A copy ticks over the real number, which keeps its place and its final value */
-export function count(el, { from, to, duration, ease = 'power2.out', dp = 0 }) {
+/* A copy ticks over the real number, which keeps its place and its final value; `group` adds thousands separators */
+export function count(el, { from, to, duration, ease = 'power2.out', dp = 0, group = false }) {
   const final = el.textContent;
   const real = Object.assign(document.createElement('span'), { className: 'tick__real', textContent: final });
   el.replaceChildren(real);
@@ -27,13 +27,14 @@ export function count(el, { from, to, duration, ease = 'power2.out', dp = 0 }) {
   tick.setAttribute('aria-hidden', 'true');
   el.append(tick);
   const state = { v: from };
-  const show = () => (tick.dataset.tick = state.v.toFixed(dp));
+  const fmt = (v) => (group ? v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : v.toFixed(dp));
+  const show = () => (tick.dataset.tick = fmt(state.v));
   show();
   const done = () => {
     el.classList.remove('is-ticking');
     el.textContent = final;
   };
-  return gsap.to(state, { v: to, duration, ease, onUpdate: show, onComplete: done });
+  return gsap.to(state, { v: to, duration, ease, onUpdate: show, onComplete: done, onInterrupt: done, onReverseComplete: done });
 }
 
 export function setBars() {

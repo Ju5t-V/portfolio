@@ -1,0 +1,126 @@
+/* States the motion script sets. With none of them, every scene shows its finished frame. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .slip {
+    animation: slip-drop 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) 0.25s both;
+  }
+}
+
+@keyframes slip-drop {
+  from {
+    transform: translateY(-9rem) rotate(-5deg);
+  }
+}
+
+/* Held scenes: native sticky. If the screen gets shorter than the stage needs, `top` slides it up so its end still shows */
+.hold.is-held {
+  position: relative;
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: min(var(--strip-h), 100svh - var(--need));
+  min-height: max(var(--need), min(var(--view), 100svh) - var(--strip-h));
+  padding-block: 0.75rem;
+}
+
+.is-held .grid {
+  max-width: var(--grid, none);
+}
+
+.is-held .steps li {
+  padding-block: 0.4rem;
+}
+
+.is-held .side {
+  gap: 1rem;
+}
+
+.is-held .totals {
+  gap: 0.35rem;
+}
+
+.is-held .totals[data-totals]:not(.is-in) {
+  visibility: hidden;
+}
+
+.is-held .totals[data-totals].is-in {
+  animation: totals-in var(--duration-slow) var(--ease-out);
+}
+
+@keyframes totals-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .is-held > .stage {
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .is-held .grid {
+    min-width: 8rem;
+  }
+
+  .is-held .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .is-held .steps li {
+    padding: 0.3rem 0.25rem;
+  }
+
+  .is-held [data-beat-now] {
+    display: block;
+  }
+
+  .is-held .beats li {
+    padding: 0.35rem 0;
+    font-size: 0.875rem;
+  }
+
+  .is-held .totals {
+    gap: 0;
+  }
+
+  .is-held .totals .label {
+    display: none;
+  }
+
+  .is-held .totals dl {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+  }
+
+  .is-held .totals .t {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.1rem;
+  }
+
+  .is-held .totals dt {
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .is-held .totals dd {
+    font-size: 1.25rem;
+  }
+
+  .is-held .side {
+    gap: 0.5rem;
+  }
+
+  .is-held .totals .fine {
+    margin-top: 0.4rem;
+    font-size: 0.6875rem;
+  }
+}
+

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSV Import Engine — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/csv.css" />
+    <link rel="stylesheet" href="css/csv-motion.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/csv.js"></script>
+  </head>
+  <body class="st st--csv">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 03 / 10</span>
+    </header>
+
+    <aside class="strip" data-strip aria-label="Upload status">
+      <p class="strip__file">products · 96.6 MiB</p>
+      <ol class="strip__steps">
+        <li data-s="pending">Pending</li>
+        <li data-s="processing">Processing</li>
+        <li data-s="completed">Completed</li>
+      </ol>
+      <p class="strip__pos" data-strip-pos></p>
+    </aside>
+
+    <main>
+      <section class="hero" id="s1" data-scene="upload" aria-labelledby="hero-title">
+        <p class="line"><span>01 / Upload</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="hero__grid">
+          <h1 class="hero__title" id="hero-title">CSV Import Engine</h1>
+          <div class="hero__copy">
+            <p class="hero__tag">A Laravel CSV import built for the YoPrint assignment.</p>
+            <dl class="bios">
+              <div><dt>Status</dt><dd>Shipped</dd></div>
+              <div><dt>Period</dt><dd>2026</dd></div>
+              <div><dt>Role</dt><dd>Directed a Claude PM, which ran Codex and Claude workers</dd></div>
+              <div><dt>Stack</dt><dd>Laravel, PHP, Horizon, Reverb, Docker</dd></div>
+            </dl>
+          </div>
+          <div class="queue">
+            <p class="queue__head label"><span>Uploads</span><span>1 waiting</span></p>
+            <div class="queue__slot">
+              <div class="slip">
+                <p class="slip__name">products</p>
+                <dl class="slip__facts">
+                  <div><dt class="label">Rows</dt><dd>100,000</dd></div>
+                  <div><dt class="label">Size</dt><dd>96.6 MiB</dd></div>
+                </dl>
+                <p class="slip__state"><span class="pill">Pending</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="brief light" id="s2" data-scene="brief" aria-labelledby="brief-title">
+        <p class="line"><span>02 / The brief</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="paper-title" id="brief-title">The brief</h2>
+          <p class="lead">YoPrint's Laravel coding assignment asked for a one-page app: upload a product CSV, import it in the background keyed on <code>UNIQUE_KEY</code>, and show a live list of uploads with their status, progress and counts.</p>
+          <ol class="rules">
+            <li class="rule"><b class="label">Rule 1</b><p>Re-uploading a file must never create duplicates.</p></li>
+            <li class="rule"><b class="label">Rule 2</b><p>Text that is not valid <span class="nb">UTF-8</span> is repaired, not deleted.</p></li>
+          </ol>
+          <p class="note">The budget was about one focused day, and the target was a 100,000-row, 100 MB file imported with flat memory.</p>
+        </div>
+      </section>
+
+      <section class="stream" id="s3" data-scene="stream" aria-labelledby="stream-title">
+        <p class="line"><span>03 / The stream</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="intro">
+          <h2 class="game-title" id="stream-title">The stream</h2>
+          <p>A Horizon worker opens the stored file as a stream and reads one record at a time, so memory does not grow with file size.</p>
+          <p>Records are grouped into chunks, and each chunk is written with one <code>INSERT ... ON CONFLICT DO UPDATE</code> instead of two queries per row.</p>
+        </div>
+        <div class="hold" data-hold="stream">
+          <div class="stage">
+            <figure class="board">
+              <div class="grid grid--done" data-grid="stream" role="img" aria-label="A grid of 100 chunks, one per 1000 rows. All 100 are written."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <figcaption class="readout label" data-readout>Chunk 100 of 100 · 100,000 rows read</figcaption>
+            </figure>
+            <div class="side">
+              <ol class="steps" data-steps>
+                <li>Browser POSTs the CSV to /uploads</li>
+                <li>Store the file, hash it, Pending row</li>
+                <li>ProcessCsv<wbr />Upload queued on Redis</li>
+                <li>Horizon worker streams the file</li>
+                <li>Chunk of 1000 rows</li>
+                <li>One transaction: upsert + checkpoint</li>
+                <li>Reverb broadcast, at most every 0.5 s</li>
+                <li>Live list; polls if the socket drops</li>
+              </ol>
+              <div class="totals" data-totals>
+                <p class="label">Whole file, once it completes</p>
+                <dl>
+                  <div class="t t--ins"><dt><i class="key key--ins" aria-hidden="true"></i>Inserted</dt><dd>97,011</dd></div>
+                  <div class="t t--upd"><dt><i class="key key--upd" aria-hidden="true"></i>Updated</dt><dd>1,959</dd></div>
+                  <div class="t t--skp"><dt><i class="key key--skp" aria-hidden="true"></i>Skipped</dt><dd>1,030</dd></div>
+                </dl>
+                <p class="fine">These are totals for the whole file, so no single chunk is marked as one of them.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="crash" id="s4" data-scene="crash" aria-labelledby="crash-title">
+        <p class="line"><span>04 / The crash</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="intro">
+          <h2 class="game-title" id="crash-title">Resuming, not replaying</h2>
+          <p>The first plan was to reset and replay a failed import. We replaced it with a checkpoint: each chunk commits its products, row-error samples, totals and record offset in <a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/app/Imports/ProductImportChunk.php#L25-L59" rel="noopener">one transaction</a>.</p>
+          <p>If a worker dies and Redis redelivers the job, it skips what was committed. The checkpoint only moves from the expected offset, so a stale worker cannot double-count.</p>
+          <p>A test <a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/tests/Feature/ProcessCsvUploadTest.php#L196-L253" rel="noopener">crashes the second flush and checks the resume</a> at two chunk sizes.</p>
+        </div>
+        <div class="hold" data-hold="crash">
+          <div class="stage">
+            <figure class="board">
+              <div class="grid" data-grid="crash" role="img" aria-label="Illustration: a grid of 100 chunks. Forty are written, the forty-first has broken, the rest are empty."><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class=is-broke></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <figcaption class="readout label"><b class="tag">Illustration</b> <span data-beat-now>Worker died mid-write</span></figcaption>
+              <p class="fine">Drawn to show the idea, not recorded from a run. The chunk numbers are picked for the drawing.</p>
+            </figure>
+            <ol class="beats" data-beats>
+              <li><b>Writing.</b> A chunk is in flight.</li>
+              <li><b>Worker died.</b> The chunk never commits.</li>
+              <li><b>Checkpoint holds.</b> Everything committed before it is still there.</li>
+              <li><b>Redelivered.</b> The job comes back and skips what is committed.</li>
+              <li><b>Resumes at the broken chunk,</b> not at chunk 1.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="bytes light" id="s5" data-scene="bytes" aria-labelledby="bytes-title">
+        <p class="line"><span>05 / The bytes</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="paper-title" id="bytes-title">Repairing text</h2>
+          <p class="lead">A cell that is not valid <span class="nb">UTF-8</span> is converted from <span class="nb">Windows-1252</span>, and only bytes still invalid afterwards are dropped.</p>
+          <figure class="bytes__fig">
+            <ol class="byterow" data-bytes>
+              <li class="byte"><b>54</b><i>T</i></li>
+              <li class="byte"><b>65</b><i>e</i></li>
+              <li class="byte"><b>65</b><i>e</i></li>
+              <li class="byte"><b>20</b><i class="is-space"><span class="sr-only">space</span></i></li>
+              <li class="byte byte--key"><b>AE</b><i>®</i></li>
+            </ol>
+            <figcaption class="label"><span class="nb">Windows-1252</span> bytes in, text out: <span>Tee ®</span></figcaption>
+          </figure>
+          <p class="note">A title that arrives as the bytes <code>54 65 65 20 AE</code> is stored as <span class="tee">Tee ®</span>. Deleting the bad bytes would have lost the registered mark.</p>
+        </div>
+      </section>
+
+      <section class="again" id="s6" data-scene="again" aria-labelledby="again-title">
+        <p class="line"><span>06 / Run it again</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="again__grid">
+          <div class="copy">
+            <h2 class="game-title" id="again-title">Run it again</h2>
+            <p>The same file went in again.</p>
+            <p class="fine">The import and the re-import took about 7 s each.</p>
+          </div>
+          <figure class="board">
+            <div class="grid grid--updated" data-grid="again" role="img" aria-label="A grid of 100 chunks, all outlined as updated. The re-run inserted 0 rows and updated 98,970."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <dl class="totals totals--again" data-again-totals>
+              <div class="t t--ins"><dt><i class="key key--ins" aria-hidden="true"></i>Inserted</dt><dd>0</dd></div>
+              <div class="t t--upd"><dt><i class="key key--upd" aria-hidden="true"></i>Updated</dt><dd>98,970</dd></div>
+            </dl>
+            <figcaption class="readout label" data-again-readout>Nothing added</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="numbers" id="s7" data-scene="numbers" aria-labelledby="numbers-title">
+        <p class="line"><span>07 / The run in numbers</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="game-title" id="numbers-title">The run in numbers</h2>
+          <dl class="big">
+            <div><dt class="label">Import time</dt><dd><span data-to="6.61" data-dp="2">6.61</span> s</dd></div>
+            <div><dt class="label">Memory peak</dt><dd><span data-to="38" data-dp="1">38.0</span> MB</dd></div>
+          </dl>
+          <p class="note">The README benchmark uses a deliberately dirty 100,000-row file of 96.6 MiB, with a BOM, <span class="nb">Windows-1252</span> bytes, blank and duplicate keys and bad prices, in Docker on a Ryzen 5 7500F.</p>
+          <dl class="trio">
+            <div class="t t--ins"><dt><i class="key key--ins" aria-hidden="true"></i>Inserted</dt><dd><span data-to="97011">97,011</span></dd></div>
+            <div class="t t--upd"><dt><i class="key key--upd" aria-hidden="true"></i>Updated, duplicate keys</dt><dd><span data-to="1959">1,959</span></dd></div>
+            <div class="t t--skp"><dt><i class="key key--skp" aria-hidden="true"></i>Skipped, bad rows</dt><dd><span data-to="1030">1,030</span></dd></div>
+          </dl>
+          <p class="note">For this page, the same file went through the app's own upload page, with Horizon and Reverb live.</p>
+          <div class="stills">
+            <figure>
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/csv/import-processing-phone.webp" width="376" height="212" />
+                <img src="assets/csv/import-processing.webp" alt="The upload list mid-import: the 96.6 MB file is Processing at 46%, 47,000 rows in, with 45,595 inserted so far." width="1120" height="410" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption class="label">Mid-import</figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/csv/import-results-phone.webp" width="480" height="568" />
+                <img src="assets/csv/import-results.webp" alt="Two completed imports of the same 96.6 MB file: the first inserted 97,011 rows, the re-import inserted 0 and updated 98,970, each in about 7 s." width="1600" height="900" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption class="label">Import and re-import</figcaption>
+            </figure>
+          </div>
+          <dl class="trio trio--build">
+            <div><dt class="label">Commits</dt><dd><span data-to="37">37</span></dd></div>
+            <div><dt class="label">Pest tests</dt><dd><span data-to="68">68</span></dd></div>
+            <div><dt class="label">Assertions</dt><dd><span data-to="246">246</span></dd></div>
+          </dl>
+          <div class="copy copy--team">
+            <p>Larastan at level 6, Pint and Pest all run in CI on PHP 8.3 and 8.4.</p>
+            <p>The stack is Laravel 13, SQLite in WAL mode, Redis and Horizon for the queue, Reverb and Echo for live updates, Blade with Alpine and Tailwind, and league/csv for parsing.</p>
+            <p>I ran it with my agent team. A Claude project manager turned the brief into tickets, Codex (GPT-6.2 Astra and Sol) and Claude workers wrote the code, and the PM and an independent reviewer tested and reviewed every change, as the <a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/README.md#L128-L130" rel="noopener">README's AI usage section</a> records. My calls were which brainstormed ideas made the cut and when the repo went public.</p>
+            <p><a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/README.md#L105-L117" rel="noopener">The README benchmark</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hard light" id="s8" data-scene="hard" aria-labelledby="hard-title">
+        <p class="line"><span>08 / Hard parts</span><i class="line__bar" style="--n: 8" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="paper-title" id="hard-title">Hard parts</h2>
+          <ol class="rows">
+            <li class="row">
+              <h3>Counting inserts honestly</h3>
+              <p>Before each upsert, the chunk counts how many of its keys already exist. That gives the inserted and updated split without relying on a driver-specific counter, and a key repeated inside a chunk keeps its last value.</p>
+            </li>
+            <li class="row">
+              <h3>The SQLite limit</h3>
+              <p>The default chunk is 1000 rows, <a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/app/Jobs/ProcessCsvUpload.php#L29-L30" rel="noopener">capped at 2978</a>, because each product binds 11 parameters and SQLite allows 32,766.</p>
+            </li>
+            <li class="row">
+              <h3>Live status that never blocks</h3>
+              <p>In a live check with Reverb stopped, a 2-row import took about 13 s, because each broadcast waited out a connect timeout. Capping the Reverb client at <a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/config/broadcasting.php#L47-L48" rel="noopener">1 s to connect and 2 s in total</a> fixed it. Broadcasts are also rescued, so a failed one never fails an import. When the socket is down, the page <a href="https://github.com/Ju5t-V/laravel-csv-import/blob/e2a06eb5a81587d34b6f99e2654bfb96602f3493/resources/js/uploads.js#L96-L120" rel="noopener">falls back to polling</a>: first after 5 s, then every 3 s.</p>
+            </li>
+            <li class="row">
+              <h3>One writer at a time</h3>
+              <p>SQLite runs in WAL mode so the page can read while the worker writes, and transactions start <code>IMMEDIATE</code> so a writer takes its lock up front. Laravel only honours that setting on PHP 8.4, so the Docker image is 8.4. Three guards keep two workers off the same upload: Redis waits 660 s before redelivering a job that times out at 600 s, the job uses <code>WithoutOverlapping</code>, and each upload holds a one-hour unique lock.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="next" id="s9" data-scene="next" aria-labelledby="next-title">
+        <p class="line"><span>09 / Next and exit</span><i class="line__bar" style="--n: 9" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="game-title" id="next-title">Next</h2>
+          <p class="lead">The README lists what I would add with more time:</p>
+          <ul class="ledger ledger--go">
+            <li><span>tus or S3 presigned uploads, so a 100 MB file skips PHP</span></li>
+            <li><span>Splitting one file across workers with <code>Bus::batch</code>, which needs Postgres or MySQL</span></li>
+            <li><span>Private broadcast channels once there is auth</span></li>
+            <li><span>A product search page and a row-error download UI</span></li>
+          </ul>
+          <p class="note">There is no hosted demo, because it needs a worker, Redis and WebSockets. The repo starts with one command in Docker. <a href="https://github.com/Ju5t-V/laravel-csv-import" rel="noopener">The repo</a></p>
+        </div>
+      </section>
+
+      <section class="exit" id="s10" data-scene="exit" aria-labelledby="exit-title">
+        <p class="line"><span>10 / Exit</span><i class="line__bar" style="--n: 10" aria-hidden="true"></i></p>
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">close<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row" href="index.html#work">
+              <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu__row menu__row--next" href="/work/xauusd-breakout-systems">
+              <span class="menu__t"><small class="label">Next · 04</small>XAUUSD breakout systems</span>
+              <img src="assets/xauusd-breakout-systems.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

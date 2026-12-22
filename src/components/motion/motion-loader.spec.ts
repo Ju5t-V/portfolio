@@ -151,8 +151,8 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
     await page.goto('/about?skip')
     await releaseIdle(page)
     const chunkUrl = await pending.promise
-    await page.locator('#work .home-work-link').nth(1).click()
-    await expect(page).toHaveURL(/\/work\/csv-import-engine$/)
+    await page.locator('#work .home-work-link').nth(2).click()
+    await expect(page).toHaveURL(/\/work\/xauusd-breakout-systems$/)
     const loaded = page.waitForResponse(chunkUrl)
     resume.resolve()
     await loaded

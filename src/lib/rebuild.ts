@@ -4,6 +4,7 @@ export const rebuiltPages = {
   'pkr-uhf2w-radio.html': '/work/pkr-uhf2w-radio',
   'blender-product-video.html': '/work/blender-product-video',
   'mouse-shell.html': '/work/mouse-shell',
+  'csv-import-engine.html': '/work/csv-import-engine',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

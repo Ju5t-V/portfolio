@@ -78,7 +78,12 @@ for (const path of Object.values(rebuiltPages)) {
     })
     page.on('pageerror', (error) => problems.push(error.message))
     page.on('requestfailed', (request) => {
-      if (request.frame() === page.mainFrame()) problems.push(request.url())
+      const droppedClip =
+        request.url().endsWith('.mp4') &&
+        request.failure()?.errorText === 'net::ERR_ABORTED'
+      if (request.frame() === page.mainFrame() && !droppedClip) {
+        problems.push(request.url())
+      }
     })
     page.on('response', (response) => {
       if (response.url().startsWith(baseURL!) && response.status() >= 400) {

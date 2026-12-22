@@ -190,3 +190,25 @@ describe('the Blender and mouse pages', () => {
     expect(read('css/gallery-phone.css')).toContain("content: ' / 10'")
   })
 })
+
+describe('the CSV import page', () => {
+  const html = readFileSync(join(prototype, 'csv-import-engine.html'), 'utf8')
+
+  it.each(['stream', 'crash', 'again'])(
+    'draws 100 chunks in the %s grid',
+    (name) => {
+      const grid = html.match(
+        new RegExp(`data-grid="${name}"[^>]*>(.*?)</div>`, 's'),
+      )
+      expect((grid?.[1].match(/<i[ >]/g) ?? []).length).toBe(100)
+    },
+  )
+
+  it('counts up to the number it prints', () => {
+    for (const [, to, text] of html.matchAll(
+      /data-to="([\d.]+)"[^>]*>([^<]+)</g,
+    )) {
+      expect(Number(text.replaceAll(',', ''))).toBe(Number(to))
+    }
+  })
+})

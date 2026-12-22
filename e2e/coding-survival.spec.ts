@@ -107,7 +107,7 @@ for (const [width, height, textFirst] of [
     page,
   }) => {
     await page.setViewportSize({ width, height })
-    await page.goto('/work/csv-import-engine')
+    await page.goto('/work/xauusd-breakout-systems')
     const problem = await page
       .getByRole('heading', { level: 2, name: 'Problem' })
       .boundingBox()
@@ -121,7 +121,6 @@ test('on phones every app case study puts its hero right after the first section
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   for (const slug of [
-    'csv-import-engine',
     'xauusd-breakout-systems',
     'ag03mk2-deck-toggle',
     'onebar-gold-ea',
