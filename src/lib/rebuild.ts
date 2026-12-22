@@ -5,6 +5,7 @@ export const rebuiltPages = {
   'blender-product-video.html': '/work/blender-product-video',
   'mouse-shell.html': '/work/mouse-shell',
   'csv-import-engine.html': '/work/csv-import-engine',
+  'xauusd-breakout-systems.html': '/work/xauusd-breakout-systems',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

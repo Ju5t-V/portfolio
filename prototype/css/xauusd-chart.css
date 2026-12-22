@@ -1,0 +1,591 @@
+/* The day chart (scene 3) and the balance report (scene 6) */
+.chart {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  min-height: 15rem;
+  border: 1px solid var(--line);
+  background: var(--panel, var(--bg));
+}
+
+.is-held .chart {
+  aspect-ratio: auto;
+  min-height: 12.5rem;
+}
+
+.bt-scroll {
+  overflow-x: auto;
+}
+
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.screen svg {
+  position: static;
+}
+
+.ax line {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.ax .ax__entry {
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.hl {
+  stroke: var(--gold);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.ord {
+  stroke: var(--gold);
+  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.sl {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.px,
+.trail {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.px {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.trail {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.px--still {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.mark {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.625rem 0 0 -0.625rem;
+  pointer-events: none;
+}
+
+.mark svg {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+
+.mark circle {
+  fill: var(--gold);
+}
+
+.mark path {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.tip {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.35rem 0 0 -0.35rem;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--text);
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.is-placed .chip {
+  display: block;
+}
+
+.chip--tag {
+  border-color: var(--gold);
+}
+
+.hrs {
+  position: absolute;
+  bottom: 1.5%;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  transform: translateX(-50%);
+}
+
+.hrs--0 {
+  left: 3.3%;
+  transform: none;
+}
+
+.hrs--6 {
+  left: 26.7%;
+}
+
+.hrs--12 {
+  left: 50%;
+}
+
+.hrs--18 {
+  left: 73.3%;
+}
+
+.hrs--24 {
+  left: 96.7%;
+  transform: translateX(-100%);
+}
+
+.chip.is-off,
+.chip.is-lost {
+  visibility: hidden;
+}
+
+.key {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.key,
+.key span {
+  display: flex;
+  align-items: center;
+}
+
+.key {
+  flex-wrap: wrap;
+  gap: 0 0.9em;
+}
+
+.key span {
+  gap: 0.35em;
+}
+
+.key svg {
+  flex: none;
+  width: 1.4em;
+  height: 0.9em;
+  overflow: visible;
+}
+
+/* The report: figures, balance curve, years, the folded table */
+.bt {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.bt > :not(:first-child) {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Travels under the clock for as long as any figure of the report is on screen */
+.bt-caveat {
+  position: sticky;
+  top: calc(var(--strip-h) - 1px);
+  z-index: 5;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.35rem var(--gutter);
+  border-block: 1px solid var(--text);
+  background: var(--panel);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.bt-run {
+  max-width: 62ch;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.verdict {
+  max-width: 40ch;
+  margin: 1.25rem 0 0;
+  padding: 0.6rem 0 0.6rem 1rem;
+  border-left: 6px solid var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.bt-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.bt-tiles dd.bt-cav {
+  margin: 0;
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+@media (min-width: 48rem) {
+  .bt-tiles .bt-dd {
+    grid-column: span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .bt-tiles .bt-dd dt {
+    grid-column: 1 / -1;
+  }
+}
+
+.bt-tiles dd small {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bt-tiles div {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--text);
+}
+
+.bt-tiles dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--muted);
+}
+
+.bt-tiles dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1rem + 1.2vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.bt-loss {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin: 0;
+}
+
+.bt-loss svg {
+  width: 100%;
+  height: 7rem;
+  overflow: visible;
+  border-bottom: 2px solid var(--red);
+}
+
+.bt-loss figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--red);
+}
+
+.bt-fig {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bt-fig figcaption {
+  max-width: 70ch;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.bt-fig figcaption a {
+  color: var(--text);
+  text-underline-offset: 0.2em;
+}
+
+.bt-chart {
+  padding: 0 0 1.75rem 2.75rem;
+}
+
+.bt-plot {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  border-left: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  touch-action: pan-y;
+}
+
+.bt-plot[role='slider'] {
+  cursor: crosshair;
+}
+
+.bt-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bt-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.bt-deposit {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.bt-area {
+  fill: color-mix(in srgb, var(--gold) 20%, transparent);
+}
+
+.bt-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bt-line--loss {
+  stroke: var(--red);
+  stroke-width: 4;
+}
+
+.bt-cross {
+  stroke: var(--text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.bt-y,
+.bt-x,
+.bt-dep {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.bt-y {
+  right: 100%;
+  padding-right: 0.5rem;
+  transform: translateY(-50%);
+}
+
+.bt-x {
+  top: 100%;
+  padding-top: 0.4rem;
+}
+
+.bt-dep {
+  left: 0.5rem;
+  transform: translateY(-130%);
+  color: var(--text);
+}
+
+.bt-dot {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--text);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.bt-tip {
+  position: absolute;
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  min-width: 11.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+  --sx: 0.9rem;
+  --sy: -1.5rem;
+  transform: translate(var(--sx), calc(-50% + var(--sy)));
+}
+
+.bt-tip[data-side='left'] {
+  --sx: calc(-100% - 0.9rem);
+}
+
+.bt-tip[data-v='below'] {
+  --sy: 1.5rem;
+}
+
+.bt-tip span {
+  color: var(--muted);
+}
+
+.bt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.bt-table caption {
+  padding-bottom: 0.6rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 900;
+}
+
+.bt-table th,
+.bt-table td {
+  padding: 0.5rem 0.5rem;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bt-table th[scope='row'],
+.bt-table thead th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.bt-table thead th {
+  border-top: 0;
+  border-bottom: 2px solid var(--text);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.bt-years td,
+.bt-years th[scope='row'] {
+  padding-block: 0.7rem;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+}
+
+.bt-years .is-loss td:nth-child(3),
+.bt-years .is-loss th[scope='row'] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.bt-years .is-loss {
+  background: color-mix(in srgb, var(--red) 9%, transparent);
+}
+
+.bt-details {
+  border-top: 2px solid var(--text);
+}
+
+.bt-details summary {
+  padding: 0.9rem 0;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .bt-tip {
+    padding: 0.25rem 0.45rem;
+    font-size: 0.75rem;
+  }
+
+  .bt-chart {
+    padding-left: 2.25rem;
+  }
+
+  .bt-plot {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: 13rem;
+  }
+
+  .bt-years td,
+  .bt-years th[scope='row'] {
+    padding-inline: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .bt-table th,
+  .bt-table td {
+    font-size: 0.8125rem;
+  }
+
+  .bt-table thead th {
+    white-space: normal;
+  }
+
+  .bt-years td,
+  .bt-years th[scope='row'] {
+    font-size: 0.9375rem;
+  }
+}
+
+.bt-chart.is-wait .bt-tip,
+.bt-chart.is-wait .bt-dot {
+  visibility: hidden;
+}

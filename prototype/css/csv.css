@@ -23,6 +23,10 @@
   overflow-wrap: anywhere;
 }
 
+.st--csv main :is(a, summary, h2, [tabindex]) {
+  scroll-margin-top: calc(var(--strip-h) + 3rem);
+}
+
 /* The upload status strip, carried through the page */
 .strip {
   position: sticky;

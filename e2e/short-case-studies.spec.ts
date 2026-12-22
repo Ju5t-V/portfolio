@@ -2,11 +2,6 @@ import { expect, test } from '@playwright/test'
 
 const cases = [
   {
-    slug: 'xauusd-breakout-systems',
-    name: /GoldBreakoutEA trading day/i,
-    steps: ['entry hour', 'OrderCalcProfit', 'previous day high', 'trail'],
-  },
-  {
     slug: 'ag03mk2-deck-toggle',
     name: /AG03MK2 toggle path/i,
     steps: ['AG03Toggle.exe', 'mutex', 'SysEx', 'acknowledg'],

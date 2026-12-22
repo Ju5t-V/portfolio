@@ -6,7 +6,9 @@ import { describe, expect, it } from 'vitest'
 import { projects } from '../src/content/projects'
 import { rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
 import { SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from '../src/lib/site'
+import backtest from '../src/content/xauusd-backtest.json'
 import { localRefs, renderPage } from './build-rebuild'
+import { curveGeometry, withReport } from './xauusd-curve'
 
 const prototype = join(process.cwd(), 'prototype')
 const hasAsset = (path: string) => existsSync(join(prototype, path))
@@ -210,5 +212,78 @@ describe('the CSV import page', () => {
     )) {
       expect(Number(text.replaceAll(',', ''))).toBe(Number(to))
     }
+  })
+})
+
+describe('the XAUUSD page', () => {
+  const file = 'xauusd-breakout-systems.html'
+  const html = readFileSync(join(prototype, file), 'utf8')
+  const mdx = readFileSync(
+    join(process.cwd(), 'src/content/work/xauusd-breakout-systems.mdx'),
+    'utf8',
+  )
+
+  it('prints the figures, the curve and the tables exactly as the JSON has them', () => {
+    expect(withReport(html, backtest)).toBe(html)
+  })
+
+  it('draws the curve from every one of the 361 weekly points', () => {
+    expect(backtest.curve).toHaveLength(361)
+    const { line } = curveGeometry(backtest)
+    expect(line.match(/[ML]/g)).toHaveLength(361)
+    expect(html).toContain(`d="${line}"`)
+  })
+
+  it('serves the same data file as the content folder', () => {
+    expect(
+      readFileSync(join(prototype, 'assets/xauusd-backtest.json'), 'utf8'),
+    ).toBe(
+      readFileSync(
+        join(process.cwd(), 'src/content/xauusd-backtest.json'),
+        'utf8',
+      ),
+    )
+  })
+
+  it('lists the ten OnTick steps of the MDX in order', () => {
+    const steps = [...mdx.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1])
+    const list = html.match(/data-steps>([\s\S]*?)<\/ol>/)![1]
+    expect([...list.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1])).toEqual(
+      steps,
+    )
+  })
+
+  it('keeps the backtest caveat beside the figures and names the run', () => {
+    expect(html).toMatch(
+      /class="verdict">It is a backtest on MetaQuotes demo price history, not a promise of future results\./,
+    )
+    expect(html).toContain(
+      'GoldBreakoutEA <span class="nb">v1.41</span>, default inputs',
+    )
+  })
+
+  it('has no hook that its script and styles never use', () => {
+    const code = [
+      'js/xauusd.js',
+      'css/xauusd.css',
+      'css/xauusd-chart.css',
+      'css/xauusd-motion.css',
+    ]
+      .map((path) => readFileSync(join(prototype, path), 'utf8'))
+      .join('\n')
+    const hooks = new Set(
+      [...html.matchAll(/\sdata-([a-z-]+)(?=[=\s>])/g)].map((m) => m[1]),
+    )
+    expect(hooks.size).toBeGreaterThan(20)
+    const unused = [...hooks].filter((hook) => {
+      const key = hook.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+      return !new RegExp(`(data-${hook}|dataset\\.${key})(?![\\w-])`).test(code)
+    })
+    expect(unused).toEqual([])
+  })
+
+  it('has no price scale, date or money in the invented day chart', () => {
+    const chart = html.match(/data-chart role[\s\S]*?<figcaption/)![0]
+    expect(chart).not.toMatch(/USD|\$|\d{4}-\d\d/)
   })
 })

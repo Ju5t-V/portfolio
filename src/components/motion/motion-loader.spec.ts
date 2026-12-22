@@ -151,8 +151,10 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
     await page.goto('/about?skip')
     await releaseIdle(page)
     const chunkUrl = await pending.promise
-    await page.locator('#work .home-work-link').nth(2).click()
-    await expect(page).toHaveURL(/\/work\/xauusd-breakout-systems$/)
+    await page
+      .locator('#work .home-work-link[href="/work/ag03mk2-deck-toggle"]')
+      .click()
+    await expect(page).toHaveURL(/\/work\/ag03mk2-deck-toggle$/)
     const loaded = page.waitForResponse(chunkUrl)
     resume.resolve()
     await loaded

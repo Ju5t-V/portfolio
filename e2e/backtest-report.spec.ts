@@ -5,7 +5,7 @@ import backtest from '../src/content/xauusd-backtest.json'
 const url = '/work/xauusd-breakout-systems'
 const last = backtest.curve.at(-1)!
 
-test('the XAUUSD about card and hero show the backtest report still, not No signal', async ({
+test('the XAUUSD about card shows the backtest report still, not No signal', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -14,13 +14,6 @@ test('the XAUUSD about card and hero show the backtest report still, not No sign
   const card = page.locator('.home-board .home-media img[src*="backtest-report"]')
   await expect(card).toHaveCount(1)
   await expect(card).toHaveAttribute('loading', 'lazy')
-  await page.goto(url)
-  const hero = page.locator('.work-media img')
-  await expect(hero).toBeVisible()
-  await expect(hero).toHaveAttribute('src', /backtest-report/)
-  await expect(hero).toHaveAttribute('fetchpriority', 'high')
-  await expect(hero).not.toHaveAttribute('loading', 'lazy')
-  expect(((await hero.getAttribute('alt')) ?? '').trim()).not.toBe('')
 })
 
 test('the XAUUSD case study shows the Strategy Tester report figures from its data', async ({
@@ -48,6 +41,7 @@ test('the balance chart reads out each week by keyboard and pointer', async ({
   await page.goto(url)
   const chart = page.getByRole('slider', { name: /^Balance from USD 10,000\.00/ })
   const tip = page.locator('.bt-tip')
+  await chart.scrollIntoViewIfNeeded()
   await expect(tip).toContainText(money(last.b, backtest.currency))
 
   await chart.focus()

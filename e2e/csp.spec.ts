@@ -9,6 +9,7 @@ for (const path of [
   '/work/blender-product-video',
   '/work/mouse-shell',
   '/work/csv-import-engine',
+  '/work/xauusd-breakout-systems',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []

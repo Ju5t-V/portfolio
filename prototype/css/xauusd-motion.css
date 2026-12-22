@@ -1,0 +1,105 @@
+/* States the motion script sets. With none of them, every scene shows its finished frame. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .range i {
+    animation: range-draw 1.6s var(--ease-out) 0.2s both;
+  }
+
+  .range__lo {
+    animation-delay: 0.5s;
+  }
+}
+
+@keyframes range-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.day:not(:has(.is-held)) .day__how {
+  visibility: hidden;
+}
+
+/* Held scene: native sticky. If the screen gets shorter than the stage needs, `top` slides it up so its end still shows */
+.hold.is-held {
+  position: relative;
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: min(var(--strip-h), 100svh - var(--need));
+  min-height: max(var(--need), min(var(--view), 100svh) - var(--strip-h));
+  align-items: stretch;
+  padding-block: 0.5rem;
+}
+
+.is-held .board {
+  grid-template-rows: minmax(12.5rem, 1fr) auto auto;
+}
+
+.is-held .side {
+  align-self: center;
+}
+
+.is-held .steps li {
+  padding-block: 0.35rem;
+}
+
+.is-held .side {
+  gap: 0.6rem;
+}
+
+/* On a phone the chart takes what is left; the rows close up on the shortest screens and open up on tall ones */
+@media (max-width: 760px) {
+  .is-held > .stage {
+    --air: clamp(0rem, (var(--view) - 34rem) * 0.017, 0.25rem);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.4rem;
+    padding-block: 0.4rem;
+  }
+
+  .is-held .chart {
+    min-height: 11rem;
+  }
+
+  .is-held .board,
+  .is-held .side {
+    gap: 0.4rem;
+  }
+
+  .is-held .board {
+    grid-template-rows: minmax(11rem, 1fr) auto auto;
+  }
+
+  .is-held .key {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .is-held .readout {
+    min-height: 0;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  .is-held .steps {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+    column-gap: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .is-held .steps li {
+    padding: var(--air) 0.25rem;
+  }
+
+  .is-held .tkt {
+    grid-template-columns: auto minmax(3rem, 1fr);
+    padding: 0.3rem 0.4rem;
+    font-size: 0.6875rem;
+  }
+
+  .is-held .tkt__cap {
+    grid-column: 1 / -1;
+  }
+}
