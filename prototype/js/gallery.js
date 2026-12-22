@@ -163,7 +163,7 @@ export function createGallery({ canvas, cards, section, pulls, onFocus = () => {
     });
     const ready = () => {
       // A placeholder is smaller than its box, and three sizes the mip levels from the box.
-      if (img.hasAttribute('data-src')) return;
+      if (!live && img.hasAttribute('data-src')) return;
       // Crossing 760 px can swap the <picture> source for one of another size, which needs fresh GPU storage.
       tex.dispose();
       tex.needsUpdate = true;

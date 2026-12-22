@@ -219,6 +219,59 @@ test.describe('gallery on a phone', () => {
   }
 })
 
+async function plateContrast(page: Page, card: Locator) {
+  const box = (await card.locator('.card__media').boundingBox())!
+  const shot = await page.screenshot({
+    clip: {
+      x: box.x + box.width * 0.3,
+      y: box.y + box.height * 0.3,
+      width: box.width * 0.4,
+      height: box.height * 0.4,
+    },
+  })
+  return page.evaluate(async (png) => {
+    const img = new Image()
+    img.src = `data:image/png;base64,${png}`
+    await img.decode()
+    const g = new OffscreenCanvas(img.width, img.height).getContext('2d')!
+    g.drawImage(img, 0, 0)
+    const { data } = g.getImageData(0, 0, img.width, img.height)
+    const greens = data.filter((_, i) => i % 4 === 1)
+    return (
+      greens.reduce((a, b) => Math.max(a, b)) -
+      greens.reduce((a, b) => Math.min(a, b))
+    )
+  }, shot.toString('base64'))
+}
+
+for (const [name, viewport] of [
+  ['desktop', { width: 1440, height: 900 }],
+  ['a phone', { width: 390, height: 844 }],
+] as const) {
+  test.describe(`gallery pictures on ${name}`, () => {
+    test.use({ viewport })
+
+    for (const [index, slug] of [...cards.entries()].slice(1)) {
+      test(`card ${index + 1} (${slug}) draws its picture`, async ({
+        page,
+      }) => {
+        await openHome(page)
+        const card =
+          name === 'desktop'
+            ? await focusCard(page, index)
+            : page.locator('.card').nth(index)
+        if (name === 'a phone') {
+          await card.evaluate((node) => node.scrollIntoView())
+          await expect(card).toHaveClass(/is-focus/)
+        }
+        await expect
+          .poll(() => plateContrast(page, card), { timeout: 15_000 })
+          .toBeGreaterThan(20)
+      })
+    }
+  })
+}
+
 test.describe('old links', () => {
   for (const id of ['now', 'lab', 'ai', 'timeline']) {
     test(`/#${id} lands on the about page`, async ({ page }) => {

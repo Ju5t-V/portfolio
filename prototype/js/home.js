@@ -109,7 +109,7 @@ if (!reduced && has3d) {
 
 // Cards 09 and 10 fetch their pictures only when the visitor gets near them: the gallery's focus on cards 7 and up, or the cards scrolling into view when there is no gallery.
 function wakeLate() {
-  for (const el of document.querySelectorAll('[data-src], [data-srcset]')) {
+  for (const el of document.querySelectorAll('.late > *')) {
     if (el.dataset.srcset) el.srcset = el.dataset.srcset;
     if (el.dataset.src) {
       el.src = el.dataset.src;
