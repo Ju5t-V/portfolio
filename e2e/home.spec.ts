@@ -349,14 +349,35 @@ for (const path of ['/', '/work/pkr-uhf2w-radio']) {
   })
 }
 
-test('without 3D the name shows before the page code arrives', async ({
+test('without 3D the name paints before the page code arrives', async ({
   page,
 }) => {
-  await page.route('**/js/home.js', () => {})
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null
   })
+  await page.route(/\.js$/, (route) =>
+    route.request().url().endsWith('/no-3d.js')
+      ? route.continue()
+      : new Promise(() => {}),
+  )
+  await page.route(/old-links\.js$/, (route) => route.continue())
   await page.goto('/', { waitUntil: 'commit' })
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise<string>((done) => {
+            new PerformanceObserver((list) => {
+              const last = list.getEntries().at(-1) as unknown as {
+                element?: Element
+              }
+              done(last.element?.className ?? '')
+            }).observe({ type: 'largest-contentful-paint', buffered: true })
+            setTimeout(() => done('nothing painted'), 1000)
+          }),
+      ),
+    )
+    .toBe('fallback-title')
   await expect(page.locator('.fallback-title')).toBeVisible()
   await expect(page.locator('.loader')).toBeHidden()
 })
