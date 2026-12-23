@@ -16,7 +16,7 @@ The v2.02 header and install guide list the differences from v1.12.
 - A shallower, wider entry zone, with new targets and a different extension
 - The stop sits beyond the structural swing plus an ATR buffer, instead of a fixed distance past the zone, and the stop line is drawn
 - ATR filters: minimum swing size, a buffer a close must clear to count as a BOS, minimum impulse size, a spread limit and a setup expiry
-- A chronological quote monitor: targets only count after a zone touch, and buy and sell use the correct Bid or Ask side
+- A chronological quote monitor: live quotes are checked in time order, and buy and sell use the correct Bid or Ask side
 - Chart objects are named per indicator instance, and price decimals follow the symbol
 - Optional inputs, off by default: a true-extreme anchor, a strong-break skip, and keeping alerts running for a touched setup after a newer BOS replaces it
 - A panel line that states the test result for the chart's timeframe
@@ -42,15 +42,18 @@ Only a completed candle can confirm a BOS, and only quotes seen after the setup 
 
 ## Tests
 
-The timeframe tests ran on v2.01 with XAUUSD real ticks, on every timeframe from M1 to H1, with the rules fixed before any result was opened. June to December 2025 was kept unopened. v2.02 keeps the v2.01 signal code: it was run in the MT5 Strategy Tester, and with the new option off its alerts matched v2.01 line for line. The compile and native checks were done on the first v2 build.
+The timeframe tests ran on a Python copy of the v2.01 rules with XAUUSD real ticks, on five timeframes: M1, M5, M15, M30 and H1. The rules were written down before this run, but much of it repeats results I had already seen on the same data. No trades were tested on June to December 2025. v2.02 keeps the v2.01 signal code: it was run in the MT5 Strategy Tester on M1 for January 2026, and with the new option off its alerts matched v2.01 line for line. The compile and native checks were done on the first v2 build.
 
 <StudyResults data={results} />
 
-The indicator does what its code says. The tests found no edge. The Fibonacci zone did no better than a random walk on any timeframe, and every range includes zero. The lower timeframes lost after costs under every trade-management version, and the higher ones were not reliably different from zero. The optional filters and trend rules did not fix that, so they stay off.
+The tests showed no edge. The Fibonacci zone did no better than a random walk on any of the five timeframes, and every zone range includes zero. The zone test asks how often price reached the end of the impulse before the stop, without costs and without the indicator’s setup expiry or spread limit. A later check that counted both scored the zone lower on all five timeframes. On M5 and H1 its whole range was below zero, before any correction for the number of comparisons.
+
+The four trade-management versions hold one position at a time and close it at 21:55. With that rule the lower timeframes lost after costs under every version, and the higher ones were not reliably different from zero. Without it, the same setups also lost on M30 and H1, before any correction for the number of comparisons. The two refinements tested, a true-extreme anchor and a strong-break skip, did not fix that, so they stay off. A trend rule was tested too and is not in the indicator.
 
 ## Limits
 
 - One symbol, one broker's demo data and one ten-month period
+- On H1 the zone range is wide, so that test alone cannot rule out a small edge
 - The result says nothing about other symbols, brokers, settings or periods
 - A zone touch is an observation of a quote, not proof of a filled order
 - Backtests are not a promise of future results.

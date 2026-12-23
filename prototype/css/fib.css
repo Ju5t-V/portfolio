@@ -1,0 +1,594 @@
+/* Fibonacci BOS: open sky. Drawings are soft, measured results have hard edges, and one raspberry line is zero */
+.st--fib {
+  --sky: #86c0ff;
+  --high: #a9d3ff;
+  --pale: #dcedff;
+  --cloud: #ffffff;
+  --ink: #0a1b45;
+  --mid: #2a5cb8;
+  --zero: #b00646;
+  --bg: var(--sky);
+  --tty: transparent;
+  --green: var(--ink);
+  --seam: transparent;
+  --text: var(--ink);
+  --muted: var(--ink);
+  --line: var(--ink);
+  --red: var(--ink);
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --cav: 2.75rem;
+  color-scheme: light;
+}
+
+.st--fib main section {
+  background: transparent;
+}
+
+.st--fib .top,
+.st--fib .line {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.st--fib .top {
+  min-height: 2.75rem;
+}
+
+.st--fib .line {
+  padding-block: 0.6rem;
+  border: 0;
+}
+
+.st--fib .line span::before {
+  content: none;
+}
+
+.st--fib .line__bar {
+  width: 94px;
+  height: 6px;
+}
+
+.st--fib .wrap {
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem);
+}
+
+.st--fib main :is(a, h2, summary, input, label, [tabindex]) {
+  scroll-margin-block: 1.5rem 5rem;
+}
+
+.st--fib :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.nb {
+  white-space: nowrap;
+}
+
+/* Everything stands on the centre line of the page */
+.title {
+  max-width: 14ch;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.2rem + 6.4vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  word-spacing: 0.07em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.title--s {
+  max-width: none;
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+}
+
+.mid {
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.mid--end {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.st--fib .lead {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.875rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  word-spacing: 0.05em;
+}
+
+.fine {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.duo,
+.trio {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+
+.duo--in {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+/* The one hard line of the page */
+.zero {
+  position: absolute;
+  inset-inline: 0;
+  height: 5px;
+  background: var(--zero);
+}
+
+.soft {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--t) - 1.4rem);
+  height: calc(var(--h) + 2.8rem);
+  background: linear-gradient(transparent, var(--cloud) 1.8rem calc(100% - 1.8rem), transparent);
+}
+
+/* 1. The verdict stands on zero */
+.verdict {
+  --word: min(27vw, 42svh);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 2.75rem);
+  overflow: clip;
+}
+
+.st--fib .verdict {
+  background: linear-gradient(var(--sky), var(--high));
+}
+
+.verdict__head {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: clamp(0.5rem, 1.5vw, 1.25rem) var(--gutter) 0;
+  text-align: center;
+}
+
+.st--fib .hero__title {
+  max-width: none;
+  font-size: clamp(2rem, 1.1rem + 3.6vw, 4.25rem);
+  line-height: 0.95;
+}
+
+.st--fib .hero__tag {
+  max-width: 62ch;
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.1875rem);
+  line-height: 1.4;
+}
+
+.verdict__sky {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: end center;
+}
+
+.glow {
+  position: absolute;
+  inset: 0 -12% 0;
+  background: radial-gradient(closest-side, #fff 30%, rgb(255 255 255 / 0.75) 55%, transparent);
+}
+
+.verdict__price {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 78%;
+}
+
+.st--fib svg :is(path, polyline) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.st--fib .verdict__price path {
+  /* Light enough that the ink word reads 3:1 where the line runs behind it */
+  stroke: #3a6cc4;
+}
+
+.verdict__word {
+  position: relative;
+  margin-block: 0.14em 0.235em;
+  padding-right: 0.06em;
+  font-family: var(--font-display);
+  font-size: var(--word);
+  font-weight: 600;
+  line-height: 0.74;
+  letter-spacing: -0.075em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.verdict__sky .zero {
+  bottom: calc(var(--word) * 0.235);
+}
+
+.verdict__foot {
+  display: grid;
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  padding: 1rem var(--gutter) calc(var(--cav) + 1rem);
+}
+
+.verdict__say {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.verdict__credit {
+  max-width: 44ch;
+  line-height: 1.45;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.75rem 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.facts dt {
+  font-weight: 500;
+}
+
+/* 2. The setup, drawn in the order the indicator draws it */
+.st--fib .draws {
+  background: linear-gradient(var(--high), var(--sky));
+}
+
+.stage {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem var(--gutter) calc(var(--cav) + 1rem);
+}
+
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  margin-left: calc(-1 * var(--gutter));
+}
+
+.setup__plot,
+.setup__names,
+.ver__plot {
+  position: relative;
+  min-height: 15rem;
+}
+
+.setup__plot svg,
+.ver__plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.setup__names span {
+  position: absolute;
+  top: var(--t);
+  left: 0.5rem;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.lvl {
+  position: absolute;
+  top: var(--t);
+  left: 59%;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+}
+
+.setup .soft {
+  left: 59%;
+}
+
+.lvl--stop {
+  height: 5px;
+  margin-top: -1.5px;
+}
+
+.st--fib svg .brk {
+  stroke-width: 2px;
+  stroke-linecap: butt;
+  stroke-dasharray: 7 5;
+}
+
+.size {
+  position: absolute;
+  top: 24%;
+  left: 59%;
+  width: 0.75rem;
+  height: 60%;
+  margin-left: -0.75rem;
+  border: solid var(--ink);
+  border-width: 2px 2px 2px 0;
+  font-style: normal;
+}
+
+.size b {
+  position: absolute;
+  right: 0;
+  bottom: -1.5rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pin {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+}
+
+.pin i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cloud);
+}
+
+.pin b {
+  position: absolute;
+  bottom: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+[data-part="bos"] b {
+  transform: translateX(-85%);
+}
+
+.pin--below b {
+  top: 1.1rem;
+  bottom: auto;
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  align-content: center;
+  line-height: 1.3;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  padding-block: 0.24rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  font-weight: 500;
+}
+
+/* 3. One setup, two versions */
+.st--fib .changed {
+  background: linear-gradient(var(--sky), var(--pale) 60%);
+}
+
+.versions {
+  display: grid;
+  gap: 2rem 0;
+  margin: clamp(2rem, 5vw, 4rem) calc(-1 * var(--gutter)) 1.75rem;
+}
+
+.ver figcaption {
+  padding-inline: var(--gutter);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ver__plot {
+  height: clamp(17rem, 36vw, 29rem);
+}
+
+.ver .lvl {
+  left: 0;
+}
+
+.tag {
+  position: absolute;
+  top: var(--t);
+  right: var(--gutter);
+  max-width: calc(100% - 2 * var(--gutter));
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.tag:not(.tag--stop) {
+  max-width: max(25%, 5.75rem);
+  margin-top: -0.2rem;
+}
+
+.tag--stop {
+  margin-top: 0.5rem;
+}
+
+.gap {
+  position: absolute;
+  top: var(--t);
+  right: var(--gutter);
+  width: 0.75rem;
+  height: var(--h);
+  border: solid var(--ink);
+  border-width: 2px 0;
+}
+
+.gap::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--ink);
+}
+
+.diffs {
+  counter-reset: diff;
+  display: grid;
+  gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.diffs li {
+  counter-increment: diff;
+  line-height: 1.4;
+}
+
+.diffs li::before {
+  content: counter(diff);
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+@media (max-width: 599px) {
+  .verdict {
+    --word: min(36vw, 21.5svh);
+  }
+
+  .verdict__word {
+    display: grid;
+    line-height: 0.76;
+  }
+
+  .verdict__foot {
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .verdict__credit {
+    line-height: 1.35;
+  }
+
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    margin-top: 0.75rem;
+  }
+
+  .diffs li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .diffs,
+  .versions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ver--1 {
+    border-right: 2px solid var(--ink);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .verdict {
+    --word: min(44vw, 27svh);
+  }
+
+  .verdict__word {
+    display: grid;
+    line-height: 0.76;
+  }
+}
+
+@media (min-width: 900px) {
+  .duo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .trio {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+
+  .diffs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .verdict__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+  }
+
+  .verdict__credit {
+    flex: 1 1 16rem;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 15rem) auto;
+  }
+
+  .setup__plot,
+  .setup__names {
+    min-height: 26rem;
+  }
+
+  .stage--draws {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    column-gap: 2rem;
+  }
+
+  .stage--draws > :is(.title, .fine) {
+    grid-column: 1 / -1;
+  }
+
+  .steps {
+    grid-template-columns: none;
+    font-size: 1.25rem;
+  }
+
+  .steps li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    padding-block: 0.6rem;
+  }
+}

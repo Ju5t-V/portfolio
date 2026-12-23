@@ -73,7 +73,7 @@
       ]
     },
     {
-      "caption": "Mean R per trade after costs, by trade management, v2.01 [95% range] (✔ = below zero after a correction for 20 comparisons)",
+      "caption": "Mean R per trade after costs, by trade management, one position at a time, closed at 21:55, v2.01 [95% range] (✔ = below zero after a correction for 20 comparisons)",
       "columns": [
         "Timeframe",
         "Trades (TP2 all-out)",
@@ -122,6 +122,41 @@
           "-0.035 [-0.257, +0.192]",
           "-0.044 [-0.227, +0.139]",
           "-0.006 [-0.223, +0.214]"
+        ]
+      ]
+    },
+    {
+      "caption": "Mean R per trade after costs without the 21:55 close, TP2 or stop, v2.01 [95% range, not corrected for the number of comparisons]",
+      "columns": [
+        "Timeframe",
+        "Trades",
+        "Mean R"
+      ],
+      "rows": [
+        [
+          "M1",
+          "3,770",
+          "-0.127 [-0.175, -0.081]"
+        ],
+        [
+          "M5",
+          "948",
+          "-0.176 [-0.253, -0.099]"
+        ],
+        [
+          "M15",
+          "280",
+          "-0.108 [-0.241, +0.028]"
+        ],
+        [
+          "M30",
+          "155",
+          "-0.211 [-0.384, -0.029]"
+        ],
+        [
+          "H1",
+          "66",
+          "-0.318 [-0.590, -0.048]"
         ]
       ]
     }

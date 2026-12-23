@@ -13,6 +13,7 @@ for (const path of [
   '/work/onebar-gold-ea',
   '/work/ag03mk2-deck-toggle',
   '/work/qqq-opening-range-breakout',
+  '/work/fibonacci-bos-indicator',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []

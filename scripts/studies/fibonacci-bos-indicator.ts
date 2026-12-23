@@ -54,6 +54,7 @@ export function parse({ timeframes, validation, reconciliation }: Sources) {
 
   const t1 = section(timeframes, '## Test 1')
   const t2 = section(timeframes, '## Test 2')
+  const t3 = section(timeframes, '## Test 3')
   const t6 = section(timeframes, '## Test 6')
   const names = timeframes
     .split('\n')
@@ -61,6 +62,7 @@ export function parse({ timeframes, validation, reconciliation }: Sources) {
     .map((l) => cells(l)[0].split(':')[0])
   const runs = names.map((name) => t6.find(`${name}: trades`))
   const setups = t1.find('Setups')
+  const open = t3.find('Baseline: trades')
   const zone = t2.find('Zone 0.618–0.786 edge, pts')
 
   return {
@@ -100,7 +102,7 @@ export function parse({ timeframes, validation, reconciliation }: Sources) {
       },
       {
         caption:
-          'Mean R per trade after costs, by trade management, v2.01 [95% range] (✔ = below zero after a correction for 20 comparisons)',
+          'Mean R per trade after costs, by trade management, one position at a time, closed at 21:55, v2.01 [95% range] (✔ = below zero after a correction for 20 comparisons)',
         columns: [
           'Timeframe',
           'Trades (TP2 all-out)',
@@ -116,6 +118,15 @@ export function parse({ timeframes, validation, reconciliation }: Sources) {
           count(runs[0][i].split(': ')[0]),
           ...runs.map((row) => row[i].split(': ')[1]),
         ]),
+      },
+      {
+        caption:
+          'Mean R per trade after costs without the 21:55 close, TP2 or stop, v2.01 [95% range, not corrected for the number of comparisons]',
+        columns: ['Timeframe', 'Trades', 'Mean R'],
+        rows: t3.timeframes.map((tf, i) => {
+          const [trades, mean] = open[i].split(': ')
+          return [tf, count(trades), mean]
+        }),
       },
     ],
   } satisfies StudyResults

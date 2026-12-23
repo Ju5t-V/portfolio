@@ -40,6 +40,15 @@ describe('fibonacci bos indicator study', () => {
     }
   })
 
+  it('shows the losses on M30 and H1 without the 21:55 close', () => {
+    const table = data.tables.find((t) => /without the 21:55/.test(t.caption))!
+    for (const tf of ['M30', 'H1']) {
+      const mean = table.rows.find((r) => r[0] === tf)![2]
+      expect(mean).toMatch(/^-.*\[-[\d.]+, -[\d.]+\]$/)
+    }
+    expect(mdx).toContain('also lost on M30 and H1')
+  })
+
   it('credits the original indicator', () => {
     expect(mdx).toContain('523 - MDC')
   })

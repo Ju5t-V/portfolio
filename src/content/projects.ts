@@ -194,7 +194,7 @@ const raw: Project[] = [
     built: [
       'Reworked 523 - MDC v1.12 into v2.02: ATR filters, a structural stop and a quote-side alert monitor',
       'Optional inputs, off by default, and a panel line stating the test result',
-      'Tests on every timeframe from M1 to H1: no edge found',
+      'Tests on five timeframes from M1 to H1: no edge found',
     ],
     results: [],
     links: {},
@@ -202,7 +202,7 @@ const raw: Project[] = [
       {
         type: 'image',
         src: '/work/fibonacci-bos-indicator/results.webp',
-        alt: 'The Fibonacci zone against a random walk on each timeframe from M1 to H1, above the mean R per trade after costs for each trade-management version.',
+        alt: 'The Fibonacci zone against a random walk on each timeframe from M1 to H1: every 95% range includes zero. The tests showed no edge.',
       },
     ],
     featured: true,

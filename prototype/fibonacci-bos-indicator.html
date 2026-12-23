@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fibonacci BOS Fast — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/fib.css" />
+    <link rel="stylesheet" href="css/fib-zone.css" />
+    <link rel="stylesheet" href="css/fib-results.css" />
+    <link rel="stylesheet" href="css/fib-motion.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/fib.js"></script>
+  </head>
+  <body class="st st--fib">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 08 / 10</span>
+    </header>
+
+    <main>
+      <section class="verdict" id="s1" data-scene="verdict" aria-labelledby="hero-title">
+        <p class="line"><span>01 / The verdict</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="verdict__head">
+          <h1 class="hero__title" id="hero-title">Fibonacci BOS Fast</h1>
+          <p class="hero__tag">An MT5 indicator that marks a break of structure and draws a Fibonacci zone with alerts, reworked from 523 - MDC v1.12, then tested.</p>
+        </div>
+        <div class="verdict__sky">
+          <i class="glow" aria-hidden="true"></i>
+          <svg class="verdict__price" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M-5 330L18 352L40 318L62 372L86 250L100 282L128 96L146 134L176 30L204 84L226 58L262 150L286 112L322 214L344 178L372 262L398 206L420 240L452 150L480 196L520 120L548 170L590 104L622 160L662 88L700 150L740 116L786 204L812 164L850 256L874 222L905 300L930 262L956 330L978 300L1005 344" />
+          </svg>
+          <p class="verdict__word"><span>No</span> <span>edge</span></p>
+          <i class="zero" aria-hidden="true"></i>
+        </div>
+        <div class="verdict__foot">
+          <p class="verdict__say">The tests showed no edge.</p>
+          <p class="verdict__credit">It is derived from the indicator 523 - MDC v1.12, which I did not write. The original idea and structure are theirs.</p>
+          <dl class="facts">
+            <div><dt>Status</dt><dd>Experiment</dd></div>
+            <div><dt>Period</dt><dd>2026</dd></div>
+            <div><dt>Role</dt><dd>Reworked an existing MT5 indicator and tested it</dd></div>
+            <div><dt>Stack</dt><dd>MQL5, MT5, Python</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="draws" id="s2" data-scene="draws" aria-labelledby="draws-title">
+        <p class="line"><span>02 / What it draws</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="hold" data-hold="draws">
+          <div class="stage stage--draws">
+            <h2 class="title title--s" id="draws-title">What it draws</h2>
+            <figure class="setup" data-setup role="img" aria-label="Illustration of a buy setup. Price makes a swing, then closes above it: a break of structure. A Fibonacci zone, three targets and a stop are drawn. Price comes back into the zone, and alerts follow at the touch and at the first target.">
+              <div class="setup__plot">
+                <i class="soft" data-part="zone" style="--t: 59%; --h: 14%" aria-hidden="true"></i>
+                <i class="lvl" data-part="zone" style="--t: 10%" aria-hidden="true"></i>
+                <i class="lvl" data-part="zone" style="--t: 24%" aria-hidden="true"></i>
+                <i class="lvl" data-part="zone" style="--t: 40%" aria-hidden="true"></i>
+                <i class="lvl lvl--stop" data-part="zone" style="--t: 93%" aria-hidden="true"></i>
+                <i class="size" data-part="size" aria-hidden="true"><b>Impulse</b></i>
+                <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-path>
+                  <path class="brk" d="M190 300H500" />
+                  <path d="M0 420L60 362L95 396L190 300L245 400L275 368L350 520L400 420L425 452L500 262L525 290L590 150L640 250L665 215L735 408L765 345L790 372L850 246L890 318L925 282L985 338" />
+                </svg>
+                <span class="pin" data-part="swing" style="--x: 19%; --y: 48.4%"><i></i><b>Swing</b></span>
+                <span class="pin" data-part="bos" style="--x: 50%; --y: 42.3%"><i></i><b>BOS</b></span>
+                <span class="pin pin--below" data-part="touch" style="--x: 73.5%; --y: 65.8%"><i></i><b>Touch</b></span>
+                <span class="pin pin--bare" data-part="tp1" style="--x: 85%; --y: 39.7%"><i></i></span>
+              </div>
+              <div class="setup__names" aria-hidden="true">
+                <span data-part="zone" style="--t: 10%">TP3</span>
+                <span data-part="zone" style="--t: 24%">TP2</span>
+                <span data-part="zone" style="--t: 40%">TP1</span>
+                <span data-part="zone" style="--t: 66%">Zone</span>
+                <span data-part="zone" style="--t: 93%">Stop</span>
+              </div>
+            </figure>
+            <ol class="steps" data-steps>
+              <li>Confirm a swing on closed bars</li>
+              <li>A close breaks it: BOS</li>
+              <li>Check impulse size and reward/risk</li>
+              <li>Draw the zone, targets and stop</li>
+              <li>Wait for a quote inside the zone</li>
+              <li>Alert on touch, TP1, TP2, TP3, stop</li>
+            </ol>
+            <p class="fine">Illustration of a buy setup. No price scale.</p>
+          </div>
+        </div>
+        <div class="wrap trio">
+          <p class="lead">It is visual only: it places no orders.</p>
+          <p>An MT5 indicator that marks a break of structure (BOS), draws a Fibonacci entry zone with three targets and a stop, and sends alerts as price reaches them.</p>
+          <p>Only a completed candle can confirm a BOS, and only quotes seen after the setup exists can touch the zone or hit a target. A newer BOS replaces the current setup.</p>
+        </div>
+      </section>
+
+      <section class="changed" id="s3" data-scene="changed" aria-labelledby="changed-title">
+        <p class="line"><span>03 / What I changed</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="changed-title">What I changed in v2</h2>
+          <p class="mid">I reworked it into Fibonacci BOS Fast v2.02 and then tested it. The v2.02 header and install guide list the differences from v1.12.</p>
+          <div class="versions" data-versions>
+            <figure class="ver ver--1">
+              <figcaption>v1.12</figcaption>
+              <div class="ver__plot">
+                <i class="soft" style="--t: 69%; --h: 7%" aria-hidden="true"></i>
+                <svg viewBox="0 0 930 620" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 420L45 362L70 396L140 300L180 400L203 368L258 520L295 420L313 452L368 262L387 290L434 150L471 250L489 215L560 440L600 380" /></svg>
+                <span class="tag" style="--t: 69%">Zone</span>
+                <i class="gap" style="--t: 77%; --h: 14%" aria-hidden="true"></i>
+                <span class="tag tag--stop" style="--t: 91%">Stop: a fixed distance past the zone</span>
+              </div>
+            </figure>
+            <figure class="ver ver--2">
+              <figcaption>v2.02</figcaption>
+              <div class="ver__plot">
+                <i class="soft" style="--t: 57%; --h: 15%" aria-hidden="true"></i>
+                <svg viewBox="0 0 930 620" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 420L45 362L70 396L140 300L180 400L203 368L258 520L295 420L313 452L368 262L387 290L434 150L471 250L489 215L560 440L600 380" /></svg>
+                <span class="tag" style="--t: 57%">Zone: shallower, wider</span>
+                <i class="lvl lvl--stop" style="--t: 91%" aria-hidden="true"></i>
+                <span class="tag tag--stop" style="--t: 91%">Stop: beyond the swing plus an ATR buffer</span>
+              </div>
+            </figure>
+          </div>
+          <p class="fine">Illustration of the same setup in both versions. No price scale.</p>
+          <ul class="diffs">
+            <li>Pivots confirm on fewer bars, with a smaller backstep, so swings are found sooner and are noisier</li>
+            <li>A shallower, wider entry zone, with new targets and a different extension</li>
+            <li>The stop sits beyond the structural swing plus an ATR buffer, instead of a fixed distance past the zone, and the stop line is drawn</li>
+            <li>ATR filters: minimum swing size, a buffer a close must clear to count as a BOS, minimum impulse size, a spread limit and a setup expiry</li>
+            <li>A chronological quote monitor: live quotes are checked in time order, and buy and sell use the correct Bid or Ask side</li>
+            <li>Chart objects are named per indicator instance, and price decimals follow the symbol</li>
+            <li>Optional inputs, off by default: a true-extreme anchor, a strong-break skip, and keeping alerts running for a touched setup after a newer BOS replaces it</li>
+            <li>A panel line that states the test result for the chart’s timeframe</li>
+          </ul>
+          <p class="mid mid--end">The guide says plainly that the new defaults are research starting points, not optimized settings.</p>
+        </div>
+      </section>
+
+      <section class="toss" id="s4" data-scene="toss" aria-labelledby="toss-title">
+        <p class="line"><span>04 / Against a random walk</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="hold" data-hold="toss">
+          <div class="stage stage--toss">
+            <div class="toss__head">
+              <h2 class="title title--s" id="toss-title">Against a random walk</h2>
+              <div class="says">
+                <p data-say="0">How often did price reach the end of the impulse before the stop?</p>
+                <p data-say="1">Zero is a random walk. Each bar is the zone’s 95% range on one timeframe.</p>
+                <p data-say="2"><strong>Every zone range includes zero.</strong></p>
+              </div>
+            </div>
+            <figure class="duel" data-duel role="img" aria-label="Illustration: two paths start from the zone, between the end of the impulse above and the stop below. One is price and one is a random walk.">
+              <i class="soft duel__zone" aria-hidden="true"></i>
+              <span class="rail rail--t" data-rail="-1">End of the impulse</span>
+              <span class="rail rail--b" data-rail="1">Stop</span>
+<!--pair-->
+<svg class="duel__svg" viewBox="0 -500 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline class="duel__walk" data-line points="0.0,0 11.1,-38 22.2,-76 33.3,-114 44.4,-76 55.6,-38 66.7,0 77.8,-38 88.9,-76 100.0,-38 111.1,-76 122.2,-114 133.3,-152 144.4,-190 155.6,-228 166.7,-266 177.8,-228 188.9,-266 200.0,-304 211.1,-266 222.2,-304 233.3,-266 244.4,-228 255.6,-190 266.7,-152 277.8,-114 288.9,-76 300.0,-114 311.1,-76 322.2,-38 333.3,-76 344.4,-38 355.6,-76 366.7,-114 377.8,-76 388.9,-38 400.0,-76 411.1,-114 422.2,-76 433.3,-38 444.4,0 455.6,-38 466.7,0 477.8,38 488.9,76 500.0,114 511.1,152 522.2,190 533.3,228 544.4,190 555.6,152 566.7,114 577.8,76 588.9,38 600.0,76 611.1,114 622.2,152 633.3,190 644.4,152 655.6,190 666.7,228 677.8,190 688.9,228 700.0,190 711.1,228 722.2,190 733.3,228 744.4,190 755.6,152 766.7,190 777.8,228 788.9,266 800.0,228 811.1,190 822.2,152 833.3,190 844.4,152 855.6,114 866.7,152 877.8,190 888.9,152 900.0,190 911.1,152 922.2,190 933.3,152 944.4,114 955.6,76 966.7,38 977.8,76 988.9,114 1000.0,152" /><polyline class="duel__price" data-line points="0.0,0 11.1,-38 22.2,0 33.3,-38 44.4,-76 55.6,-38 66.7,0 77.8,38 88.9,0 100.0,-38 111.1,0 122.2,-38 133.3,-76 144.4,-114 155.6,-76 166.7,-114 177.8,-76 188.9,-114 200.0,-152 211.1,-114 222.2,-76 233.3,-38 244.4,-76 255.6,-114 266.7,-76 277.8,-114 288.9,-76 300.0,-114 311.1,-152 322.2,-190 333.3,-228 344.4,-266 355.6,-304 366.7,-266 377.8,-228 388.9,-190 400.0,-228 411.1,-266 422.2,-228 433.3,-190 444.4,-152 455.6,-114 466.7,-152 477.8,-190 488.9,-152 500.0,-114 511.1,-76 522.2,-38 533.3,0 544.4,-38 555.6,-76 566.7,-38 577.8,0 588.9,38 600.0,0 611.1,38 622.2,76 633.3,38 644.4,76 655.6,114 666.7,76 677.8,114 688.9,76 700.0,38 711.1,76 722.2,38 733.3,0 744.4,38 755.6,0 766.7,38 777.8,0 788.9,38 800.0,76 811.1,114 822.2,152 833.3,114 844.4,152 855.6,190 866.7,228 877.8,190 888.9,228 900.0,266 911.1,228 922.2,190 933.3,152 944.4,114 955.6,76 966.7,38 977.8,0 988.9,38 1000.0,0" /></svg>
+<!--/pair-->
+              <div class="duel__key" data-key><span><i class="ln ln--price"></i>Price</span><span><i class="ln ln--walk"></i>Random walk</span><span>Illustration, not data</span></div>
+            </figure>
+            <figure class="ranges" aria-label="The zone against a random walk, by timeframe: edge in percentage points with its 95% range">
+              <p class="ranges__ax ranges__ax--t" data-axis>+10 points: the zone did better</p>
+              <p class="ranges__ax ranges__ax--b" data-axis>−10 points: the random walk did better</p>
+              <i class="zero" data-zero aria-hidden="true"></i>
+              <ol class="cols">
+<!--zones-->
+<li class="col" style="--t:42.50%;--b:46.50%;--m:48.50%"><span class="col__plot" aria-hidden="true"><i class="col__bar"></i><i class="col__mid"></i></span><span class="col__n"><b>M1</b><strong>+0.3</strong><span><span class="nb">−0.7</span> to <span class="nb">+1.5</span></span><small><span class="nb">11,457</span> setups</small></span></li>
+<li class="col" style="--t:45.00%;--b:35.00%;--m:55.00%"><span class="col__plot" aria-hidden="true"><i class="col__bar"></i><i class="col__mid"></i></span><span class="col__n"><b>M5</b><strong>−1.0</strong><span><span class="nb">−3.0</span> to <span class="nb">+1.0</span></span><small><span class="nb">2,261</span> setups</small></span></li>
+<li class="col" style="--t:36.50%;--b:23.50%;--m:57.00%"><span class="col__plot" aria-hidden="true"><i class="col__bar"></i><i class="col__mid"></i></span><span class="col__n"><b>M15</b><strong>−1.4</strong><span><span class="nb">−5.3</span> to <span class="nb">+2.7</span></span><small><span class="nb">727</span> setups</small></span></li>
+<li class="col" style="--t:25.50%;--b:22.00%;--m:52.50%"><span class="col__plot" aria-hidden="true"><i class="col__bar"></i><i class="col__mid"></i></span><span class="col__n"><b>M30</b><strong>−0.5</strong><span><span class="nb">−5.6</span> to <span class="nb">+4.9</span></span><small><span class="nb">376</span> setups</small></span></li>
+<li class="col" style="--t:3.50%;--b:8.00%;--m:47.50%"><span class="col__plot" aria-hidden="true"><i class="col__bar"></i><i class="col__mid"></i></span><span class="col__n"><b>H1</b><strong>+0.5</strong><span><span class="nb">−8.4</span> to <span class="nb">+9.3</span></span><small><span class="nb">172</span> setups</small></span></li>
+<!--/zones-->
+              </ol>
+            </figure>
+          </div>
+        </div>
+        <div class="wrap duo">
+          <p class="lead">The Fibonacci zone did no better than a random walk on any of the five timeframes, and every zone range includes zero.</p>
+          <div class="copy">
+            <p>The zone test asks how often price reached the end of the impulse before the stop, without costs and without the indicator’s setup expiry or spread limit. A later check that counted both scored the zone lower on all five timeframes. On M5 and H1 its whole range was below zero, before any correction for the number of comparisons.</p>
+            <p>On H1 the zone range is wide, so that test alone cannot rule out a small edge.</p>
+            <p>The timeframe tests ran on a Python copy of the v2.01 rules with XAUUSD real ticks, on five timeframes: M1, M5, M15, M30 and H1. The rules were written down before this run, but much of it repeats results I had already seen on the same data. No trades were tested on June to December 2025.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="costs" id="s5" data-scene="costs" aria-labelledby="costs-title">
+        <p class="line"><span>05 / After costs</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="costs-title">After costs</h2>
+          <p class="mid">The four trade-management versions hold one position at a time and close it at 21:55. With that rule the lower timeframes lost after costs under every version, and the higher ones were not reliably different from zero.</p>
+          <div class="board" data-board>
+            <div class="read" data-read hidden>
+              <p class="read__what"><b data-out="tf">M1</b> <span data-out="how"></span></p>
+              <p class="read__mid"><strong data-out="mid"></strong><span>mean R per trade</span></p>
+              <p class="read__more">95% range <span class="nb" data-out="lo"></span> to <span class="nb" data-out="hi"></span><span data-out="trades"></span></p>
+              <p class="read__state" data-out="says"></p>
+              <div class="read__plot" aria-hidden="true"><i class="zero"></i><i class="read__bar" data-readbar></i><span>0</span></div>
+            </div>
+            <div class="grid" role="group" aria-label="Mean R per trade after costs, by timeframe and trade management">
+              <p class="tfs" aria-hidden="true"><span>M1</span><span>M5</span><span>M15</span><span>M30</span><span>H1</span></p>
+<!--closed-->
+<div class="row"><p class="row__t">TP2 all-out</p><div class="row__cells"><label class="cell cell--lost" style="--t:39.35%;--b:50.33%;--m:44.67%"><input type="radio" name="cell" data-tf="M1" data-how="TP2 all-out" data-mid="−0.111" data-lo="−0.157" data-hi="−0.062" data-says="Below zero after a correction for 20 comparisons" data-trades=", 3,375 trades" checked /><span class="sr-only">M1, TP2 all-out: </span><b>−0.111</b><span class="sr-only">, 95% range −0.157 to −0.062. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--low" style="--t:38.70%;--b:44.46%;--m:47.50%"><input type="radio" name="cell" data-tf="M5" data-how="TP2 all-out" data-mid="−0.137" data-lo="−0.211" data-hi="−0.056" data-says="Range below zero, but not after a correction for 20 comparisons" data-trades=", 843 trades" /><span class="sr-only">M5, TP2 all-out: </span><b>−0.137</b><span class="sr-only">, 95% range −0.211 to −0.056. Range below zero, but not after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:26.09%;--b:42.39%;--m:42.28%"><input type="radio" name="cell" data-tf="M15" data-how="TP2 all-out" data-mid="−0.089" data-lo="−0.230" data-hi="+0.060" data-says="Range includes zero" data-trades=", 263 trades" /><span class="sr-only">M15, TP2 all-out: </span><b>−0.089</b><span class="sr-only">, 95% range −0.230 to +0.060. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:16.63%;--b:45.22%;--m:35.76%"><input type="radio" name="cell" data-tf="M30" data-how="TP2 all-out" data-mid="−0.029" data-lo="−0.204" data-hi="+0.147" data-says="Range includes zero" data-trades=", 137 trades" /><span class="sr-only">M30, TP2 all-out: </span><b>−0.029</b><span class="sr-only">, 95% range −0.204 to +0.147. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:7.50%;--b:35.00%;--m:36.20%"><input type="radio" name="cell" data-tf="H1" data-how="TP2 all-out" data-mid="−0.033" data-lo="−0.298" data-hi="+0.231" data-says="Range includes zero" data-trades=", 62 trades" /><span class="sr-only">H1, TP2 all-out: </span><b>−0.033</b><span class="sr-only">, 95% range −0.298 to +0.231. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label></div></div>
+<div class="row"><p class="row__t">Break-even ladder</p><div class="row__cells"><label class="cell cell--lost" style="--t:39.02%;--b:52.50%;--m:43.37%"><input type="radio" name="cell" data-tf="M1" data-how="Break-even ladder" data-mid="−0.099" data-lo="−0.137" data-hi="−0.059" data-says="Below zero after a correction for 20 comparisons" /><span class="sr-only">M1, Break-even ladder: </span><b>−0.099</b><span class="sr-only">, 95% range −0.137 to −0.059. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--lost" style="--t:40.43%;--b:46.41%;--m:47.17%"><input type="radio" name="cell" data-tf="M5" data-how="Break-even ladder" data-mid="−0.134" data-lo="−0.193" data-hi="−0.072" data-says="Below zero after a correction for 20 comparisons" /><span class="sr-only">M5, Break-even ladder: </span><b>−0.134</b><span class="sr-only">, 95% range −0.193 to −0.072. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:21.30%;--b:50.54%;--m:35.76%"><input type="radio" name="cell" data-tf="M15" data-how="Break-even ladder" data-mid="−0.029" data-lo="−0.155" data-hi="+0.104" data-says="Range includes zero" /><span class="sr-only">M15, Break-even ladder: </span><b>−0.029</b><span class="sr-only">, 95% range −0.155 to +0.104. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:17.93%;--b:47.39%;--m:35.00%"><input type="radio" name="cell" data-tf="M30" data-how="Break-even ladder" data-mid="−0.022" data-lo="−0.184" data-hi="+0.135" data-says="Range includes zero" /><span class="sr-only">M30, Break-even ladder: </span><b>−0.022</b><span class="sr-only">, 95% range −0.184 to +0.135. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:11.74%;--b:39.46%;--m:36.41%"><input type="radio" name="cell" data-tf="H1" data-how="Break-even ladder" data-mid="−0.035" data-lo="−0.257" data-hi="+0.192" data-says="Range includes zero" /><span class="sr-only">H1, Break-even ladder: </span><b>−0.035</b><span class="sr-only">, 95% range −0.257 to +0.192. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label></div></div>
+<div class="row"><p class="row__t">Lock at TP1</p><div class="row__cells"><label class="cell cell--lost" style="--t:39.13%;--b:53.70%;--m:42.72%"><input type="radio" name="cell" data-tf="M1" data-how="Lock at TP1" data-mid="−0.093" data-lo="−0.126" data-hi="−0.060" data-says="Below zero after a correction for 20 comparisons" /><span class="sr-only">M1, Lock at TP1: </span><b>−0.093</b><span class="sr-only">, 95% range −0.126 to −0.060. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--lost" style="--t:36.52%;--b:52.72%;--m:42.07%"><input type="radio" name="cell" data-tf="M5" data-how="Lock at TP1" data-mid="−0.087" data-lo="−0.135" data-hi="−0.036" data-says="Below zero after a correction for 20 comparisons" /><span class="sr-only">M5, Lock at TP1: </span><b>−0.087</b><span class="sr-only">, 95% range −0.135 to −0.036. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:26.30%;--b:53.91%;--m:36.09%"><input type="radio" name="cell" data-tf="M15" data-how="Lock at TP1" data-mid="−0.032" data-lo="−0.124" data-hi="+0.058" data-says="Range includes zero" /><span class="sr-only">M15, Lock at TP1: </span><b>−0.032</b><span class="sr-only">, 95% range −0.124 to +0.058. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:24.67%;--b:48.37%;--m:37.93%"><input type="radio" name="cell" data-tf="M30" data-how="Lock at TP1" data-mid="−0.049" data-lo="−0.175" data-hi="+0.073" data-says="Range includes zero" /><span class="sr-only">M30, Lock at TP1: </span><b>−0.049</b><span class="sr-only">, 95% range −0.175 to +0.073. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:17.50%;--b:42.72%;--m:37.39%"><input type="radio" name="cell" data-tf="H1" data-how="Lock at TP1" data-mid="−0.044" data-lo="−0.227" data-hi="+0.139" data-says="Range includes zero" /><span class="sr-only">H1, Lock at TP1: </span><b>−0.044</b><span class="sr-only">, 95% range −0.227 to +0.139. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label></div></div>
+<div class="row"><p class="row__t">Lock half</p><div class="row__cells"><label class="cell cell--lost" style="--t:39.57%;--b:52.72%;--m:43.48%"><input type="radio" name="cell" data-tf="M1" data-how="Lock half" data-mid="−0.100" data-lo="−0.135" data-hi="−0.064" data-says="Below zero after a correction for 20 comparisons" /><span class="sr-only">M1, Lock half: </span><b>−0.100</b><span class="sr-only">, 95% range −0.135 to −0.064. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--lost" style="--t:40.98%;--b:48.48%;--m:46.30%"><input type="radio" name="cell" data-tf="M5" data-how="Lock half" data-mid="−0.126" data-lo="−0.174" data-hi="−0.077" data-says="Below zero after a correction for 20 comparisons" /><span class="sr-only">M5, Lock half: </span><b>−0.126</b><span class="sr-only">, 95% range −0.174 to −0.077. Below zero after a correction for 20 comparisons</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:25.65%;--b:49.24%;--m:38.59%"><input type="radio" name="cell" data-tf="M15" data-how="Lock half" data-mid="−0.055" data-lo="−0.167" data-hi="+0.064" data-says="Range includes zero" /><span class="sr-only">M15, Lock half: </span><b>−0.055</b><span class="sr-only">, 95% range −0.167 to +0.064. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:15.43%;--b:51.63%;--m:31.63%"><input type="radio" name="cell" data-tf="M30" data-how="Lock half" data-mid="+0.009" data-lo="−0.145" data-hi="+0.158" data-says="Range includes zero" /><span class="sr-only">M30, Lock half: </span><b>+0.009</b><span class="sr-only">, 95% range −0.145 to +0.158. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:9.35%;--b:43.15%;--m:33.26%"><input type="radio" name="cell" data-tf="H1" data-how="Lock half" data-mid="−0.006" data-lo="−0.223" data-hi="+0.214" data-says="Range includes zero" /><span class="sr-only">H1, Lock half: </span><b>−0.006</b><span class="sr-only">, 95% range −0.223 to +0.214. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label></div></div>
+<!--/closed-->
+              <label class="switch" data-switch hidden><input type="checkbox" role="switch" checked /><i aria-hidden="true"></i><span>Close every trade at 21:55</span></label>
+              <div class="row row--open" data-open>
+                <p class="row__t">TP2 or stop, without the 21:55 close</p>
+<!--open-->
+<div class="row__cells"><label class="cell cell--low" style="--t:41.41%;--b:48.37%;--m:46.41%"><input type="radio" name="cell" data-tf="M1" data-how="TP2 or stop, without the 21:55 close" data-mid="−0.127" data-lo="−0.175" data-hi="−0.081" data-says="Range below zero, before any correction" data-trades=", 3,770 trades" /><span class="sr-only">M1, TP2 or stop, without the 21:55 close: </span><b>−0.127</b><span class="sr-only">, 95% range −0.175 to −0.081. Range below zero, before any correction</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--low" style="--t:43.37%;--b:39.89%;--m:51.74%"><input type="radio" name="cell" data-tf="M5" data-how="TP2 or stop, without the 21:55 close" data-mid="−0.176" data-lo="−0.253" data-hi="−0.099" data-says="Range below zero, before any correction" data-trades=", 948 trades" /><span class="sr-only">M5, TP2 or stop, without the 21:55 close: </span><b>−0.176</b><span class="sr-only">, 95% range −0.253 to −0.099. Range below zero, before any correction</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--even" style="--t:29.57%;--b:41.20%;--m:44.35%"><input type="radio" name="cell" data-tf="M15" data-how="TP2 or stop, without the 21:55 close" data-mid="−0.108" data-lo="−0.241" data-hi="+0.028" data-says="Range includes zero" data-trades=", 280 trades" /><span class="sr-only">M15, TP2 or stop, without the 21:55 close: </span><b>−0.108</b><span class="sr-only">, 95% range −0.241 to +0.028. Range includes zero</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--low" style="--t:35.76%;--b:25.65%;--m:55.54%"><input type="radio" name="cell" data-tf="M30" data-how="TP2 or stop, without the 21:55 close" data-mid="−0.211" data-lo="−0.384" data-hi="−0.029" data-says="Range below zero, before any correction" data-trades=", 155 trades" /><span class="sr-only">M30, TP2 or stop, without the 21:55 close: </span><b>−0.211</b><span class="sr-only">, 95% range −0.384 to −0.029. Range below zero, before any correction</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label><label class="cell cell--low" style="--t:37.83%;--b:3.26%;--m:67.17%"><input type="radio" name="cell" data-tf="H1" data-how="TP2 or stop, without the 21:55 close" data-mid="−0.318" data-lo="−0.590" data-hi="−0.048" data-says="Range below zero, before any correction" data-trades=", 66 trades" /><span class="sr-only">H1, TP2 or stop, without the 21:55 close: </span><b>−0.318</b><span class="sr-only">, 95% range −0.590 to −0.048. Range below zero, before any correction</span><i class="cell__plot" aria-hidden="true"><i class="cell__bar"></i></i></label></div>
+<!--/open-->
+                <p class="row__say">Without it, the same setups also lost on M30 and H1, before any correction for the number of comparisons.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="legend">
+            <li><i class="sw sw--lost"></i>Below zero after a correction for 20 comparisons</li>
+            <li><i class="sw sw--low"></i>Range below zero, uncorrected</li>
+            <li><i class="sw sw--even"></i>Range includes zero</li>
+          </ul>
+<!--run-->
+<p class="run">XAUUSD, MetaQuotes-Demo, real ticks, 1 Jan – 31 Oct 2026. Costs: USD 7/lot + 0.02 slippage.</p>
+<!--/run-->
+          <div class="duo duo--in">
+            <p class="lead">The two refinements tested, a true-extreme anchor and a strong-break skip, did not fix that, so they stay off.</p>
+            <p>A trend rule was tested too and is not in the indicator.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="works" id="s6" data-scene="works" aria-labelledby="works-title">
+        <p class="line"><span>06 / The checks</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="works-title">Does it do what it says?</h2>
+          <p class="mid">v2.02 keeps the v2.01 signal code: it was run in the MT5 Strategy Tester on M1 for January 2026, and with the new option off its alerts matched v2.01 line for line.</p>
+          <div class="fields" data-fields>
+<!--checks-->
+<div class="same"><p class="same__n"><strong>2,399</strong> <span>alerts identical</span></p><svg class="field field--same" viewBox="0 0 80 30" aria-hidden="true" focusable="false"><path d="M.5 0.5h79.01M.5 1.5h79.01M.5 2.5h79.01M.5 3.5h79.01M.5 4.5h79.01M.5 5.5h79.01M.5 6.5h79.01M.5 7.5h79.01M.5 8.5h79.01M.5 9.5h79.01M.5 10.5h79.01M.5 11.5h79.01M.5 12.5h79.01M.5 13.5h79.01M.5 14.5h79.01M.5 15.5h79.01M.5 16.5h79.01M.5 17.5h79.01M.5 18.5h79.01M.5 19.5h79.01M.5 20.5h79.01M.5 21.5h79.01M.5 22.5h79.01M.5 23.5h79.01M.5 24.5h79.01M.5 25.5h79.01M.5 26.5h79.01M.5 27.5h79.01M.5 28.5h79.01M.5 29.5h78.01" /></svg><p>Alerts with the new option off, v2.02 against v2.01 in the M1 tester run. One dot is one alert.</p></div>
+<div class="extra"><p class="same__n"><strong>121 of 121</strong> <span>match a replay</span></p><svg class="field field--extra" viewBox="0 0 40 4" aria-hidden="true" focusable="false"><path d="M.5 0.5h39.01M.5 1.5h39.01M.5 2.5h39.01M.5 3.5h0.01" /></svg><p>Extra alerts with the option on.</p></div>
+<!--/checks-->
+          </div>
+          <dl class="tiles">
+<!--tiles-->
+<div><dt>Ticks in the v2.02 M1 tester run</dt><dd><span class="nb">18,446,803</span></dd></div>
+<div><dt>Ticks in the v2 H1 visual replay</dt><dd><span class="nb">1,257,410</span></dd></div>
+<div><dt>v2 native checks passed</dt><dd><span class="nb">23</span></dd></div>
+<div><dt>v2 compile in MetaEditor</dt><dd><span class="nb">0 errors</span>, <span class="nb">0 warnings</span></dd></div>
+<!--/tiles-->
+          </dl>
+          <p class="mid mid--end">The compile and native checks were done on the first v2 build.</p>
+          <details class="all">
+            <summary>All figures as tables</summary>
+<!--tables-->
+<div class="scroll" tabindex="0" role="region" aria-label="v2.02 against v2.01 in the M1 tester run"><table><caption>v2.02 against v2.01 in the M1 tester run. Backtests are not a promise of future results.</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Alerts with the new option off</th><td>2,399 identical</td></tr><tr><th scope="row">Extra alerts with the option on</th><td>121 of 121 match a replay</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Zone against a random walk, by timeframe, v2.01"><table><caption>Zone against a random walk, by timeframe, v2.01. Backtests are not a promise of future results.</caption><thead><tr><th scope="col">Timeframe</th><th scope="col">Setups</th><th scope="col">Zone edge in percentage points [95% range]</th></tr></thead><tbody><tr><th scope="row">M1</th><td>11,457</td><td>+0.3 [−0.7, +1.5]</td></tr><tr><th scope="row">M5</th><td>2,261</td><td>−1.0 [−3.0, +1.0]</td></tr><tr><th scope="row">M15</th><td>727</td><td>−1.4 [−5.3, +2.7]</td></tr><tr><th scope="row">M30</th><td>376</td><td>−0.5 [−5.6, +4.9]</td></tr><tr><th scope="row">H1</th><td>172</td><td>+0.5 [−8.4, +9.3]</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Mean R per trade after costs, by trade management, one position at a time, closed at 21:55, v2.01"><table><caption>Mean R per trade after costs, by trade management, one position at a time, closed at 21:55, v2.01 [95% range] (✔ = below zero after a correction for 20 comparisons). Backtests are not a promise of future results.</caption><thead><tr><th scope="col">Timeframe</th><th scope="col">Trades (TP2 all-out)</th><th scope="col">TP2 all-out</th><th scope="col">Break-even ladder</th><th scope="col">Lock at TP1</th><th scope="col">Lock half</th></tr></thead><tbody><tr><th scope="row">M1</th><td>3,375</td><td>−0.111 [−0.157, −0.062] ✔</td><td>−0.099 [−0.137, −0.059] ✔</td><td>−0.093 [−0.126, −0.060] ✔</td><td>−0.100 [−0.135, −0.064] ✔</td></tr><tr><th scope="row">M5</th><td>843</td><td>−0.137 [−0.211, −0.056]</td><td>−0.134 [−0.193, −0.072] ✔</td><td>−0.087 [−0.135, −0.036] ✔</td><td>−0.126 [−0.174, −0.077] ✔</td></tr><tr><th scope="row">M15</th><td>263</td><td>−0.089 [−0.230, +0.060]</td><td>−0.029 [−0.155, +0.104]</td><td>−0.032 [−0.124, +0.058]</td><td>−0.055 [−0.167, +0.064]</td></tr><tr><th scope="row">M30</th><td>137</td><td>−0.029 [−0.204, +0.147]</td><td>−0.022 [−0.184, +0.135]</td><td>−0.049 [−0.175, +0.073]</td><td>+0.009 [−0.145, +0.158]</td></tr><tr><th scope="row">H1</th><td>62</td><td>−0.033 [−0.298, +0.231]</td><td>−0.035 [−0.257, +0.192]</td><td>−0.044 [−0.227, +0.139]</td><td>−0.006 [−0.223, +0.214]</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Mean R per trade after costs without the 21:55 close, TP2 or stop, v2.01"><table><caption>Mean R per trade after costs without the 21:55 close, TP2 or stop, v2.01 [95% range, not corrected for the number of comparisons]. Backtests are not a promise of future results.</caption><thead><tr><th scope="col">Timeframe</th><th scope="col">Trades</th><th scope="col">Mean R</th></tr></thead><tbody><tr><th scope="row">M1</th><td>3,770</td><td>−0.127 [−0.175, −0.081]</td></tr><tr><th scope="row">M5</th><td>948</td><td>−0.176 [−0.253, −0.099]</td></tr><tr><th scope="row">M15</th><td>280</td><td>−0.108 [−0.241, +0.028]</td></tr><tr><th scope="row">M30</th><td>155</td><td>−0.211 [−0.384, −0.029]</td></tr><tr><th scope="row">H1</th><td>66</td><td>−0.318 [−0.590, −0.048]</td></tr></tbody></table></div>
+<!--/tables-->
+          </details>
+        </div>
+      </section>
+
+      <section class="limitsec" id="s7" data-scene="exit" aria-labelledby="limits-title">
+        <p class="line"><span>07 / Limits</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="limits-title">Limits</h2>
+          <ul class="bounds">
+            <li>One symbol, one broker’s demo data and one ten-month period</li>
+            <li>On H1 the zone range is wide, so that test alone cannot rule out a small edge</li>
+            <li>The result says nothing about other symbols, brokers, settings or periods</li>
+            <li>A zone touch is an observation of a quote, not proof of a filled order</li>
+            <li>Backtests are not a promise of future results</li>
+          </ul>
+          <p class="mid mid--end">The source is not published here, because it is derived work.</p>
+        </div>
+        <div class="leave">
+          <div class="exit__prompt">
+            <h2 class="sr-only" id="exit-title">Exit</h2>
+            <p aria-hidden="true">close<span class="cursor"></span></p>
+          </div>
+          <ul class="menu">
+            <li>
+              <a class="menu__row" href="index.html#work">
+                <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__row" href="/work/ag03mk2-deck-toggle">
+                <span class="menu__t"><small class="label">Next</small>AG03MK2 Deck Toggle</span><span class="menu__a" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <p class="caveat"><span>Backtests are not a promise of future results.</span></p>
+    </main>
+  </body>
+</html>

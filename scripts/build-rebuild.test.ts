@@ -564,3 +564,44 @@ describe('the QQQ page', () => {
     expect(phone.length).toBeLessThan(45_000)
   })
 })
+
+describe('the Fibonacci BOS page', () => {
+  const html = readFileSync(
+    join(prototype, 'fibonacci-bos-indicator.html'),
+    'utf8',
+  )
+  const card = projects.find((p) => p.slug === 'fibonacci-bos-indicator')!
+
+  it('prints the card text, the credit and the caveat', () => {
+    expect(html).toContain(card.tagline)
+    expect(html).toContain(card.role)
+    expect(html).toContain(card.stack.join(', '))
+    expect(html).toContain('523 - MDC v1.12, which I did not write')
+    expect(html).toContain('Backtests are not a promise of future results.')
+  })
+
+  it('has no hook that its script and styles never use', () => {
+    const code = [
+      'js/fib.js',
+      'js/case-motion.js',
+      'css/fib.css',
+      'css/fib-zone.css',
+      'css/fib-results.css',
+      'css/fib-motion.css',
+    ]
+      .map((path) => readFileSync(join(prototype, path), 'utf8'))
+      .join('\n')
+    const hooks = new Set(
+      [...html.matchAll(/\sdata-([a-z0-9-]+)(?=[=\s>])/g)].map((m) => m[1]),
+    )
+    const unused = [...hooks].filter((hook) => {
+      const key = hook.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+      const read = html.includes(`data-out="${hook}"`)
+      return (
+        !read &&
+        !new RegExp(`(data-${hook}|dataset\\.${key})(?![\\w-])`).test(code)
+      )
+    })
+    expect(unused).toEqual([])
+  })
+})

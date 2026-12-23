@@ -1,0 +1,134 @@
+/* States the motion script sets. With none of them, every scene shows its finished frame */
+
+/* The zone brightens, price crosses it, and the verdict comes into focus on the zero line. The word is painted from the first frame */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .glow {
+    animation: f-glow 1.4s var(--ease-out) backwards;
+  }
+
+  .verdict__price {
+    animation: f-run 1.3s var(--ease-in-out) backwards;
+  }
+
+  .verdict__sky .zero {
+    animation: f-line 0.8s var(--ease-in-out) 0.5s backwards;
+  }
+
+  .verdict__word {
+    animation: f-land 0.8s var(--ease-out) 0.75s backwards;
+  }
+}
+
+@keyframes f-glow {
+  from {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+}
+
+@keyframes f-run {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+@keyframes f-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes f-land {
+  from {
+    filter: blur(0.035em);
+    transform: translateY(-9%);
+  }
+}
+
+/* Held scenes: native sticky, held only if all of the stage fits the screen */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  height: max(var(--need), min(var(--view), 100svh));
+  padding-bottom: calc(var(--cav-px, var(--cav)) + 1rem);
+}
+
+.is-held > .stage--draws {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.is-held > .stage--toss {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.is-held .steps li.is-now {
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.is-held .says > p {
+  grid-area: 1 / 1;
+}
+
+.is-held .toss__head {
+  grid-area: 1 / 1;
+}
+
+.is-held :is(.duel, .ranges) {
+  grid-area: 2 / 1;
+  height: auto;
+}
+
+.is-held .ranges {
+  min-height: calc(16rem + var(--foot));
+}
+
+.col__bar.is-soft {
+  border-color: transparent;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.85) 12% 88%, transparent) padding-box;
+}
+
+@media (min-width: 900px) {
+  .is-held > .stage--draws {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ver--2 .soft {
+    transition: var(--duration-scene) var(--ease-in-out);
+    transition-property: top, height;
+  }
+
+  .ver--2 .lvl {
+    transform-origin: 0 50%;
+    transition: transform var(--duration-slow) var(--ease-in-out) 0.5s;
+  }
+
+  .is-v1 .ver--2 .soft {
+    top: calc(69% - 1.4rem);
+    height: calc(7% + 2.8rem);
+  }
+
+  .is-v1 .ver--2 .lvl {
+    transform: scaleX(0);
+  }
+
+  .switch i::before {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .read__bar {
+    transition: inset var(--duration-base) var(--ease-in-out);
+  }
+}

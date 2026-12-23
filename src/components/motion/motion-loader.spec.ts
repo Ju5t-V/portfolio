@@ -152,9 +152,9 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
     await releaseIdle(page)
     const chunkUrl = await pending.promise
     await page
-      .locator('#work .home-work-link[href="/work/fibonacci-bos-indicator"]')
+      .locator('#work .home-work-link[href="/work/crypto-momentum"]')
       .click()
-    await expect(page).toHaveURL(/\/work\/fibonacci-bos-indicator$/)
+    await expect(page).toHaveURL(/\/work\/crypto-momentum$/)
     const loaded = page.waitForResponse(chunkUrl)
     resume.resolve()
     await loaded

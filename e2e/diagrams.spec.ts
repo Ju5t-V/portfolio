@@ -1,9 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const slug of [
-  'crypto-momentum',
-  'fibonacci-bos-indicator',
-]) {
+for (const slug of ['crypto-momentum']) {
   test(`every ${slug} diagram label fits inside its box`, async ({ page }) => {
     await page.goto(`/work/${slug}`)
     const labels = await page.$$eval('.work-diagram', (svgs) =>

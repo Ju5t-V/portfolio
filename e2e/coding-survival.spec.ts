@@ -103,16 +103,14 @@ for (const [width, height, textFirst] of [
   [375, 812, true],
   [1440, 900, false],
 ] as const) {
-  test(`at ${width}px the ${textFirst ? 'problem section leads' : 'hero leads'}`, async ({
+  test(`at ${width}px the ${textFirst ? 'first section leads' : 'hero leads'}`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
-    await page.goto('/work/fibonacci-bos-indicator')
-    const problem = await page
-      .getByRole('heading', { level: 2, name: 'Problem' })
-      .boundingBox()
+    await page.goto('/work/crypto-momentum')
+    const first = await page.locator('.work-body > h2').first().boundingBox()
     const hero = await page.locator('.work-media').boundingBox()
-    expect((problem?.y ?? 0) < (hero?.y ?? 0)).toBe(textFirst)
+    expect((first?.y ?? 0) < (hero?.y ?? 0)).toBe(textFirst)
   })
 }
 
@@ -120,10 +118,7 @@ test('on phones every app case study puts its hero right after the first section
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  for (const slug of [
-    'crypto-momentum',
-    'fibonacci-bos-indicator',
-  ]) {
+  for (const slug of ['crypto-momentum']) {
     await page.goto(`/work/${slug}`)
     const headings = page.locator('.work-body > h2')
     const first = await headings.nth(0).boundingBox()

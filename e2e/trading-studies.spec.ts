@@ -1,17 +1,11 @@
 import { expect, test } from '@playwright/test'
 import crypto from '../src/content/studies/crypto-momentum.json'
-import fib from '../src/content/studies/fibonacci-bos-indicator.json'
 
 const studies = [
   {
     slug: 'crypto-momentum',
     data: crypto,
     diagram: 'Cross-sectional momentum rebalance',
-  },
-  {
-    slug: 'fibonacci-bos-indicator',
-    data: fib,
-    diagram: 'Fibonacci BOS Fast setup',
   },
 ]
 
@@ -34,7 +28,7 @@ for (const { slug, data, diagram } of studies) {
   })
 }
 
-for (const slug of ['crypto-momentum', 'fibonacci-bos-indicator']) {
+for (const slug of ['crypto-momentum']) {
   test(`${slug} hero is its results still`, async ({ page }) => {
     await page.goto(`/work/${slug}`)
     await expect(page.locator('.work-media img')).toHaveAttribute(

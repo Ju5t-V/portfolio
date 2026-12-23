@@ -11,7 +11,8 @@
         "http://localhost:3100/work/xauusd-breakout-systems",
         "http://localhost:3100/work/onebar-gold-ea",
         "http://localhost:3100/work/ag03mk2-deck-toggle",
-        "http://localhost:3100/work/qqq-opening-range-breakout"
+        "http://localhost:3100/work/qqq-opening-range-breakout",
+        "http://localhost:3100/work/fibonacci-bos-indicator"
       ],
       "numberOfRuns": 3,
       "settings": {

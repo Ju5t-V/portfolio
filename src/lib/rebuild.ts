@@ -9,6 +9,7 @@ export const rebuiltPages = {
   'onebar-gold-ea.html': '/work/onebar-gold-ea',
   'ag03mk2-deck-toggle.html': '/work/ag03mk2-deck-toggle',
   'qqq-opening-range-breakout.html': '/work/qqq-opening-range-breakout',
+  'fibonacci-bos-indicator.html': '/work/fibonacci-bos-indicator',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

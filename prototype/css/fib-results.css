@@ -1,0 +1,555 @@
+/* 5. After costs. A darker cell is a surer loss */
+.st--fib .costs {
+  background: linear-gradient(var(--sky), var(--pale) 40%);
+}
+
+.board {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.tfs,
+.row__cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.tfs {
+  font-weight: 500;
+  text-align: center;
+}
+
+.row__t {
+  padding-block: 0.5rem 0.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.cell {
+  --fg: var(--ink);
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  height: 4.25rem;
+  background: var(--cloud);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.cell--low {
+  --fg: #fff;
+  background: var(--mid);
+}
+
+.cell--lost {
+  --fg: #fff;
+  background: var(--ink);
+}
+
+.cell input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cell b {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 3px;
+  font-size: min(0.9375rem, calc((100cqi - 20px) / 3.3));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.cell__plot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cell__plot::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(32.6% - 1.5px);
+  height: 3px;
+  background: var(--zero);
+}
+
+.cell:not(.cell--even) .cell__plot::before {
+  background: #ff9dbf;
+}
+
+.cell__bar {
+  position: absolute;
+  inset: var(--t) 3px var(--b) auto;
+  width: 6px;
+  background: var(--fg);
+}
+
+.cell:has(:checked) {
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.cell:has(:focus-visible) {
+  outline: 4px dashed var(--ink);
+  outline-offset: 4px;
+  z-index: 1;
+}
+
+.board:not(.is-live) .cell {
+  outline: 0;
+  cursor: default;
+}
+
+.board:not(.is-live) .cell input {
+  display: none;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch[hidden] {
+  display: none;
+}
+
+.switch input {
+  position: absolute;
+  width: 3.5rem;
+  height: 2rem;
+  margin: 0;
+  opacity: 0;
+}
+
+.switch i {
+  flex: none;
+  width: 3.5rem;
+  height: 2rem;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  background: var(--cloud);
+}
+
+.switch i::before {
+  content: '';
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.switch :checked + i {
+  background: var(--ink);
+}
+
+.switch :checked + i::before {
+  background: #fff;
+  transform: translateX(1.5rem);
+}
+
+.switch :focus-visible + i {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.row--open {
+  scroll-margin-bottom: 5rem;
+}
+
+.row__say {
+  padding-top: 0.6rem;
+  line-height: 1.4;
+}
+
+.read {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.read[hidden] {
+  display: none;
+}
+
+.read__what {
+  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+  line-height: 1.3;
+}
+
+.read__what b {
+  font-weight: 500;
+}
+
+.read__mid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  line-height: 1.2;
+}
+
+.read__mid strong {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 1.5rem + 6.6vw, 8rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.read__more,
+.read__state {
+  line-height: 1.4;
+}
+
+.read__state {
+  min-height: 2.8em;
+  font-weight: 500;
+}
+
+.read__plot {
+  display: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 2.25rem;
+  line-height: 1.35;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sw {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--ink);
+  background: var(--cloud);
+}
+
+.sw--low {
+  background: var(--mid);
+}
+
+.sw--lost {
+  background: var(--ink);
+}
+
+.run {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* 6. One dot is one alert */
+.st--fib .works {
+  background: linear-gradient(var(--pale), var(--high));
+}
+
+.fields {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.same__n {
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.same__n strong {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 1.8rem + 5.6vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.extra .same__n strong {
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 1.25rem 0.9rem;
+}
+
+.st--fib .field path {
+  stroke-width: 0.62px;
+  stroke-dasharray: 0 1;
+  vector-effect: none;
+}
+
+.st--fib .field--extra path {
+  stroke: var(--mid);
+}
+
+.tiles {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.tiles div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.tiles dt {
+  line-height: 1.35;
+}
+
+.tiles dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.all {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.all summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 3rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.all summary::before {
+  content: '+';
+}
+
+.all[open] summary::before {
+  content: '−';
+}
+
+.scroll {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+
+.scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.scroll caption {
+  padding-bottom: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.scroll :is(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-top: 1px solid var(--ink);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.scroll thead th {
+  font-weight: 500;
+}
+
+/* 7. Limits, then the way out */
+.st--fib .limitsec {
+  background: linear-gradient(var(--high), var(--sky) 60%);
+}
+
+.bounds {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.bounds li {
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1rem + 1.7vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.st--fib .leave {
+  --text: #fff;
+  --muted: #fff;
+  --green: #fff;
+  --line: #5b78b8;
+  padding-bottom: var(--cav);
+  background: var(--ink);
+  color: #fff;
+}
+
+.st--fib .leave .menu__row:focus-visible {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.st--fib .leave .menu__row:focus-visible .label {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .st--fib .leave .menu__row:hover {
+    background: var(--sky);
+    color: var(--ink);
+  }
+
+  .st--fib .leave .menu__row:hover .label {
+    color: var(--ink);
+  }
+}
+
+/* Fog along the bottom: the caveat never leaves the screen */
+.caveat {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  min-height: var(--cav);
+  margin-top: calc(-1 * var(--cav));
+  padding: 0.7rem var(--gutter);
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.caveat::before {
+  content: '';
+  position: absolute;
+  inset: -1.25rem 0 100%;
+  background: linear-gradient(transparent, #fff);
+  pointer-events: none;
+}
+
+@media (min-width: 600px) {
+  .cell__bar {
+    right: 16px;
+    width: 12px;
+  }
+
+  .cell b {
+    font-size: min(0.9375rem, calc((100cqi - 40px) / 3.3));
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .board.is-live {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .legend {
+    justify-content: center;
+  }
+
+  .cell {
+    height: 5.25rem;
+  }
+
+  .cell__bar {
+    right: 8px;
+  }
+
+  .cell b {
+    font-size: min(1.25rem, calc((100cqi - 32px) / 3.3));
+  }
+
+  .read {
+    grid-template-rows: auto auto auto auto minmax(8rem, 1fr);
+  }
+
+  .read__plot {
+    position: relative;
+    display: block;
+    max-height: 24rem;
+    margin-left: calc(-1 * var(--gutter));
+  }
+
+  .read__plot .zero {
+    top: calc(32.6% - 2.5px);
+    z-index: 1;
+  }
+
+  .read__plot span {
+    position: absolute;
+    top: calc(32.6% + 0.5rem);
+    left: var(--gutter);
+    color: var(--zero);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .read__bar {
+    position: absolute;
+    inset: var(--t) 14% var(--b) auto;
+    width: 44%;
+    border: 3px solid var(--ink);
+    background: linear-gradient(var(--ink), var(--ink)) 0 var(--mm) / 100% 3px no-repeat var(--cloud);
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: end;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
