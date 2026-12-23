@@ -73,6 +73,7 @@
   }
 
   .is-held .key {
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     line-height: 1.3;
   }

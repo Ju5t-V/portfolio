@@ -1683,11 +1683,27 @@ const lightChanges = (frames: { lum: number }[]) => {
 }
 
 test.describe('review round 2', () => {
-  for (const [width, height] of phones) {
-    test(`${width}x${height}: the day is held and moves, with everything in it readable`, async ({
+  for (const [width, height, letters] of [
+    ...phones.map(([w, h]) => [w, h, 'exact'] as const),
+    ...phones.map(([w, h]) => [w, h, 'rounded'] as const),
+  ]) {
+    test(`${width}x${height}, ${letters} letter widths: the day is held and moves, with everything in it readable`, async ({
       page,
     }) => {
       test.slow()
+      if (letters === 'rounded') {
+        test.skip(
+          process.platform === 'linux',
+          'Linux rounds letter widths by itself',
+        )
+        await page.addInitScript(() => {
+          const sheet = new CSSStyleSheet()
+          sheet.replaceSync(
+            '.day :is(.key, .tkt, .chip, .hrs) { letter-spacing: 0.4px !important } .day .readout { letter-spacing: 0.2px !important }',
+          )
+          document.adoptedStyleSheets = [sheet]
+        })
+      }
       const r = await sized(page, width, height)
       expect(r.held).toEqual(['day'])
       expect(r.text).toEqual(none)
