@@ -761,20 +761,45 @@ test.describe('the trip (scene 3)', () => {
     page,
   }) => {
     await load(page)
+    const shoot = async (at: number, name: string) => {
+      await inTrip(page, at)
+      await page.waitForTimeout(400)
+      await readPixels(page, name)
+    }
+    const changed = (name: string) =>
+      page.evaluate((key) => {
+        const { shots } = window as unknown as {
+          shots: Record<string, ImageData>
+        }
+        const forward = shots.forward.data
+        const edgeSmoothing = 40
+        return shots[key].data.filter(
+          (v, k) => Math.abs(v - forward[k]) > edgeSmoothing,
+        ).length
+      }, name)
     await inTrip(page, 0.02)
-    await inTrip(page, 0.55)
-    await page.waitForTimeout(400)
-    const forward = await page.screenshot()
+    await shoot(0.55, 'forward')
+    await shoot(0.56, 'a little further')
+    expect(await changed('a little further')).toBeGreaterThan(0)
     await inTrip(page, 1)
-    await inTrip(page, 0.55)
-    await page.waitForTimeout(400)
-    expect((await page.screenshot()).equals(forward)).toBe(true)
+    await shoot(0.55, 'back')
+    expect(await changed('back')).toBe(0)
   })
 
-  test('every label of the drawing fits inside its box', async ({ page }) => {
-    for (const width of [1280, 390]) {
+  test('every label of the drawing fits inside its box, also with rounded letter widths', async ({
+    page,
+  }) => {
+    for (const [width, spacing] of [
+      [1280, '0px'],
+      [1280, '0.7px'],
+      [390, '0px'],
+      [390, '0.7px'],
+    ] as const) {
       await page.setViewportSize({ width, height: 800 })
       await page.goto(URL)
+      await page.addStyleTag({
+        content: `[data-map] .v-mono { letter-spacing: ${spacing} }`,
+      })
       const { wrong, checked } = await page.evaluate(() => {
         const out: string[] = []
         let n = 0
@@ -798,14 +823,14 @@ test.describe('the trip (scene 3)', () => {
           '[data-exe] text',
         )) {
           n++
-          if (t.getBBox().x + t.getComputedTextLength() + 8 > box.x + box.width)
-            out.push(`${t.textContent}`)
+          const end = t.getEndPositionOfChar(t.getNumberOfChars() - 1).x
+          if (end + 8 > box.x + box.width) out.push(`${t.textContent}`)
         }
         printed.textContent = kept
         return { wrong: out, checked: n }
       })
-      expect(checked, `${width} wide`).toBe(7)
-      expect(wrong, `${width} wide`).toEqual([])
+      expect(checked, `${width} wide, ${spacing}`).toBe(7)
+      expect(wrong, `${width} wide, ${spacing}`).toEqual([])
     }
   })
 
