@@ -1,0 +1,27 @@
+29 coins, 2020-03-25 to 2026-08-22; published schedule = start day +1
+
+all coins (29), 25 bp + funding: return, Sharpe, max drawdown
+start day   test, same day (published)   test, next day          train, next day
+  +0        74.8%  2.95  14.1%          11.2%  0.45  23.2%      18.2%  0.86  16.0%
+  +1*       52.8%  2.18  13.5%          -0.8% -0.03  31.3%      19.8%  1.02  20.9%
+  +2        78.2%  3.30  11.7%           8.2%  0.35  31.5%      11.4%  0.59  26.2%
+  +3        76.6%  3.03  13.8%           7.2%  0.30  28.8%      16.8%  0.86  20.1%
+  +4        73.0%  3.13  13.4%          22.6%  1.02  19.7%       9.4%  0.47  21.5%
+  a fifth in each, same day: train   58.5%  3.28   8.1% | test   71.1%  3.50   8.9%  Sharpe 95% range 2.56 to 4.42
+     years 2021 33.3%  2022 87.3%  2023 100.2%  2024 95.7%  2025 66.2%  2026 40.3%
+  a fifth in each, next day: train   15.1%  0.85  16.3% | test    9.7%  0.45  19.2%  Sharpe 95% range -0.55 to 1.44
+     years 2021 -5.4%  2022 23.9%  2023 38.5%  2024 25.2%  2025 10.4%  2026 -15.6%
+
+listed before 2022 (22), 25 bp + funding: return, Sharpe, max drawdown
+start day   test, same day (published)   test, next day          train, next day
+  +0        69.5%  2.55  16.4%           5.7%  0.21  30.0%      17.0%  0.84  14.2%
+  +1*       61.2%  2.39  18.7%          11.4%  0.46  28.8%      15.5%  0.83  20.9%
+  +2        77.1%  2.86  14.4%          15.7%  0.61  25.3%       5.7%  0.29  26.2%
+  +3        81.4%  2.89  16.0%           6.9%  0.28  28.6%      11.0%  0.54  20.1%
+  +4        67.0%  2.61  10.8%          16.4%  0.68  24.2%       6.2%  0.33  25.0%
+  a fifth in each, same day: train   52.4%  3.04   7.4% | test   71.3%  3.28  10.7%  Sharpe 95% range 2.44 to 4.19
+     years 2021 33.3%  2022 84.6%  2023 79.8%  2024 95.7%  2025 66.4%  2026 40.6%
+  a fifth in each, next day: train   11.1%  0.63  16.3% | test   11.2%  0.49  21.7%  Sharpe 95% range -0.56 to 1.57
+     years 2021 -5.4%  2022 22.5%  2023 24.7%  2024 30.7%  2025 9.2%  2026 -16.2%
+
+targets do not change when later prices are removed: ok

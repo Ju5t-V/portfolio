@@ -129,13 +129,13 @@ const raw: Project[] = [
     slug: 'crypto-momentum',
     title: 'Crypto cross-sectional momentum',
     tagline:
-      'Long the strong coins, short the weak ones, tested on held-out data.',
+      'Long the strong coins, short the weak ones: a backtest whose profit was mostly a timing error.',
     status: 'experiment',
     period: '2026',
     role: 'Solo project',
     stack: ['Python', 'NumPy', 'pandas', 'Pine Script'],
     problem:
-      'Find a crypto strategy that survives honest out-of-sample checks: a market-neutral long/short momentum rule on Bybit perpetuals.',
+      'Find a crypto strategy that survives honest checks. This market-neutral momentum rule on Bybit perpetuals did not: its first backtest used prices it could not have known yet.',
     built: [
       'A Pine indicator that ranks the coin on the chart',
       'Python backtests with costs and real perp funding',
@@ -148,7 +148,7 @@ const raw: Project[] = [
       {
         type: 'image',
         src: '/work/crypto-momentum/results.webp',
-        alt: 'Held-out results of the crypto momentum backtest: annual return, Sharpe ratio, maximum drawdown and permutation p, above the train-against-test table by round-trip cost.',
+        alt: 'Corrected test results of the crypto momentum backtest: annual return, Sharpe ratio, maximum drawdown and permutation p, above a table of the first published figures against the corrected ones.',
       },
     ],
     featured: true,

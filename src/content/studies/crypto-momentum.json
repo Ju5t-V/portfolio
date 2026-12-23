@@ -1,25 +1,112 @@
 {
-  "label": "Cross-sectional momentum, rerun of the published scripts",
-  "run": "Published scripts rerun unmodified on the committed Bybit daily data. Train 2020 to 2023, test 2024 to 2026 held back. Tiles and the per-year table charge 25 bp per round trip plus real perp funding; the cost table is before funding.",
+  "label": "Cross-sectional momentum, corrected rerun",
+  "run": "Published momentum scripts rerun on my local Bybit daily data with one line corrected, so a basket ranked on a close earns from the next day. The start-day table and the 95% range come from the second version of the rule; the trend and long-only rows come from the original script, which had no such fault. Train 2020 to 2023, test 2024 to 2026. The momentum rule is charged 25 bp per round trip unless a row says otherwise. Return, Sharpe, drawdown, the start days and the years also include real perp funding; the cost table, permutation, deflated Sharpe, monthly and grid figures do not. The trend rule is charged 8 bp and the long-only basket nothing.",
   "tiles": [
     {
       "label": "Test annual return",
-      "value": "52.8%"
+      "value": "-0.8%"
     },
     {
       "label": "Test Sharpe",
-      "value": "2.18"
+      "value": "-0.03"
     },
     {
       "label": "Test max drawdown",
-      "value": "13.5%"
+      "value": "31.3%"
     },
     {
       "label": "Permutation p",
-      "value": "0.0164"
+      "value": "0.0656"
     }
   ],
   "tables": [
+    {
+      "caption": "Test period: first published against corrected",
+      "columns": [
+        "Figure",
+        "First published",
+        "Corrected"
+      ],
+      "rows": [
+        [
+          "Annual return",
+          "52.8%",
+          "-0.8%"
+        ],
+        [
+          "Sharpe",
+          "2.18",
+          "-0.03"
+        ],
+        [
+          "Max drawdown",
+          "13.5%",
+          "31.3%"
+        ],
+        [
+          "Permutation p",
+          "0.0164",
+          "0.0656"
+        ],
+        [
+          "Deflated Sharpe",
+          "0.5722",
+          "0.0294"
+        ],
+        [
+          "Months positive",
+          "25 of 32",
+          "14 of 32"
+        ]
+      ]
+    },
+    {
+      "caption": "Corrected test result by the day the five-day cycle starts",
+      "columns": [
+        "Cycle starts on",
+        "Return",
+        "Sharpe",
+        "Max DD"
+      ],
+      "rows": [
+        [
+          "Day 1",
+          "11.2%",
+          "0.45",
+          "23.2%"
+        ],
+        [
+          "Day 2, the one first published",
+          "-0.8%",
+          "-0.03",
+          "31.3%"
+        ],
+        [
+          "Day 3",
+          "8.2%",
+          "0.35",
+          "31.5%"
+        ],
+        [
+          "Day 4",
+          "7.2%",
+          "0.30",
+          "28.8%"
+        ],
+        [
+          "Day 5",
+          "22.6%",
+          "1.02",
+          "19.7%"
+        ],
+        [
+          "A fifth on each day",
+          "9.7%",
+          "0.45",
+          "19.2%"
+        ]
+      ]
+    },
     {
       "caption": "Train against held-out test, by round-trip cost, before funding",
       "columns": [
@@ -34,48 +121,48 @@
       "rows": [
         [
           "8 bp",
-          "61.4%",
-          "2.98",
-          "13.9%",
-          "58.9%",
-          "2.41",
-          "13.4%"
+          "22.9%",
+          "1.19",
+          "20.5%",
+          "5.1%",
+          "0.21",
+          "25.2%"
         ],
         [
           "15 bp",
-          "59.7%",
-          "2.91",
-          "14.2%",
-          "56.4%",
-          "2.31",
-          "13.4%"
+          "21.3%",
+          "1.10",
+          "20.8%",
+          "2.6%",
+          "0.11",
+          "27.5%"
         ],
         [
           "25 bp",
-          "57.4%",
-          "2.81",
-          "14.5%",
-          "52.9%",
-          "2.18",
-          "13.4%"
+          "18.9%",
+          "0.98",
+          "21.2%",
+          "-0.9%",
+          "-0.04",
+          "30.6%"
         ],
         [
           "40 bp",
-          "53.9%",
-          "2.65",
-          "15.1%",
-          "47.6%",
-          "1.97",
-          "13.5%"
+          "15.4%",
+          "0.79",
+          "21.8%",
+          "-6.2%",
+          "-0.26",
+          "36.5%"
         ],
         [
           "60 bp",
-          "49.1%",
-          "2.43",
-          "15.8%",
-          "40.6%",
-          "1.68",
-          "13.6%"
+          "10.7%",
+          "0.55",
+          "22.6%",
+          "-13.2%",
+          "-0.55",
+          "45.8%"
         ]
       ]
     },
@@ -89,33 +176,33 @@
       "rows": [
         [
           "2021",
-          "31.9%",
-          "1.66"
+          "6.9%",
+          "0.38"
         ],
         [
           "2022",
-          "101.6%",
-          "3.99"
+          "37.9%",
+          "1.56"
         ],
         [
           "2023",
-          "86.0%",
-          "3.69"
+          "29.7%",
+          "1.35"
         ],
         [
           "2024",
-          "77.3%",
-          "2.66"
+          "22.1%",
+          "0.79"
         ],
         [
           "2025",
-          "44.1%",
-          "1.90"
+          "-14.5%",
+          "-0.62"
         ],
         [
           "2026",
-          "28.3%",
-          "1.71"
+          "-15.1%",
+          "-0.94"
         ]
       ]
     },
@@ -139,8 +226,8 @@
         ],
         [
           "Dollar-neutral momentum, 25 bp + funding",
-          "2.18",
-          "13.5%"
+          "-0.03",
+          "31.3%"
         ]
       ]
     },
@@ -152,36 +239,28 @@
       ],
       "rows": [
         [
-          "Permutation p",
-          "0.0164"
+          "Sharpe 95% range, a fifth on each day",
+          "-0.55 to 1.44"
         ],
         [
           "Shuffled mean Sharpe",
-          "-0.98"
-        ],
-        [
-          "Deflated Sharpe",
-          "0.5722"
-        ],
-        [
-          "Months positive",
-          "25 of 32"
+          "-0.99"
         ],
         [
           "Best month",
-          "+25.4%"
+          "+14.3%"
         ],
         [
           "Worst month",
-          "-11.2%"
+          "-18.7%"
         ],
         [
           "Configs with positive test Sharpe",
-          "96%"
+          "46%"
         ],
         [
           "Median test Sharpe over the grid",
-          "1.08"
+          "-0.02"
         ]
       ]
     }

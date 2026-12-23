@@ -1,15 +1,24 @@
 # Source of crypto-momentum.json
 
 Published scripts: https://github.com/Ju5t-V/momorider-indicator/tree/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system
-Commit: b4ab58e0d3554790383f58589b83423b51aa06d7 (latest touching momentum_system/ on 2026-12-04).
-The local copy of README.md, XSectionalMomentum.pine and backtest/{final_stats,perm_test,xsec,xsec_stress,portfolio,scanner}.py was byte-identical to the published files (line endings aside).
+Commit: b4ab58e0d3554790383f58589b83423b51aa06d7.
+The Bybit data they read is local. It is not in that repository.
 
-Python 3.12.10, numpy 2.5.1, pandas 3.0.3, scipy 1.18.0. Scripts run unmodified from `momentum_system/backtest/` on the committed `momentum_system/data/`:
+## Correction, 2026-12-23
 
-    PYTHONHASHSEED=0 py -3.12 -I xsec_stress.py > xsec_stress.txt
-    PYTHONHASHSEED=0 py -3.12 -I perm_test.py   > perm_test.txt
-    PYTHONHASHSEED=0 py -3.12 -I final_stats.py > final_stats.txt
-    PYTHONHASHSEED=0 py -3.12 -I portfolio.py   > portfolio.txt
+`xsec_stress.py`, `perm_test.py` and `final_stats.py` had look-ahead: a basket ranked on day i's close also earned day i's return. The corrected runs change one line in each, inside the daily return loop, so the basket held the day before earns the day's return:
 
-`portfolio.py` is the directional version the README says failed. The stdout files keep Windows CRLF line endings.
+    -            w=tgt[s]
+    +            w=Wp[s]
+
+- `xsec_stress.txt`, `perm_test.txt`, `final_stats.txt`: output with that line changed.
+- `published/`: output of the unmodified scripts, which the page first showed.
+- `portfolio.txt`: the directional version, unmodified. It already waited a day.
+- `start_days.py`, `start_days.txt`: a second implementation that shares no code with the scripts. It matches both the published and the corrected headline row (start day +1), then runs all five start days. The 95% range is a block bootstrap: 20-day blocks, 5000 draws, seed 7.
+
+Python 3.12.10, numpy 2.5.1, pandas 3.0.3, scipy 1.18.0:
+
+    PYTHONHASHSEED=0 py -3.12 -I <script>.py > <script>.txt
+    py -3.12 -I start_days.py <momentum_system/data> > start_days.txt
+
 Regenerate the JSON with `npx tsx scripts/studies/crypto-momentum.ts`.
