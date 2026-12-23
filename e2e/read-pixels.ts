@@ -144,12 +144,22 @@ export const lowContrast = (page: Page) =>
       getComputedStyle(el).visibility !== 'visible' ||
       el.closest('[hidden], .sr-only, .gauge') !== null
 
+    const clipped = (el: Element) => {
+      for (let n: Element | null = el; n; n = n.parentElement)
+        if (
+          n.getBoundingClientRect().width <= 1 &&
+          getComputedStyle(n).overflow === 'hidden'
+        )
+          return true
+      return false
+    }
+
     for (const el of document.querySelectorAll('body *')) {
       if (el instanceof SVGElement || el.matches('script, style')) continue
       const nodes = [...el.childNodes].filter(
         (n) => n.nodeType === 3 && n.textContent!.trim(),
       )
-      if (!nodes.length || hidden(el)) continue
+      if (!nodes.length || hidden(el) || clipped(el)) continue
       const s = getComputedStyle(el)
       const size = parseFloat(s.fontSize)
       const need =

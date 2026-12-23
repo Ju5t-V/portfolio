@@ -9,7 +9,8 @@
         "http://localhost:3100/work/coding-survival",
         "http://localhost:3100/work/csv-import-engine",
         "http://localhost:3100/work/xauusd-breakout-systems",
-        "http://localhost:3100/work/onebar-gold-ea"
+        "http://localhost:3100/work/onebar-gold-ea",
+        "http://localhost:3100/work/ag03mk2-deck-toggle"
       ],
       "numberOfRuns": 3,
       "settings": {

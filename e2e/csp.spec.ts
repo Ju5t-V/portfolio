@@ -11,6 +11,7 @@ for (const path of [
   '/work/csv-import-engine',
   '/work/xauusd-breakout-systems',
   '/work/onebar-gold-ea',
+  '/work/ag03mk2-deck-toggle',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []

@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
 
 for (const slug of [
-  'ag03mk2-deck-toggle',
   'crypto-momentum',
   'qqq-opening-range-breakout',
   'fibonacci-bos-indicator',

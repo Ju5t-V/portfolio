@@ -1,0 +1,61 @@
+{
+  "commit": "9641ad55a53ef53010f978cd08f37db4be1fbbb3",
+  "repo": "Ju5t-V/ag03mk2-deck-toggle",
+  "lines": [
+    {
+      "file": "src/ag_mute.py",
+      "line": 11,
+      "text": "    \"on\": bytes.fromhex(\"f0 43 10 3e 1c 78 00 49 00 30 10 05 02 00 f7\"),"
+    },
+    {
+      "file": "src/ag_reverb_capture.json",
+      "line": 5,
+      "text": "    \"on\": \"f0 43 10 3e 1c 78 00 49 00 30 10 00 02 00 f7\","
+    },
+    {
+      "file": "src/ag_reverb.py",
+      "line": 304,
+      "text": "                print(f\"CH1 {control} {state.upper()} confirmed.\")"
+    },
+    {
+      "file": "src/ag03_app.py",
+      "line": 14,
+      "text": "TITLE = \"AG03MK2 Deck Toggle\""
+    },
+    {
+      "file": "src/ag03_app.py",
+      "line": 16,
+      "text": "    \"mute\": (\"Mute\", MUTE_MASK, FRAMES.__getitem__),"
+    },
+    {
+      "file": "src/ag03_app.py",
+      "line": 17,
+      "text": "    \"reverb\": (\"Reverb\", REVERB_MASK, load_packet),"
+    },
+    {
+      "file": "src/ag03_app.py",
+      "line": 50,
+      "text": "    ttk.Label(panel, text=\"AG03MK2  ·  Channel 1\", font=(\"Segoe UI\", 13, \"bold\")).grid("
+    },
+    {
+      "file": "src/ag03_app.py",
+      "line": 68,
+      "text": "                states[key].set(\"ON\" if flags & mask else \"OFF\")"
+    },
+    {
+      "file": "src/ag03_app.py",
+      "line": 90,
+      "text": "        button = ttk.Button(card, text=f\"Toggle {label.lower()}\", command=lambda k=key: start(k))"
+    },
+    {
+      "file": "README.md",
+      "line": 17,
+      "text": "> Mute only affects audio sent to the PC when the mixer is set to **INPUT MIX**. In **DRY CH 1-2G** mode it is bypassed."
+    },
+    {
+      "file": "README.md",
+      "line": 31,
+      "text": "Unofficial, not affiliated with Yamaha. Use at your own risk."
+    }
+  ]
+}

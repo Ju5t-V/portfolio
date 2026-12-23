@@ -92,7 +92,7 @@ for (const width of [375, 1440]) {
 test('case studies carry the same nav, pointing back to about sections', async ({
   page,
 }) => {
-  await page.goto('/work/ag03mk2-deck-toggle')
+  await page.goto('/work/fibonacci-bos-indicator')
   const nav = page.getByRole('navigation', { name: 'Site' })
   for (const [name, id] of sections) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute(
@@ -106,7 +106,7 @@ test('the case-study nav lands on its about section with full motion', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/work/ag03mk2-deck-toggle')
+  await page.goto('/work/fibonacci-bos-indicator')
   await page
     .getByRole('navigation', { name: 'Site' })
     .getByRole('link', { name: 'AI', exact: true })

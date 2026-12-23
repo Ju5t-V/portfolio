@@ -107,7 +107,7 @@ for (const [width, height, textFirst] of [
     page,
   }) => {
     await page.setViewportSize({ width, height })
-    await page.goto('/work/ag03mk2-deck-toggle')
+    await page.goto('/work/fibonacci-bos-indicator')
     const problem = await page
       .getByRole('heading', { level: 2, name: 'Problem' })
       .boundingBox()
@@ -121,7 +121,6 @@ test('on phones every app case study puts its hero right after the first section
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   for (const slug of [
-    'ag03mk2-deck-toggle',
     'crypto-momentum',
     'qqq-opening-range-breakout',
     'fibonacci-bos-indicator',

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AG03MK2 Deck Toggle — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/ag03.css" />
+    <link rel="stylesheet" href="css/ag03-scenes.css" />
+    <link rel="stylesheet" href="css/ag03-trip.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/ag03.js"></script>
+  </head>
+  <body class="st st--ag">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>2026</span>
+    </header>
+
+    <main>
+      <section class="press" data-scene="press" aria-labelledby="hero-title">
+        <p class="line"><span>01 / Press it</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="press__body">
+          <div class="press__words">
+            <h1 class="hero__title" id="hero-title">AG03MK2 Deck Toggle</h1>
+            <p class="hero__tag">One-button Mute and Reverb for a Yamaha AG03MK2 on Windows, from Stream Deck, Ulanzi or macro keys.</p>
+          </div>
+          <div class="press__key">
+            <svg class="cord" viewBox="0 0 700 100" aria-hidden="true">
+              <path class="cable" data-cord d="M0 0C0 110 90 130 170 90S270 -40 380 -40S520 10 620 10H3000" />
+              <circle class="bead" data-bead cx="0" cy="0" r="15" />
+            </svg>
+            <label class="well well--big">
+              <input type="checkbox" role="switch" class="well__in" data-hero aria-describedby="demo-note" />
+              <span class="cap">
+                <span class="cap__top"><span class="cap__name">Mute</span><span class="cap__state" aria-hidden="true"><b>Off</b><b>On</b></span></span>
+              </span>
+            </label>
+            <p class="demo" id="demo-note">A demo key. It controls nothing.</p>
+          </div>
+          <dl class="bios">
+            <div><dt>Status</dt><dd>Shipped</dd></div>
+            <div><dt>Period</dt><dd>2026</dd></div>
+            <div><dt>Role</dt><dd>Solo project</dd></div>
+            <div><dt>Stack</dt><dd>Python 3.12, mido, python-rtmidi, PyInstaller, PowerShell, Node.js</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="any" data-scene="any" aria-labelledby="any-title">
+        <p class="line"><span>02 / Any key will do</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="any-title">Any key will do</h2>
+            <p class="lead">It works with Stream Deck, Ulanzi, macro pads and hotkeys.</p>
+          </div>
+          <div class="join" data-join>
+            <div class="join__decks" role="group" aria-label="Four kinds of key. Demo: they control nothing">
+              <button class="deck" type="button" disabled data-from="100"><span class="deck__pad deck__pad--a" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-key"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="deck__name">Stream Deck</span></button>
+              <button class="deck" type="button" disabled data-from="300"><span class="deck__pad deck__pad--b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="is-key"></i><i></i><i></i><i class="is-wide"></i></span><span class="deck__name">Ulanzi</span></button>
+              <button class="deck" type="button" disabled data-from="500"><span class="deck__pad deck__pad--c" aria-hidden="true"><i class="is-knob"></i><i class="is-knob"></i><i></i><i class="is-key"></i><i></i><i></i></span><span class="deck__name">Macro pad</span></button>
+              <button class="deck" type="button" disabled data-from="700"><span class="deck__pad deck__pad--d" aria-hidden="true"><i class="is-mod"></i><i></i><i></i><i class="is-mod"></i><i class="is-key"></i></span><span class="deck__name">Hotkey</span></button>
+            </div>
+            <div class="join__wires" aria-hidden="true">
+              <svg viewBox="0 0 800 200" preserveAspectRatio="none">
+                <path class="cable" d="M100 0C100 120 400 60 400 200" />
+                <path class="cable" d="M300 0C300 90 400 80 400 200" />
+                <path class="cable" d="M500 0C500 90 400 80 400 200" />
+                <path class="cable" d="M700 0C700 120 400 60 400 200" />
+              </svg>
+              <i class="dot" data-dot></i>
+            </div>
+            <p class="screen join__app" data-app><span>AG03Toggle.exe</span> <span>mute toggle</span></p>
+            <p class="shut"><b>AG Controller</b> does not need to be open.</p>
+          </div>
+          <p class="note">Elgato Stream Deck and Ulanzi Studio get their own Toggle Mute and Toggle Reverb actions.</p>
+          <p class="sr-only" role="status" data-join-says></p>
+        </div>
+      </section>
+
+      <section class="trip" data-scene="trip" aria-labelledby="trip-title">
+        <div class="hold" data-hold>
+          <div class="stage" data-stage>
+            <p class="line"><span>03 / The trip</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+            <div class="trip__head">
+              <h2 class="title title--trip" id="trip-title">The trip</h2>
+              <p class="now" data-now aria-hidden="true">What one Toggle Mute press does</p>
+            </div>
+            <figure class="map" role="img" aria-label="AG03MK2 toggle path: the press goes from the key through AG03Toggle.exe and a mutex, out over MIDI to the mixer, and an answer comes back twice.">
+              <svg class="map__land" viewBox="0 0 1280 440" aria-hidden="true" data-map="land" data-stops="0.15,0.677,0.89" data-bounds="690,940,40,400">
+<rect class="v-pc" x="-2000" y="10" width="2610" height="420" rx="36"/><rect class="v-mix" x="960" y="10" width="2400" height="420" rx="36"/>
+<text class="v-label" x="50" y="58" font-size="20">Your PC</text><text class="v-label v-label--inv" x="1020" y="58" font-size="20">Mixer, CH1</text>
+<path class="cable" data-wire="in" d="M1072 240V350H960C860 350 850 415 770 405S690 350 610 350H350V260" /><path class="cable cable--hot" data-hot="in" d="M1072 240V350H960C860 350 850 415 770 405S690 350 610 350H350V260"/>
+<path class="cable" data-wire="pc" d="M170 200H610" /><path class="cable cable--hot" data-hot="pc" d="M170 200H610"/>
+<path class="cable" data-wire="out" d="M610 200C720 200 700 70 790 80S870 200 960 200H1040" /><path class="cable cable--hot" data-hot="out" d="M610 200C720 200 700 70 790 80S870 200 960 200H1040"/>
+<circle class="v-jack" cx="610" cy="200" r="21"/><circle class="v-hole" cx="610" cy="200" r="10"/><circle class="v-jack" cx="610" cy="350" r="21"/><circle class="v-hole" cx="610" cy="350" r="10"/><circle class="v-jack" cx="960" cy="200" r="21"/><circle class="v-hole" cx="960" cy="200" r="10"/><circle class="v-jack" cx="960" cy="350" r="21"/><circle class="v-hole" cx="960" cy="350" r="10"/><g data-plug transform="translate(610 200) rotate(0)"><rect class="v-gap" x="23" y="-9" width="24" height="18"/><g class="v-plug"><rect x="-4" y="-15" width="44" height="30" rx="8"/><rect x="-16" y="-8" width="14" height="16" rx="3"/></g></g><g data-plug transform="translate(610 350) rotate(0)"><rect class="v-gap" x="23" y="-9" width="24" height="18"/><g class="v-plug"><rect x="-4" y="-15" width="44" height="30" rx="8"/><rect x="-16" y="-8" width="14" height="16" rx="3"/></g></g>
+<g data-key><rect class="v-well" x="50" y="130" width="140" height="140" rx="30.8"/><g class="v-cap"><rect class="v-side" x="59.8" y="139.8" width="120.39999999999999" height="120.39999999999999" rx="23.8"/><rect class="v-top" x="69.6" y="144.0" width="100.8" height="95.2" rx="18.2"/><text class="v-name" x="120" y="201.4" font-size="28" text-anchor="middle">Mute</text></g></g>
+<g data-exe><rect class="v-well" x="236" y="126" width="232" height="140" rx="15.5"/><text class="v-mono" x="251.5" y="168" font-size="15.5">AG03Toggle.exe</text><text class="v-mono" x="251.5" y="191.25" font-size="15.5">mute toggle</text><text class="v-mono v-out" data-out x="251.5" y="219.15" font-size="15.5">CH1 Mute ON confirmed.</text></g>
+<g data-gate><path class="v-post" d="M530 151.7V174.8M530 225.2V248.3"/><path class="v-bar" d="M530 179V221"/><text class="v-label" x="530" y="128" font-size="18" text-anchor="middle">Mutex</text></g>
+<g data-lamp><rect class="v-well" x="1010" y="130" width="124" height="124" rx="27.28"/><g class="v-cap"><rect class="v-side" x="1018.68" y="138.68" width="106.64" height="106.64" rx="21.080000000000002"/><rect class="v-top" x="1027.4" y="142.4" width="89.3" height="84.3" rx="16.12"/><text class="v-name" x="1072" y="193.3" font-size="25" text-anchor="middle">Mute</text></g></g><g ><rect class="v-well" x="1144" y="130" width="124" height="124" rx="27.28"/><g class="v-cap"><rect class="v-side" x="1152.68" y="138.68" width="106.64" height="106.64" rx="21.080000000000002"/><rect class="v-top" x="1161.4" y="142.4" width="89.3" height="84.3" rx="16.12"/><text class="v-name" x="1206" y="193.3" font-size="25" text-anchor="middle">Reverb</text></g></g>
+<circle class="bead" data-bead r="17"/><g class="v-tag" data-tag="Status?"><rect x="-48.6" y="-18" width="97.2" height="36" rx="18"/><text x="0" y="6.3" font-size="18" text-anchor="middle">Status?</text></g><g class="v-tag" data-tag="Mute is off"><rect x="-62.1" y="-18" width="124.2" height="36" rx="18"/><text x="0" y="6.3" font-size="18" text-anchor="middle">Mute is off</text></g><g class="v-tag" data-tag="On"><rect x="-34.199999999999996" y="-18" width="68.39999999999999" height="36" rx="18"/><text x="0" y="6.3" font-size="18" text-anchor="middle">On</text></g><g class="v-tag" data-tag="Received. It is on"><rect x="-86.39999999999999" y="-18" width="172.79999999999998" height="36" rx="18"/><text x="0" y="6.3" font-size="18" text-anchor="middle">Received. It is on</text></g>
+</svg>
+              <svg class="map__port" viewBox="0 0 390 420" aria-hidden="true" data-map="port" data-stops="0.05,0.61,0.77" data-bounds="0,390,212,284">
+<rect class="v-pc" x="-1000" y="4" width="2390" height="186" rx="26"/><rect class="v-mix" x="-1000" y="304" width="2390" height="112" rx="26"/>
+<text class="v-label" x="16" y="34" font-size="15">Your PC</text><text class="v-label v-label--inv" x="16" y="366" font-size="15">Mixer</text>
+<path class="cable" data-wire="in" d="M262 360H190V304C190 270 214 262 206 240S190 220 190 190V150" /><path class="cable cable--hot" data-hot="in" d="M262 360H190V304C190 270 214 262 206 240S190 220 190 190V150"/>
+<path class="cable" data-wire="pc" d="M84 100H360V190" /><path class="cable cable--hot" data-hot="pc" d="M84 100H360V190"/>
+<path class="cable" data-wire="out" d="M360 190C360 232 316 222 312 254S300 290 300 326" /><path class="cable cable--hot" data-hot="out" d="M360 190C360 232 316 222 312 254S300 290 300 326"/>
+<circle class="v-jack" cx="360" cy="190" r="21"/><circle class="v-hole" cx="360" cy="190" r="10"/><circle class="v-jack" cx="190" cy="190" r="21"/><circle class="v-hole" cx="190" cy="190" r="10"/><circle class="v-jack" cx="300" cy="304" r="21"/><circle class="v-hole" cx="300" cy="304" r="10"/><circle class="v-jack" cx="190" cy="304" r="21"/><circle class="v-hole" cx="190" cy="304" r="10"/><g data-plug transform="translate(360 190) rotate(90)"><rect class="v-gap" x="23" y="-9" width="24" height="18"/><g class="v-plug"><rect x="-4" y="-15" width="44" height="30" rx="8"/><rect x="-16" y="-8" width="14" height="16" rx="3"/></g></g><g data-plug transform="translate(190 190) rotate(90)"><rect class="v-gap" x="23" y="-9" width="24" height="18"/><g class="v-plug"><rect x="-4" y="-15" width="44" height="30" rx="8"/><rect x="-16" y="-8" width="14" height="16" rx="3"/></g></g>
+<g data-key><rect class="v-well" x="14" y="62" width="76" height="76" rx="16.72"/><g class="v-cap"><rect class="v-side" x="19.32" y="67.32" width="65.36" height="65.36" rx="12.920000000000002"/><rect class="v-top" x="24.6" y="69.6" width="54.7" height="51.7" rx="9.88"/><text class="v-name" x="52" y="101.0" font-size="16" text-anchor="middle">Mute</text></g></g>
+<g data-exe><rect class="v-well" x="102" y="50" width="206" height="100" rx="14"/><text class="v-mono" x="110" y="80" font-size="14.3">AG03Toggle.exe</text><text class="v-mono" x="110" y="101" font-size="14.3">mute toggle</text><text class="v-mono v-out" data-out x="110" y="126.19999999999999" font-size="14.3">CH1 Mute ON confirmed.</text></g>
+<g data-gate><path class="v-post" d="M334 66.88V82.72M334 117.28V133.12"/><path class="v-bar" d="M334 85.6V114.4"/><text class="v-label" x="376" y="48" font-size="15" text-anchor="end">Mutex</text></g>
+<g data-lamp><rect class="v-well" x="262" y="318" width="86" height="86" rx="18.92"/><g class="v-cap"><rect class="v-side" x="268.02" y="324.02" width="73.96" height="73.96" rx="14.620000000000001"/><rect class="v-top" x="274.0" y="326.6" width="61.9" height="58.5" rx="11.18"/><text class="v-name" x="305" y="361.8" font-size="17" text-anchor="middle">Mute</text></g></g><g ><rect class="v-well" x="82" y="318" width="86" height="86" rx="18.92"/><g class="v-cap"><rect class="v-side" x="88.02" y="324.02" width="73.96" height="73.96" rx="14.620000000000001"/><rect class="v-top" x="94.0" y="326.6" width="61.9" height="58.5" rx="11.18"/><text class="v-name" x="125" y="361.8" font-size="17" text-anchor="middle">Reverb</text></g></g>
+<circle class="bead" data-bead r="13"/><g class="v-tag" data-tag="Status?"><rect x="-40.5" y="-15" width="81" height="30" rx="15"/><text x="0" y="5.25" font-size="15" text-anchor="middle">Status?</text></g><g class="v-tag" data-tag="Mute is off"><rect x="-51.75" y="-15" width="103.5" height="30" rx="15"/><text x="0" y="5.25" font-size="15" text-anchor="middle">Mute is off</text></g><g class="v-tag" data-tag="On"><rect x="-28.5" y="-15" width="57" height="30" rx="15"/><text x="0" y="5.25" font-size="15" text-anchor="middle">On</text></g><g class="v-tag" data-tag="Received. It is on"><rect x="-72" y="-15" width="144" height="30" rx="15"/><text x="0" y="5.25" font-size="15" text-anchor="middle">Received. It is on</text></g>
+</svg>
+            </figure>
+            <ol class="steps" data-steps aria-label="AG03MK2 toggle path">
+              <li><span>Deck key, macro pad or hotkey</span></li>
+              <li><span>Runs <span class="nb">AG03Toggle.exe</span> mute toggle</span></li>
+              <li><span>Named mutex: one toggle at a time</span></li>
+              <li><span>Open the AG03MK2 MIDI in and out <small>From your PC to the mixer, channel 1: Mute and Reverb.</small></span></li>
+              <li><span>Ask for status, read CH1 switches <small>Status? Mute is off.</small></span></li>
+              <li><span>Send the on or off SysEx frame <small>On.</small></span></li>
+              <li><span>Wait for acknowledgement and state <small>Received. It is on.</small></span></li>
+              <li><span>Reports success or the error <small>CH1 Mute ON confirmed.</small></span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="wrap trip__after">
+          <p class="title title--mid">A toggle never guesses.</p>
+          <p class="lead">It <a href="https://github.com/Ju5t-V/ag03mk2-deck-toggle/blob/9641ad55a53ef53010f978cd08f37db4be1fbbb3/src/ag_reverb.py#L278-L306">reads the mixer’s live switch state</a> first, sends the opposite, and only reports success once the mixer acknowledges the frame and its switches match.</p>
+        </div>
+      </section>
+
+      <section class="twice" data-scene="twice" aria-labelledby="twice-title">
+        <p class="line"><span>04 / Press it twice</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="twice-title">Press it twice</h2>
+            <p class="lead">Presses wait their turn behind a Windows mutex, for up to 5 s, so a quick double press reads the result of the first.</p>
+          </div>
+          <div class="queue" data-queue>
+            <div class="queue__key">
+              <button class="well" type="button" disabled data-twice aria-describedby="twice-note">
+                <span class="cap"><span class="cap__top"><span class="cap__name">Mute</span></span></span>
+              </button>
+              <p class="demo" id="twice-note">A demo key. It controls nothing.</p>
+            </div>
+            <div class="lanes">
+              <div class="lane">
+                <h3>First press</h3>
+                <ol data-lane>
+                  <li>Reads off</li>
+                  <li>Sends on</li>
+                  <li class="is-lit">Mute is on</li>
+                </ol>
+              </div>
+              <div class="lane lane--b">
+                <h3>Second press</h3>
+                <ol data-lane>
+                  <li class="wait"><i aria-hidden="true"></i><span>Waits its turn</span></li>
+                  <li>Reads on</li>
+                  <li>Sends off</li>
+                  <li>Mute is off</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <p class="sr-only" role="status" data-twice-says></p>
+        </div>
+      </section>
+
+      <section class="frames" data-scene="frames" aria-labelledby="frames-title">
+        <p class="line"><span>05 / Two frames</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="frames-title">Two frames</h2>
+          <div class="frame">
+            <div class="frame__top"><h3>Mute on</h3><p class="tag">Hardware-tested</p></div>
+            <ol class="bytes" aria-label="Mute on frame, fifteen bytes"><li>f0</li><li>43</li><li>10</li><li>3e</li><li>1c</li><li>78</li><li>00</li><li>49</li><li>00</li><li>30</li><li>10</li><li class="is-own">05</li><li>02</li><li>00</li><li>f7</li></ol>
+            <p class="note">The mute frames are <a href="https://github.com/Ju5t-V/ag03mk2-deck-toggle/blob/9641ad55a53ef53010f978cd08f37db4be1fbbb3/src/ag_mute.py#L10-L13">hardware-tested constants</a>.</p>
+          </div>
+          <div class="frame" data-learned>
+            <div class="frame__top"><h3>Reverb on</h3><p class="tag tag--b">Learned once</p></div>
+            <ol class="bytes" aria-label="Reverb on frame, fifteen bytes"><li>f0</li><li>43</li><li>10</li><li>3e</li><li>1c</li><li>78</li><li>00</li><li>49</li><li>00</li><li>30</li><li>10</li><li class="is-own">00</li><li>02</li><li>00</li><li>f7</li></ol>
+            <p class="note">The reverb frames were learned once from Yamaha’s AG Controller, by hooking its MIDI output with Frida, and <a href="https://github.com/Ju5t-V/ag03mk2-deck-toggle/blob/9641ad55a53ef53010f978cd08f37db4be1fbbb3/src/ag_reverb_capture.json">saved in the repo</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="get" data-scene="get" aria-labelledby="get-title">
+        <p class="line"><span>06 / What you download</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="get-title">What you download</h2>
+          <div class="app">
+            <div class="app__cli">
+              <p class="lead">A standalone Windows app. Each control takes on, off or toggle.</p>
+              <p class="screen screen--big" data-cmd role="status"><span>AG03Toggle.exe</span> <span data-args>mute toggle</span></p>
+              <form class="picks" data-picks hidden>
+                <fieldset><legend>Control</legend>
+                  <label class="pick"><input type="radio" name="control" value="mute" checked /><span>mute</span></label>
+                  <label class="pick"><input type="radio" name="control" value="reverb" /><span>reverb</span></label>
+                </fieldset>
+                <fieldset><legend>Action</legend>
+                  <label class="pick"><input type="radio" name="action" value="on" /><span>on</span></label>
+                  <label class="pick"><input type="radio" name="action" value="off" /><span>off</span></label>
+                  <label class="pick"><input type="radio" name="action" value="toggle" checked /><span>toggle</span></label>
+                </fieldset>
+              </form>
+            </div>
+            <figure class="win">
+              <div class="win__box" role="img" aria-label="Drawing of the control window: Mute and Reverb for channel 1, each with a toggle button.">
+                <p class="win__bar">AG03MK2 Deck Toggle <span></span></p>
+                <div class="win__in"><p>AG03MK2 · Channel 1</p>
+                  <div><b>Mute</b><strong>ON</strong><i>Toggle mute</i></div>
+                  <div><b>Reverb</b><strong>OFF</strong><i>Toggle reverb</i></div>
+                </div>
+              </div>
+              <figcaption class="note">Opened without arguments, the app is a small control window. Drawn for this page.</figcaption>
+            </figure>
+          </div>
+          <div class="release">
+            <p class="release__tag"><code>v1.0.1</code><span>Push a tag like this and GitHub builds and publishes the release.</span></p>
+            <svg class="release__wires" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+              <path class="cable" d="M300 0C300 80 100 30 100 120M300 0V120M300 0C300 80 500 30 500 120" />
+            </svg>
+            <ul class="release__three" aria-label="The three downloads">
+              <li class="well"><span class="cap"><span class="cap__top"><b>Elgato Stream Deck</b>Toggle Mute and Toggle Reverb actions</span></span></li>
+              <li class="well"><span class="cap"><span class="cap__top"><b>Ulanzi Studio</b>Toggle Mute and Toggle Reverb actions</span></span></li>
+              <li class="well"><span class="cap"><span class="cap__top"><b>Windows app</b>For macro pads and hotkeys</span></span></li>
+            </ul>
+            <p class="note">A build script creates the three downloads.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stops" data-scene="stops" aria-labelledby="stops-title">
+        <p class="line"><span>07 / Where it stops</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="stops-title">Where it stops</h2>
+            <p class="lead">Mute only affects audio sent to the PC when the mixer is set to INPUT MIX. In <span class="nb">DRY CH 1-2G</span> mode it is bypassed.</p>
+          </div>
+          <div class="modes" data-modes>
+            <div class="modes__key">
+              <label class="well">
+                <input type="checkbox" role="switch" class="well__in" checked data-mode-key aria-describedby="modes-note" />
+                <span class="cap"><span class="cap__top"><span class="cap__name">Mute</span><span class="cap__state" aria-hidden="true"><b>Off</b><b>On</b></span></span></span>
+              </label>
+              <p class="demo" id="modes-note">A demo key. It controls nothing.</p>
+            </div>
+            <div class="mode">
+              <h3>INPUT MIX</h3>
+              <svg viewBox="0 0 600 180" aria-hidden="true">
+                <path class="cable" data-way="mix" d="M-1000 110H220" /><path class="cable cable--rest" d="M380 110H1600" /><path class="cable cable--cut" d="M380 110H1600" />
+                <rect class="v-well" x="216" y="26" width="168" height="150" rx="34" /><rect class="v-side" x="226" y="36" width="148" height="130" rx="26" /><rect class="v-top" x="238" y="42" width="124" height="104" rx="20" /><text class="v-name" x="300" y="102" text-anchor="middle">Mute</text>
+                <circle class="bead" data-mode-bead cx="-20" cy="110" r="13" />
+              </svg>
+              <p class="mode__ends"><span>Channel 1</span><span>PC</span></p>
+              <p class="mode__says"><span class="when-on">With Mute on, the line to the PC stops here.</span><span class="when-off">With Mute off, it goes on to the PC.</span></p>
+            </div>
+            <div class="mode mode--dry">
+              <h3>DRY CH 1-2G</h3>
+              <svg viewBox="0 0 600 180" aria-hidden="true">
+                <rect class="v-well" x="216" y="26" width="168" height="150" rx="34" /><rect class="v-side" x="226" y="36" width="148" height="130" rx="26" /><rect class="v-top" x="238" y="42" width="124" height="104" rx="20" /><text class="v-name" x="300" y="102" text-anchor="middle">Mute</text>
+                <path class="cable" data-way="dry" d="M-1000 110H110C190 110 150 6 230 6H370C450 6 410 110 490 110H1600" />
+                <circle class="bead" data-mode-bead cx="-20" cy="110" r="13" />
+              </svg>
+              <p class="mode__ends"><span>Channel 1</span><span>PC</span></p>
+              <p class="mode__says">On or off, Mute is bypassed.</p>
+            </div>
+          </div>
+          <p class="note stops__repo">The README documents that limit. <a href="https://github.com/Ju5t-V/ag03mk2-deck-toggle">Read the source on GitHub</a>.</p>
+          <p class="note">Unofficial, not affiliated with Yamaha.</p>
+        </div>
+      </section>
+
+      <section class="exit" aria-labelledby="exit-title">
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">exit<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row" href="index.html#work"><span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span></a>
+          </li>
+          <li>
+            <a class="menu__row menu__row--next" href="/work/pkr-uhf2w-radio">
+              <span class="menu__t"><small class="label">Next · 01</small>PKR-UHF2W kart radio</span>
+              <img src="assets/pkr-uhf2w-radio.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

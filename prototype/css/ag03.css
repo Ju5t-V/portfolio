@@ -1,0 +1,294 @@
+/* AG03MK2 deck toggle: moulded keys on a mint desk, one fat cable. Red = on, or a signal on its way */
+.st--ag {
+  color-scheme: light;
+  --mint: #a9ecd5;
+  --pale: #e8fbf4;
+  --ink: #062f29;
+  --on: #d3260e;
+  --on-deep: #7d1203;
+  --cap-side: #a7c3ba;
+  --bg: var(--mint);
+  --tty: transparent;
+  --text: var(--ink);
+  --muted: #1d5148;
+  --green: var(--ink);
+  --red: var(--ink);
+  --line: var(--ink);
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+.st--ag main > section {
+  overflow-x: clip;
+}
+
+.st--ag .nb {
+  white-space: nowrap;
+}
+
+.st--ag :focus-visible,
+.well:has(:focus-visible) {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.st--ag .top {
+  min-height: 3.25rem;
+}
+
+.st--ag .label {
+  color: var(--ink);
+}
+
+.st--ag .line {
+  padding-block: 0.9rem;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.st--ag .line__bar {
+  flex: none;
+  width: 98px;
+  background: linear-gradient(90deg, currentColor calc(var(--n) * 14px), color-mix(in srgb, currentColor 34%, transparent) 0);
+  mask: radial-gradient(circle at 5px 5px, #000 4.6px, transparent 5px) 0 0 / 14px 10px repeat-x;
+}
+
+.st--ag .wrap {
+  padding-block: clamp(1.25rem, 3vw, 3rem) clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: clamp(min(3rem, 13vw), 1.4rem + 6.6vw, 7.25rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.title--mid {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+}
+
+.st--ag .lead {
+  max-width: 34ch;
+  font-size: clamp(1.2rem, 1rem + 0.95vw, 1.75rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+
+.st--ag main p a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.note {
+  max-width: 58ch;
+  line-height: 1.5;
+}
+
+.head {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.demo {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.screen {
+  padding: 1rem 1.25rem;
+  border-radius: 1.1rem;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.screen span {
+  white-space: nowrap;
+}
+
+/* A key: a dark well, a cap with a side and a dished top. --u scales all of it */
+.well {
+  --u: 1px;
+  position: relative;
+  display: block;
+  padding: calc(var(--u) * 10);
+  border: 0;
+  border-radius: calc(var(--u) * 34);
+  background: var(--ink);
+  color: var(--ink);
+  font: inherit;
+  text-align: inherit;
+}
+
+:is(label, button).well {
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.well:disabled {
+  cursor: default;
+}
+
+.well__in {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.cap {
+  display: block;
+  height: 100%;
+  padding: calc(var(--u) * 6) calc(var(--u) * 13) calc(var(--u) * 22);
+  border-radius: calc(var(--u) * 26);
+  background: linear-gradient(var(--c-side, #c5dad3), var(--c-deep, #8fb0a6));
+  transition: transform 0.12s var(--ease-out);
+}
+
+.cap__top {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 20);
+  background: linear-gradient(172deg, var(--c-lo, #e3efeb), var(--c-hi, #fff) 70%);
+  box-shadow: inset 0 calc(var(--u) * 2) 0 rgb(255 255 255 / 0.4);
+}
+
+.cap__name {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.cap__state {
+  display: grid;
+  line-height: 1;
+}
+
+.cap__state b {
+  grid-area: 1 / 1;
+  font-weight: 400;
+}
+
+.cap__state b:last-child,
+:checked ~ .cap .cap__state b:first-child {
+  visibility: hidden;
+}
+
+:checked ~ .cap .cap__state b:last-child {
+  visibility: visible;
+}
+
+:checked ~ .cap {
+  --c-side: #b01c07;
+  --c-deep: var(--on-deep);
+  --c-lo: #c62009;
+  --c-hi: #d8290f;
+  color: #fff;
+  transform: translateY(calc(var(--u) * 5));
+}
+
+:checked ~ .cap .cap__top {
+  box-shadow: inset 0 calc(var(--u) * 2) 0 rgb(255 255 255 / 0.2);
+}
+
+.well:active:not(:disabled) .cap {
+  transform: translateY(calc(var(--u) * 9));
+}
+
+/* Cable, signal and drawn keys, the same in every drawing */
+.cable {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 12px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bead {
+  fill: var(--on);
+  stroke: #fff;
+  stroke-width: 5;
+  visibility: hidden;
+}
+
+.v-well {
+  fill: var(--ink);
+}
+
+.v-side {
+  fill: var(--cap-side);
+}
+
+.v-top {
+  fill: #fff;
+}
+
+.v-name {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.st--ag .exit {
+  --bg: var(--ink);
+  --text: var(--pale);
+  --line: #2f6157;
+}
+
+.st--ag .exit__prompt {
+  background: var(--ink);
+  color: var(--mint);
+}
+
+.st--ag .exit .cursor {
+  background: var(--mint);
+}
+
+.st--ag .exit .label {
+  color: var(--mint);
+}
+
+.st--ag .menu img {
+  border-radius: 1rem;
+}
+
+.st--ag .menu__row:focus-visible {
+  outline-color: var(--ink);
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.st--ag .menu__row:focus-visible .label {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .st--ag .menu__row:hover {
+    background: var(--mint);
+    color: var(--ink);
+  }
+
+  .st--ag .menu__row:hover .label {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap {
+    transition: none;
+  }
+}

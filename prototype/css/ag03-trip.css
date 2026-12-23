@@ -1,0 +1,328 @@
+/* 3. The trip: the PC off one edge, the mixer off the other, two cables between */
+.stage {
+  container-type: inline-size;
+}
+
+.trip__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  padding: 0 var(--gutter) 1rem;
+}
+
+.title--trip {
+  font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);
+}
+
+.now {
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.map {
+  display: grid;
+  min-height: 0;
+}
+
+.map svg {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.map .map__port {
+  display: none;
+}
+
+.v-pc {
+  fill: var(--pale);
+}
+
+.v-mix {
+  fill: var(--ink);
+}
+
+.v-label {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.v-label--inv {
+  fill: var(--pale);
+}
+
+.v-mono {
+  fill: #fff;
+  font-family: var(--font-mono);
+}
+
+.v-out {
+  fill: var(--mint);
+}
+
+.map .cable {
+  stroke-linecap: butt;
+}
+
+.map .cable--hot {
+  stroke: var(--on);
+  visibility: hidden;
+}
+
+.v-jack {
+  fill: var(--ink);
+  stroke: var(--pale);
+  stroke-width: 4;
+}
+
+.v-hole {
+  fill: #2f6157;
+}
+
+.v-gap {
+  fill: var(--mint);
+  visibility: hidden;
+}
+
+.is-out .v-gap {
+  visibility: visible;
+}
+
+.v-plug {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 4;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.v-post,
+.v-bar {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.v-bar {
+  stroke: var(--on);
+  visibility: hidden;
+}
+
+.v-tag {
+  visibility: hidden;
+}
+
+.v-tag rect {
+  fill: #fff;
+  stroke: var(--on);
+  stroke-width: 3;
+}
+
+.v-tag text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.v-cap {
+  transition: transform 0.14s var(--ease-out);
+}
+
+.v-side,
+.v-top {
+  transition: fill 0.2s;
+}
+
+/* Finished: both keys are lit, both plugs are home */
+.map :is([data-key], [data-lamp]) .v-side {
+  fill: var(--on-deep);
+}
+
+.map :is([data-key], [data-lamp]) .v-top {
+  fill: var(--on);
+}
+
+.map :is([data-key], [data-lamp]) .v-name {
+  fill: #fff;
+}
+
+.map .is-dark .v-side {
+  fill: var(--cap-side);
+}
+
+.map .is-dark .v-top {
+  fill: #fff;
+}
+
+.map .is-dark .v-name {
+  fill: var(--ink);
+}
+
+.map .is-down .v-cap {
+  transform: translateY(4px);
+}
+
+.map .is-out .v-plug {
+  transform: translateX(44px);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 1rem var(--gutter) 0;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.55rem 0.95rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: inset 0 -0.4rem 0 #8fb0a6;
+  font-size: 0.9375rem;
+  line-height: 1.22;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.steps li small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+}
+
+.steps li.is-done {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+
+.steps li.is-on {
+  background: var(--on);
+  box-shadow: inset 0 0.3rem 0 var(--on-deep);
+  color: #fff;
+}
+
+.st--ag .trip__after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.trip__after .lead {
+  max-width: 38ch;
+}
+
+/* Held: native sticky, only when all of the stage fits the screen */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: max(var(--need), min(var(--view), 100svh));
+  padding-bottom: 1rem;
+}
+
+.is-held .map svg {
+  height: 100%;
+}
+
+@media (max-width: 1100px) {
+  .map .map__land {
+    display: none;
+  }
+
+  .map .map__port {
+    display: block;
+  }
+
+  .hold:not(.is-held) .map__port {
+    max-height: 34rem;
+  }
+
+  .st--ag .trip__after {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* By container, so larger text gets fewer columns too */
+@container (max-width: 79rem) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 40rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trip__head {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0.6rem;
+  }
+
+  .title--trip {
+    font-size: 1.9rem;
+  }
+
+  .is-held .line {
+    padding-block: 0.5rem;
+  }
+
+  /* One step's words at a time, above the drawing; the eight caps stay as numbers */
+  .is-held .steps {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .is-held .steps li {
+    align-items: center;
+    padding: 0.5rem 0 0.75rem;
+    border-radius: 0.6rem;
+  }
+
+  .is-held .steps li > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-width: 20rem) {
+  .hold:not(.is-held) .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-cap,
+  .v-plug,
+  .v-side,
+  .v-top {
+    transition: none;
+  }
+}
