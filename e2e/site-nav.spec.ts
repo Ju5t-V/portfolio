@@ -89,10 +89,10 @@ for (const width of [375, 1440]) {
   })
 }
 
-test('case studies carry the same nav, pointing back to about sections', async ({
+test('the 404 page carries the same nav, pointing back to about sections', async ({
   page,
 }) => {
-  await page.goto('/work/crypto-momentum')
+  await page.goto('/work/does-not-exist')
   const nav = page.getByRole('navigation', { name: 'Site' })
   for (const [name, id] of sections) {
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute(
@@ -102,11 +102,11 @@ test('case studies carry the same nav, pointing back to about sections', async (
   }
 })
 
-test('the case-study nav lands on its about section with full motion', async ({
+test('the 404 nav lands on its about section with full motion', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/work/crypto-momentum')
+  await page.goto('/work/does-not-exist')
   await page
     .getByRole('navigation', { name: 'Site' })
     .getByRole('link', { name: 'AI', exact: true })

@@ -1,0 +1,403 @@
+/* 5. Five start days: five lanes in the board's row style, the zero of the return a heavy line */
+.starts__wrap .how--pick {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  font-weight: 500;
+}
+
+.starts__wrap:not(:has([role='radiogroup'])) .how__pick {
+  display: none;
+}
+
+.starts__wrap .how--pick {
+  display: block;
+}
+
+.starts {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.9fr) minmax(0, 2fr) minmax(4.6em, auto) minmax(9rem, 0.8fr);
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--ink);
+  list-style: none;
+}
+
+.start {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: 0.25rem clamp(0.75rem, 2vw, 1.75rem);
+  align-items: center;
+  min-height: 4.25rem;
+  padding: 0.6rem clamp(0.5rem, 1.6vw, 1.25rem);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.start[role='radio'] {
+  cursor: pointer;
+}
+
+.start[role='radio']:focus-visible {
+  outline: 3px solid var(--long);
+  outline-offset: 2px;
+}
+
+.start[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--pink);
+}
+
+.start--sum {
+  border-bottom-width: 3px;
+  border-top: 3px solid var(--ink);
+}
+
+.start__n {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  font-size: clamp(1.4rem, 1rem + 1.3vw, 2.1rem);
+  font-weight: 900;
+}
+
+.start--sum .start__n {
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+}
+
+.start__tag {
+  padding: 0.25em 0.55em 0.3em;
+  background: var(--ink);
+  color: var(--pink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.start[aria-checked='true'] .start__tag {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.start__b {
+  position: relative;
+  align-self: stretch;
+  min-height: 2.1rem;
+}
+
+.start__b::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--zero) - 1.5px);
+  width: 3px;
+  background: currentColor;
+}
+
+.start__b i {
+  position: absolute;
+  inset-block: 20%;
+  left: var(--from);
+  right: calc(100% - var(--to));
+  min-width: 4px;
+  background: currentColor;
+  transform-origin: var(--zero) 50%;
+}
+
+.start__v {
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.75rem);
+  text-align: right;
+}
+
+.start__x {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* 6. Is anything left? One bar for the 95% range, on a scale through zero */
+.range {
+  margin: 0 0 2rem;
+}
+
+.range__axis {
+  --bar: clamp(2.4rem, 1.4rem + 3vw, 3.75rem);
+  position: relative;
+  height: calc(var(--bar) + 7.5rem);
+  margin-inline: clamp(1.75rem, 5vw, 3.5rem);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.range__bar,
+.range__est,
+.range__zero {
+  position: absolute;
+}
+
+.range__bar {
+  top: 3rem;
+  left: var(--from);
+  right: calc(100% - var(--to));
+  height: var(--bar);
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+
+.range__est {
+  top: 3rem;
+  left: calc(var(--mid) - 2px);
+  width: 4px;
+  height: var(--bar);
+  background: var(--ink);
+}
+
+.range__zero {
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: calc(var(--zero) - 3px);
+  width: 6px;
+  background: var(--ink);
+}
+
+.range__lo,
+.range__hi,
+.range__z,
+.range__m {
+  position: absolute;
+  font-size: min(clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem), 6vw);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.range__lo,
+.range__hi,
+.range__z {
+  bottom: 0;
+}
+
+.range__lo {
+  left: var(--from);
+}
+
+.range__hi {
+  left: var(--to);
+}
+
+.range__z {
+  left: var(--zero);
+}
+
+.range__m {
+  top: 0;
+  left: var(--mid);
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+}
+
+.range figcaption {
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* 7. One line of code: the old line struck out on yellow, the new one under it */
+.diff {
+  overflow-x: auto;
+}
+
+.diff del {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.diff del::after {
+  content: '';
+  position: absolute;
+  inset: 52% 0 auto;
+  height: 4px;
+  background: var(--ink);
+  transform: scaleX(var(--s, 1));
+  transform-origin: left;
+}
+
+.diff ins {
+  display: inline-block;
+}
+
+.diff__wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.diff__wide .diff {
+  font-size: clamp(1.5rem, 0.6rem + 4.6vw, 4.5rem);
+}
+
+@media (min-width: 761px) {
+  .caught__copy {
+    column-count: 2;
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .caught__copy p {
+    break-inside: avoid;
+  }
+
+  .caught__copy p:first-child {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .starts {
+    display: block;
+  }
+
+  .start {
+    grid-template: auto auto auto / minmax(0, 1fr) auto;
+    gap: 0.5rem 1rem;
+  }
+
+  .start__n {
+    grid-column: 1;
+  }
+
+  .start__v {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .start__b {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 1.5rem;
+  }
+
+  .start__x {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: space-between;
+  }
+}
+
+/* Tablets: the board's two columns share the width so neither is left empty */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .board__grid {
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  }
+
+  .board__say {
+    align-content: space-evenly;
+  }
+
+  .st--cm .hero__title {
+    font-size: min(7.4vw, 11.5svh);
+  }
+
+  .st--cm .hero__tag {
+    max-width: none;
+    font-size: clamp(1.5rem, 3.9vw, 2.1rem);
+  }
+
+  .fix {
+    padding: 0.9rem 1.2rem 1rem;
+    font-size: 1.25rem;
+  }
+
+  .wrongs {
+    align-content: stretch;
+    grid-template-rows: 1.5fr 1fr 1fr;
+  }
+
+  .wrong:nth-child(n + 3) .wrong__v {
+    font-size: min(clamp(2.5rem, 6.4vw, 3.6rem), 19cqw);
+  }
+}
+
+.tbl td .flag {
+  display: block;
+  position: static;
+  width: max-content;
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+/* A yellow plate shows its word at both ends; the stamp shares the name's row and drops under it when the name leaves no room */
+.wrong__h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  width: 100%;
+}
+
+.wrong__k {
+  min-width: 0;
+}
+
+.flag--top {
+  font-size: 0.75rem;
+}
+
+.year__why .flag {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+}
+
+/* The board's caption wraps to two lines once its font arrives; keeping that height from the start moves nothing under it */
+@media (max-width: 760px) {
+  .table figcaption {
+    min-height: 3rem;
+  }
+}
+
+.st--cm .copy {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.st--cm .ledger li {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+
+.st--cm main :is(p, li) a {
+  overflow-wrap: anywhere;
+}
+
+.wrong {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.year > .flag--top {
+  margin-right: 100%;
+}
+
+@media (min-width: 761px) {
+  .is-held .year > .flag--top {
+    display: none;
+  }
+}
+
+.wrong .flag {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.st--cm figcaption .nb {
+  white-space: normal;
+}

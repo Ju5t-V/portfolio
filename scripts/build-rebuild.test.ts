@@ -605,3 +605,93 @@ describe('the Fibonacci BOS page', () => {
     expect(unused).toEqual([])
   })
 })
+
+describe('the crypto momentum page', () => {
+  const html = readFileSync(join(prototype, 'crypto-momentum.html'), 'utf8')
+  const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8')
+  const mdx = read('src/content/work/crypto-momentum.mdx')
+  const card = JSON.stringify(
+    projects.find((p) => p.slug === 'crypto-momentum'),
+  )
+  const study = read('src/content/studies/crypto-momentum.json')
+  const plain = (text: string) =>
+    text
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/`/g, '')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim()
+
+  it('takes every sentence from the MDX, the card or the JSON, bar the few it builds from the data', () => {
+    const source = plain(`${mdx} ${card} ${study}`.replace(/\\"/g, '"'))
+    const sentences = [
+      ...html.matchAll(
+        /<(?:p|p class="(?:lead|note|how|eg|hero__tag)"|li><span|span class="(?:year__why|eg)"|figcaption|h[23](?: [^>]*)?)>([\s\S]*?)<\/(?:p|span|figcaption|h[23])>/g,
+      ),
+    ]
+      .flatMap((m) => plain(m[1]).split(/(?<=\.)\s+/))
+      .filter((t) => t.length > 12)
+    const outside = sentences.filter(
+      (t) => !source.includes(t.replace(/\.$/, '')),
+    )
+    expect(outside).toEqual([
+      '29 coins by 14-day move17 August 2026, one real example',
+      'Top against bottom',
+      'Rank coins against each other, buy the strong ones, short the weak ones.',
+      'Longtop quarter',
+      'Shortbottom quarter',
+      'The height of a plate is its weight.',
+      'Both sides add up to the same dollars.',
+      'One real rebalance, 17 August 2026.',
+      'The rule over the test period, 2024 to 2026, as this page first showed it.',
+      'Return, Sharpe and drawdown include costs and funding.',
+      'Now the basket earns from the next day.',
+      'Scroll to give the old basket its day back.',
+      'As first published, wrong',
+      'Coins: the new basket of 17 August 2026, one real example that does not show the fault, cobalt long and black short.',
+      'The figures are averages over 192 ranking days.',
+      'The new basket was paid for a day that had already happened.',
+      'Coins: the new basket of 17 August 2026, one real example that does not show the fault, cobalt long and black short.',
+      'The figures are averages over 192 ranking days.',
+      'The old basket keeps its day.',
+      'The new one earns from the next day.',
+      'That one day accounts for the whole gap between the two yearly returns.',
+      'The day figures are averages over the 192 ranking days of the test years, before costs and funding.',
+      'The yearly returns include both.',
+      'Five start days',
+      'On the schedule I first published, nothing is left.',
+      'The heavy line is zero, the thin line inside the bar is the Sharpe itself.',
+      'One line of code',
+    ])
+  })
+
+  it('has no hook that its script and styles never use', () => {
+    const code = [
+      'js/crypto.js',
+      'js/case-motion.js',
+      'css/crypto.css',
+      'css/crypto-day.css',
+      'css/crypto-scenes.css',
+      'css/crypto-motion.css',
+    ]
+      .map((path) => readFileSync(join(prototype, path), 'utf8'))
+      .join('\n')
+    const hooks = new Set(
+      [...html.matchAll(/\sdata-([a-z0-9-]+)(?=[=\s>])/g)].map((m) => m[1]),
+    )
+    const unused = [...hooks].filter((hook) => {
+      const key = hook.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+      return !new RegExp(
+        `(data-${hook}|dataset\\.${key}|\\[data-${hook}|\\{[^}]*\\b${key}\\b[^}]*\\}\\s*=\\s*[\\w.]*dataset)(?![\\w-])`,
+      ).test(code)
+    })
+    expect(unused).toEqual([])
+  })
+
+  it('is one page for the work list, with the next project and no drawing but the board', () => {
+    expect(rebuiltPages['crypto-momentum.html']).toBe('/work/crypto-momentum')
+    expect(html).toContain('href="/work/qqq-opening-range-breakout"')
+    expect(html).not.toMatch(/<canvas|<svg/i)
+  })
+})

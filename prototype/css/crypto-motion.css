@@ -1,0 +1,104 @@
+/* States the motion script sets. With none of them, every scene shows its finished frame. */
+
+/* The board starts in alphabetical order and is ranked once. CSS only, so nothing waits for a script */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .board .row {
+    animation: cm-rank 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.7s backwards;
+  }
+
+  .board :is(.row--long, .row--short) {
+    z-index: 1;
+  }
+}
+
+@keyframes cm-rank {
+  from {
+    transform: translateY(calc(var(--from) * 100%));
+  }
+}
+
+
+.one:has(.is-held) .how {
+  display: inline;
+}
+
+/* Plates that slide in never widen the page */
+:is(.rule, .good) {
+  overflow-x: clip;
+}
+
+/* Held scene: native sticky, only when all of it fits above the caveat */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  row-gap: 0.6rem;
+  min-height: calc(max(var(--need), min(var(--view), 100svh)) - var(--foot));
+  padding-block: 0.9rem;
+}
+
+.is-held .state.state {
+  grid-area: 1 / 1 / 4 / 2;
+  grid-template-rows: subgrid;
+  margin-top: 0;
+}
+
+@media (min-width: 761px) {
+  .is-held .year__v {
+    font-size: clamp(3.6rem, 9vw, 7.5rem);
+  }
+
+  .is-held .year {
+    flex-wrap: nowrap;
+  }
+
+  .is-held .year__why {
+    flex: 0 1 25ch;
+    margin-left: auto;
+  }
+}
+
+.is-held .days {
+  min-height: 17.5rem;
+}
+
+/* The old basket's figure shows once the whole day is its own again, so two figures never mix; the new one's goes as soon as the slide starts */
+.state--first .fig--old {
+  opacity: 0;
+}
+
+.is-held.is-corrected .state--first .fig--old {
+  opacity: 1;
+  transition: opacity 0.2s linear;
+}
+
+.is-held.is-away .fig--early {
+  opacity: 0;
+}
+
+/* The corrected plates close over the published ones */
+.is-held .state--fixed .days {
+  opacity: 0;
+}
+
+.is-held .state--fixed :is(.state__h, .year) {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.35s var(--ease-out);
+}
+
+.is-held .state--fixed .state__h {
+  background: var(--pink);
+}
+
+.is-held.is-corrected .state--fixed :is(.state__h, .year) {
+  clip-path: inset(0);
+}
+
+/* Chrome restores a reload against the row it anchored on, and that row starts the page displaced by the ranking animation */
+.board .rows {
+  overflow-anchor: none;
+}

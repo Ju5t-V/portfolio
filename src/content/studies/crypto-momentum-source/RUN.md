@@ -2,6 +2,8 @@
 
 Published scripts: https://github.com/Ju5t-V/momorider-indicator/tree/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system
 Commit: b4ab58e0d3554790383f58589b83423b51aa06d7.
+Corrected scripts, with the one-line change below: https://github.com/Ju5t-V/momorider-indicator/tree/1e96287e9e5eac2a431b4ad541a6b0793bfebe93/momentum_system
+Commit: 1e96287e9e5eac2a431b4ad541a6b0793bfebe93.
 The Bybit data they read is local. It is not in that repository.
 
 ## Correction, 2026-12-23
@@ -20,5 +22,9 @@ Python 3.12.10, numpy 2.5.1, pandas 3.0.3, scipy 1.18.0:
 
     PYTHONHASHSEED=0 py -3.12 -I <script>.py > <script>.txt
     py -3.12 -I start_days.py <momentum_system/data> > start_days.txt
+
+`rebalance.py`, `rebalance.json`: one real rebalance and the averages over the test years, for the motion page:
+
+    py -3.12 rebalance.py <momentum_system/data> > rebalance.json
 
 Regenerate the JSON with `npx tsx scripts/studies/crypto-momentum.ts`.

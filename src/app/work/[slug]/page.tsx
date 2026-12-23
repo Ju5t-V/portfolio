@@ -15,8 +15,11 @@ const caseStudies = projects.filter(
   (p) => p.featured && !isRebuilt(`/work/${p.slug}`),
 )
 
+const buildNeedsOneSlug = [{ slug: 'not-a-project' }]
+
 export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }))
+  const params = caseStudies.map(({ slug }) => ({ slug }))
+  return params.length ? params : buildNeedsOneSlug
 }
 
 function findProject(slug: string) {

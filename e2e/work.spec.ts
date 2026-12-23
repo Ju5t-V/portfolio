@@ -7,8 +7,8 @@ test('coding survival case study loads with an h1', async ({ page }) => {
 })
 
 test('back link goes to the work section on home', async ({ page }) => {
-  await page.goto('/work/crypto-momentum')
-  const back = page.getByRole('link', { name: '← Selected work' })
+  await page.goto('/work/coding-survival')
+  const back = page.getByRole('link', { name: '← All work' })
   await expect(back).toHaveAttribute('href', '/#work')
   await back.click()
   await expect(page).toHaveURL(/\/#work$/)

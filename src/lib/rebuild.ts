@@ -10,6 +10,7 @@ export const rebuiltPages = {
   'ag03mk2-deck-toggle.html': '/work/ag03mk2-deck-toggle',
   'qqq-opening-range-breakout.html': '/work/qqq-opening-range-breakout',
   'fibonacci-bos-indicator.html': '/work/fibonacci-bos-indicator',
+  'crypto-momentum.html': '/work/crypto-momentum',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

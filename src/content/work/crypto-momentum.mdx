@@ -6,7 +6,7 @@ import results from '@/content/studies/crypto-momentum.json'
 
 The figures first published on this page were wrong. On each rebalance day the backtest ranked the coins on that day's close, then paid the new basket that same day's move, which had already happened by then. That fault is called look-ahead, and it produced most of the result. Every momentum result below now has the basket earning from the next day, and the first table puts the old figures beside the new ones.
 
-The backtest scripts linked on this page are pinned to the version that has the fault, and the README in that version still shows the wrong figures.
+The backtest scripts linked on this page are the corrected ones. The [version with the fault](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/README.md) is still in the repository's history, wrong figures included.
 
 ## Problem
 
@@ -14,10 +14,10 @@ Two of my earlier trading ideas did not survive honest testing: a chart-pattern 
 
 ## What I built
 
-- A TradingView indicator in Pine, [`XSectionalMomentum.pine`](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/XSectionalMomentum.pine), that shows whether the coin on the chart is in the top or bottom quarter of the ranking, with a live ranking table and alerts
+- A TradingView indicator in Pine, [`XSectionalMomentum.pine`](https://github.com/Ju5t-V/momorider-indicator/blob/1e96287e9e5eac2a431b4ad541a6b0793bfebe93/momentum_system/XSectionalMomentum.pine), that shows whether the coin on the chart is in the top or bottom quarter of the ranking, with a live ranking table and alerts
 - Python research scripts that fetch Bybit daily candles and funding history, then backtest the rule and stress it
-- A [daily scanner](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/scanner.py) that prints a basket and its weights. It also caps any one coin at a tenth of the book, which the backtest on this page does not
-- A [permutation test](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/perm_test.py) and a [deflated Sharpe and monthly check](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/final_stats.py), so the result does not rest on one number. Neither could catch this fault, because both ran on the same faulty returns
+- A [daily scanner](https://github.com/Ju5t-V/momorider-indicator/blob/1e96287e9e5eac2a431b4ad541a6b0793bfebe93/momentum_system/backtest/scanner.py) that prints a basket and its weights. It also caps any one coin at a tenth of the book, which the backtest on this page does not
+- A [permutation test](https://github.com/Ju5t-V/momorider-indicator/blob/1e96287e9e5eac2a431b4ad541a6b0793bfebe93/momentum_system/backtest/perm_test.py) and a [deflated Sharpe and monthly check](https://github.com/Ju5t-V/momorider-indicator/blob/1e96287e9e5eac2a431b4ad541a6b0793bfebe93/momentum_system/backtest/final_stats.py), so the result does not rest on one number. Neither could catch this fault, because both ran on the same faulty returns
 - Scripts for the directional version that failed, kept for comparison
 
 ## The rule
@@ -36,7 +36,7 @@ Two of my earlier trading ideas did not survive honest testing: a chart-pattern 
   ]}
 />
 
-The backtest in [`xsec.py`](https://github.com/Ju5t-V/momorider-indicator/blob/b4ab58e0d3554790383f58589b83423b51aa06d7/momentum_system/backtest/xsec.py) splits the data into early years for building the rule and later years for testing it. The later years were not fully untouched: the scripts print both halves side by side, and I used the later ones to judge the long and short design and the scanner's cap. Holding data back would not have caught the look-ahead anyway, because the fault was in both halves.
+The backtest in [`xsec.py`](https://github.com/Ju5t-V/momorider-indicator/blob/1e96287e9e5eac2a431b4ad541a6b0793bfebe93/momentum_system/backtest/xsec.py) splits the data into early years for building the rule and later years for testing it. The later years were not fully untouched: the scripts print both halves side by side, and I used the later ones to judge the long and short design and the scanner's cap. Holding data back would not have caught the look-ahead anyway, because the fault was in both halves.
 
 ## Results
 

@@ -98,33 +98,3 @@ test.describe('reduced motion', () => {
     expect(await isPaused(page)).toBe(true)
   })
 })
-
-for (const [width, height, textFirst] of [
-  [375, 812, true],
-  [1440, 900, false],
-] as const) {
-  test(`at ${width}px the ${textFirst ? 'first section leads' : 'hero leads'}`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height })
-    await page.goto('/work/crypto-momentum')
-    const first = await page.locator('.work-body > h2').first().boundingBox()
-    const hero = await page.locator('.work-media').boundingBox()
-    expect((first?.y ?? 0) < (hero?.y ?? 0)).toBe(textFirst)
-  })
-}
-
-test('on phones every app case study puts its hero right after the first section', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 375, height: 812 })
-  for (const slug of ['crypto-momentum']) {
-    await page.goto(`/work/${slug}`)
-    const headings = page.locator('.work-body > h2')
-    const first = await headings.nth(0).boundingBox()
-    const second = await headings.nth(1).boundingBox()
-    const hero = await page.locator('.work-media').boundingBox()
-    expect(first?.y ?? 0, slug).toBeLessThan(hero?.y ?? 0)
-    expect(hero?.y ?? 0, slug).toBeLessThan(second?.y ?? 0)
-  }
-})

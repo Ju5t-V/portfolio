@@ -148,7 +148,7 @@ const raw: Project[] = [
       {
         type: 'image',
         src: '/work/crypto-momentum/results.webp',
-        alt: 'Corrected test results of the crypto momentum backtest: annual return, Sharpe ratio, maximum drawdown and permutation p, above a table of the first published figures against the corrected ones.',
+        alt: 'The five start days of the corrected crypto momentum backtest with their returns, beside the words "It cannot be told apart from zero" and "Backtests are not a promise of future results."',
       },
     ],
     featured: true,

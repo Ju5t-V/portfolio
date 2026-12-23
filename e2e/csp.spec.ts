@@ -14,6 +14,7 @@ for (const path of [
   '/work/ag03mk2-deck-toggle',
   '/work/qqq-opening-range-breakout',
   '/work/fibonacci-bos-indicator',
+  '/work/crypto-momentum',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []

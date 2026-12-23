@@ -135,13 +135,13 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
 }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  const pending = Promise.withResolvers<string>()
+  const pending = Promise.withResolvers<void>()
   const resume = Promise.withResolvers<void>()
   await holdIdle(page)
   await page.route('**/_next/static/chunks/*.js', async (route) => {
     const response = await route.fetch()
     if (includesGSAP(await response.text())) {
-      pending.resolve(route.request().url())
+      pending.resolve()
       await resume.promise
     }
     await route.fulfill({ response })
@@ -150,14 +150,12 @@ test('leaving home while the GSAP chunk is loading skips home animation setup', 
   try {
     await page.goto('/about?skip')
     await releaseIdle(page)
-    const chunkUrl = await pending.promise
+    await pending.promise
     await page
       .locator('#work .home-work-link[href="/work/crypto-momentum"]')
       .click()
     await expect(page).toHaveURL(/\/work\/crypto-momentum$/)
-    const loaded = page.waitForResponse(chunkUrl)
     resume.resolve()
-    await loaded
     await page.waitForFunction(() => 'gsapVersions' in window)
     expect(errors).toEqual([])
   } finally {
