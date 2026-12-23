@@ -86,20 +86,25 @@ test('the Blender page names every source of its frames and ships silent videos'
   }
 })
 
-test('the Blender page says the watch film is unofficial, right beside it', async ({
-  page,
-}) => {
-  await page.goto('/work/blender-product-video')
-  const film = page.locator('.feature', {
-    has: page.locator('source[src$="eclipse.mp4"]'),
+for (const [film, brands] of [
+  ['eclipse', 'Swatch or OMEGA'],
+  ['blue-lagoon', 'Swatch or Blancpain'],
+]) {
+  test(`the Blender page says the ${film} film is unofficial, right beside it`, async ({
+    page,
+  }) => {
+    await page.goto('/work/blender-product-video')
+    const block = page.locator('.feature', {
+      has: page.locator(`source[src*="${film}"]`),
+    })
+    await expect(
+      block.getByText('Unofficial concept film', { exact: true }),
+    ).toBeVisible()
+    await expect(
+      block.getByText(`not made for, or endorsed by, ${brands}`),
+    ).toBeVisible()
   })
-  await expect(
-    film.getByText('Unofficial concept film', { exact: true }),
-  ).toBeVisible()
-  await expect(
-    film.getByText('not made for, or endorsed by, Swatch or OMEGA'),
-  ).toBeVisible()
-})
+}
 
 test('the Blender page asks for no video until one is near', async ({
   page,
@@ -111,7 +116,7 @@ test('the Blender page asks for no video until one is near', async ({
   await page.goto('/work/blender-product-video')
   await page.waitForLoadState('networkidle')
   expect(asked).toEqual([])
-  await page.locator('.feature video').scrollIntoViewIfNeeded()
+  await page.locator('.feature video').first().scrollIntoViewIfNeeded()
   await expect.poll(() => asked.length).toBeGreaterThan(0)
 })
 
@@ -121,13 +126,13 @@ test('the Blender page plays no video by itself with reduced motion, only from i
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/work/blender-product-video')
   const clips = await page.locator('.clip').all()
-  expect(clips).toHaveLength(4)
+  expect(clips).toHaveLength(5)
   for (const clip of clips) {
     await clip.locator('video').scrollIntoViewIfNeeded()
     await page.waitForTimeout(300)
     await expect(clip.locator('video')).toHaveJSProperty('paused', true)
   }
-  const last = clips[3]
+  const last = clips[4]
   await last.getByRole('button', { name: 'Play the clip' }).click()
   await expect(last.locator('video')).toHaveJSProperty('paused', false)
 })

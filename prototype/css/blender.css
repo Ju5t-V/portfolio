@@ -247,9 +247,22 @@
   font-weight: 500;
 }
 
+.feature--flip {
+  grid-template-columns: minmax(0, 32rem) minmax(0, 20rem);
+}
+
+.feature--flip .clip {
+  order: 1;
+}
+
 @media (max-width: 760px) {
-  .feature {
+  .feature,
+  .feature--flip {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature--flip .clip {
+    order: 0;
   }
 
   .feature .clip {
