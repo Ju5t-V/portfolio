@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 
 for (const slug of [
   'crypto-momentum',
-  'qqq-opening-range-breakout',
   'fibonacci-bos-indicator',
 ]) {
   test(`every ${slug} diagram label fits inside its box`, async ({ page }) => {

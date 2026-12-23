@@ -1,0 +1,383 @@
+/* QQQ opening range breakout: a range chalked on a clay court. A chalk shape is the strategy, an ink shape is QQQ's own price */
+.st--qqq {
+  --clay: #bb4b26;
+  --deep: #a5401e;
+  --chalk: #fff8ef;
+  --ink: #160602;
+  --bg: var(--clay);
+  --tty: transparent;
+  --green: var(--chalk);
+  --seam: transparent;
+  --text: var(--chalk);
+  --muted: var(--chalk);
+  --line: var(--chalk);
+  --red: var(--chalk);
+  --gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --edge: clamp(7px, 0.85vw, 12px);
+  --cav: 2.75rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .05 0 0 0 0 .01 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background: var(--clay) var(--grain);
+}
+
+.st--qqq main section {
+  background: var(--clay) var(--grain);
+}
+
+.st--qqq main :is(a, h2, button, [tabindex]) {
+  scroll-margin-block: 1.5rem 4.5rem;
+}
+
+.st--qqq .top {
+  min-height: 3.5rem;
+}
+
+.st--qqq .line {
+  padding-block: 0.8rem;
+  border: 0;
+}
+
+.st--qqq main section:not(.open) > .line {
+  border-top: var(--edge) solid var(--chalk);
+}
+
+.st--qqq .line__bar {
+  width: 94px;
+}
+
+.st--qqq .wrap {
+  padding-block: clamp(2.25rem, 5vw, 5rem) clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.title {
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.1rem + 6.6vw, 7.25rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.title--s {
+  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.25rem);
+}
+
+.st--qqq .lead {
+  max-width: 26ch;
+  font-size: clamp(1.35rem, 1rem + 1.35vw, 2.1rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.axis,
+.key {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.key {
+  justify-content: flex-start;
+}
+
+.axis [data-out] {
+  margin-left: auto;
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sw {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--chalk);
+}
+
+.sw--live {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.sw--strat {
+  background: var(--chalk);
+}
+
+.sw--hold {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+/* 1. The open: the box shuts around the title, then price has two ways out */
+.open {
+  overflow: clip;
+}
+
+.open__court {
+  display: grid;
+  grid-template-columns: minmax(0, 8.4fr) minmax(0, 3.6fr);
+  margin: clamp(2.5rem, 11vh, 6rem) 0 clamp(3.25rem, 12vh, 6.5rem) var(--gutter);
+}
+
+.open__box {
+  position: relative;
+  padding: clamp(1.4rem, 2.6vw, 2.5rem) clamp(1.1rem, 2.6vw, 2.5rem) clamp(1.6rem, 3vw, 2.75rem);
+  background: var(--deep);
+}
+
+.st--qqq .hero__title {
+  font-size: min(clamp(2.6rem, 0.6rem + 8.2vw, 8rem), 10.8vw);
+  line-height: 0.88;
+}
+
+.edge {
+  position: absolute;
+  background: var(--chalk);
+}
+
+.edge--t,
+.edge--b {
+  inset-inline: 0 -60vw;
+  height: var(--edge);
+}
+
+.edge--t {
+  top: 0;
+}
+
+.edge--b {
+  bottom: 0;
+}
+
+.edge--l,
+.edge--r {
+  inset-block: 0;
+  width: var(--edge);
+}
+
+.edge--l {
+  left: 0;
+}
+
+.edge--r {
+  right: 0;
+}
+
+.fork {
+  position: relative;
+}
+
+.fork svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fork path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: clamp(4px, 0.55vw, 8px);
+  stroke-linejoin: bevel;
+  vector-effect: non-scaling-stroke;
+}
+
+.fork__n {
+  position: absolute;
+  left: 0.9rem;
+  font-size: clamp(0.875rem, 0.7rem + 0.8vw, 1.375rem);
+  line-height: 1.2;
+}
+
+.fork__n--up {
+  bottom: calc(100% + 0.5rem);
+}
+
+.fork__n--dn {
+  top: calc(100% + 0.5rem);
+}
+
+.open__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: 0 var(--gutter) clamp(1.75rem, 4vw, 3rem);
+}
+
+.st--qqq .hero__tag {
+  max-width: 27ch;
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.facts dd {
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* 2. The range */
+.range__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.range__text {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.range__text p:last-child {
+  max-width: 52ch;
+}
+
+.rangefig {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rangefig__plot {
+  height: clamp(17rem, 56vh, 36rem);
+}
+
+.rangefig svg,
+.court svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rangefig__n {
+  font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.25rem);
+  line-height: 1.3;
+}
+
+.built {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  border-top: 3px solid var(--chalk);
+}
+
+.built__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.built__list li,
+.bounds li {
+  position: relative;
+  padding-left: 2rem;
+  line-height: 1.45;
+}
+
+.built__list li::before,
+.bounds li::before {
+  content: '';
+  position: absolute;
+  top: 0.28em;
+  left: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 3px solid var(--chalk);
+}
+
+/* 7. Limits and the way out */
+.bounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.bounds li {
+  padding-block: 1.25rem;
+  border-top: 3px solid var(--chalk);
+}
+
+.bounds li::before {
+  top: 1.5rem;
+}
+
+.last {
+  margin-top: 2rem;
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
+  line-height: 1.3;
+}
+
+.leave {
+  --bg: var(--ink);
+  --tty: var(--ink);
+  border-top: var(--edge) solid var(--chalk);
+  background: var(--ink);
+}
+
+.st--qqq .menu li {
+  border-top-width: 3px;
+}
+
+.st--qqq .menu__t {
+  font-size: min(clamp(2rem, 0.9rem + 5vw, 5.5rem), 11vw);
+}
+
+.st--qqq .menu__row:focus-visible,
+.st--qqq .menu__row:focus-visible .label {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .st--qqq .menu__row:hover,
+  .st--qqq .menu__row:hover .label {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 1100px) {
+  .facts {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+@media (max-width: 760px) {
+  .open__court {
+    grid-template-columns: minmax(0, 9.4fr) minmax(0, 2.6fr);
+  }
+
+  .fork__n {
+    right: calc(100% + 0.6rem);
+    left: auto;
+    white-space: nowrap;
+  }
+
+  .open__foot,
+  .range__grid,
+  .built,
+  .built__list,
+  .bounds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,156 @@
+/* States the motion script sets. With none of them, every scene shows its finished frame */
+
+/* The box starts empty and shuts around the title, then price takes both ways out. The title is painted from the first frame */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .edge--t,
+  .edge--b {
+    animation: q-x 0.9s var(--ease-in-out) 0.15s backwards;
+  }
+
+  .edge--t {
+    transform-origin: 0 50%;
+  }
+
+  .edge--b {
+    transform-origin: 100% 50%;
+  }
+
+  .edge--l,
+  .edge--r {
+    animation: q-y 0.55s var(--ease-in-out) 0.35s backwards;
+  }
+
+  .edge--l {
+    transform-origin: 50% 100%;
+  }
+
+  .edge--r {
+    transform-origin: 50% 0;
+  }
+
+  .fork svg {
+    animation: q-run 0.9s var(--ease-in-out) 1s backwards;
+  }
+
+  .fork__n {
+    animation: q-in 0.3s linear 1.7s backwards;
+  }
+}
+
+@keyframes q-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes q-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes q-run {
+  from {
+    clip-path: inset(-60% 100% -60% 0);
+  }
+
+  to {
+    clip-path: inset(-60% -10% -60% 0);
+  }
+}
+
+@keyframes q-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Held scenes: native sticky, held only if all of the stage fits the screen */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  height: max(var(--need), min(var(--view), 100svh));
+}
+
+.is-held > .stage--day {
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1rem 0.75rem;
+}
+
+.is-held .picks {
+  padding-inline: var(--gutter);
+}
+
+.is-held .day {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.is-held .day.is-off,
+.is-held .day__name {
+  display: none;
+}
+
+.is-held .court {
+  height: auto;
+  min-height: 17rem;
+}
+
+.is-held .q-now {
+  display: inline;
+}
+
+.is-held > .stage--split {
+  padding-block: 1rem calc(var(--cav-px, var(--cav)) + 0.75rem);
+}
+
+.is-held .split {
+  min-height: 19rem;
+}
+
+.is-held .verdicts .verdicts__ask {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  display: block;
+}
+
+/* The 2024 line drops first, then the later half slides out from it */
+.is-held .half--test {
+  border-left-color: transparent;
+  background: linear-gradient(var(--deep), var(--deep)) 0 0 / calc(var(--cut, 1) * 100%) 100% no-repeat;
+}
+
+.is-held .half--test::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(-1 * var(--edge));
+  width: var(--edge);
+  background: var(--chalk);
+  transform: scaleY(min(1, calc(var(--cut, 1) * 2)));
+  transform-origin: 50% 0;
+}
+
+@media (min-width: 900px) {
+  .is-held > .stage--day {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .is-held .picks {
+    position: absolute;
+    top: 1.15rem;
+    right: 0;
+    z-index: 2;
+    padding-left: 0;
+  }
+
+  .is-held .day__cap {
+    min-height: 3rem;
+    padding-right: calc(23rem + var(--gutter));
+  }
+}

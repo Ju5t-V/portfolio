@@ -12,6 +12,7 @@ for (const path of [
   '/work/xauusd-breakout-systems',
   '/work/onebar-gold-ea',
   '/work/ag03mk2-deck-toggle',
+  '/work/qqq-opening-range-breakout',
 ]) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     const problems: string[] = []

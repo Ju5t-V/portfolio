@@ -1,0 +1,324 @@
+/* The drawn range and the three drawn days */
+.q-fill {
+  fill: var(--deep);
+}
+
+.q-trade {
+  fill: var(--chalk);
+}
+
+.q-box,
+.q-edge,
+.q-stair,
+.q-out,
+.q-entry,
+.q-price,
+.q-bar,
+.q-mark,
+.q-now {
+  fill: none;
+  stroke: var(--chalk);
+  vector-effect: non-scaling-stroke;
+}
+
+.q-box {
+  stroke-width: var(--edge);
+}
+
+.q-edge,
+.q-out {
+  stroke-width: 4px;
+}
+
+.q-stair {
+  stroke-width: 3px;
+}
+
+.q-bar,
+.q-price,
+.q-mark,
+.q-now,
+.q-entry {
+  stroke: var(--ink);
+}
+
+.q-bar {
+  stroke-width: clamp(5px, 0.75vw, 11px);
+}
+
+.q-price {
+  stroke-width: clamp(4px, 0.42vw, 6px);
+  stroke-linejoin: bevel;
+}
+
+.q-entry {
+  stroke-width: 3px;
+  stroke-dasharray: 10 7;
+}
+
+.q-mark {
+  stroke-width: 20px;
+  stroke-linecap: square;
+}
+
+.q-now {
+  display: none;
+  stroke-width: 16px;
+  stroke-linecap: round;
+}
+
+/* 3. The break */
+.break__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.rules div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(min-content, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-top: 3px solid var(--chalk);
+}
+
+.rules dd {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.stage--day {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+.day {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.day__cap,
+.day .axis {
+  padding-inline: var(--gutter);
+}
+
+.day__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+.day__name {
+  font-weight: 500;
+}
+
+.day__say {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1rem + 2.1vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.court {
+  position: relative;
+  height: clamp(20rem, 62vh, 40rem);
+  overflow: clip;
+  border-block: 4px solid var(--chalk);
+}
+
+.court svg {
+  position: absolute;
+  inset: 0;
+}
+
+.q-n,
+.q-word {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.q-n {
+  font-size: clamp(0.875rem, 0.75rem + 0.45vw, 1.2rem);
+  line-height: 1.2;
+}
+
+.q-n--high,
+.q-n--low {
+  left: var(--gutter);
+  max-width: calc(33% - var(--gutter) - 0.25rem);
+  white-space: normal;
+}
+
+.q-n--high {
+  bottom: calc(61% + 0.5rem);
+}
+
+.q-n--low {
+  top: calc(61% + 0.5rem);
+}
+
+.q-n--stop {
+  margin-left: 0.6rem;
+}
+
+.q-n--stop-buy {
+  top: calc(61% + 0.5rem);
+}
+
+.q-n--stop-short {
+  bottom: calc(61% + 0.5rem);
+}
+
+.q-word {
+  padding-left: 0.12em;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10.5vw, 10rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.q-word--buy {
+  top: 0.16em;
+}
+
+.q-word--short {
+  bottom: 0.16em;
+}
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.picks[hidden] {
+  display: none;
+}
+
+.picks button {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 3px solid var(--chalk);
+  background: var(--clay);
+  color: var(--chalk);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.picks button + button {
+  margin-left: -3px;
+}
+
+.picks button[aria-pressed='true'] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.picks button:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 4. The whole day: one strip, whose range lines run from step to step */
+.whole__in {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.whole__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.day8 {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.day8 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.9;
+  background: var(--deep);
+}
+
+.day8 path {
+  fill: none;
+  stroke-width: 5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.p-chalk {
+  stroke: var(--chalk);
+}
+
+.p-ink {
+  stroke: var(--ink);
+  stroke-linejoin: bevel;
+}
+
+.day8 .p-x {
+  stroke-width: 18px;
+  stroke-linecap: square;
+}
+
+.day8 .is-live svg {
+  border: 2px dashed var(--chalk);
+  background: none;
+}
+
+.day8 .is-live .p-chalk {
+  stroke-width: 3px;
+}
+
+.day8 :is(p, small) {
+  display: block;
+  padding: 0 0.9rem;
+  line-height: 1.35;
+}
+
+.day8 p {
+  padding-top: 0.9rem;
+  font-weight: 500;
+}
+
+.day8 small {
+  padding-top: 0.4rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1100px) {
+  .day8 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .break__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day8 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.75rem;
+  }
+
+  .day8 svg {
+    aspect-ratio: 1.35;
+  }
+}

@@ -1,5 +1,13 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -7,7 +15,7 @@ import { projects } from '../src/content/projects'
 import { rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
 import { SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from '../src/lib/site'
 import backtest from '../src/content/xauusd-backtest.json'
-import { localRefs, renderPage } from './build-rebuild'
+import { buildRebuild, localRefs, renderPage } from './build-rebuild'
 import onebar from '../src/content/studies/onebar-gold-ea.json'
 import { groupDigits } from '../src/components/work/backtest-format'
 import { HELD_OUT_LAST, withReport as withOnebar } from './onebar-report'
@@ -105,6 +113,23 @@ describe('localRefs', () => {
     expect(localRefs('css/a.css', 'src: url(../fonts/d.woff2)')).toEqual([
       'fonts/d.woff2',
     ])
+  })
+
+  it('skips data: and # references but still reports a missing file', () => {
+    const css =
+      'a{background:url("data:image/svg+xml,%3Csvg filter=\'url(%23n)\'%3E")}b{fill:url(#grad)}c{background:url(img/gone.png)}'
+    expect(localRefs('css/a.css', css)).toEqual(['css/img/gone.png'])
+  })
+
+  it('fails the build for a missing file next to a data: url', () => {
+    const root = mkdtempSync(join(tmpdir(), 'rebuild-'))
+    for (const dir of ['assets', 'css', 'fonts', 'js', 'vendor'])
+      mkdirSync(join(root, 'prototype', dir), { recursive: true })
+    writeFileSync(
+      join(root, 'prototype/css/a.css'),
+      'a{background:url("data:image/svg+xml,%3Csvg filter=\'url(%23n)\'%3E")}b{background:url(gone.png)}',
+    )
+    expect(() => buildRebuild(root)).toThrow(/missing "css\/gone.png"/)
   })
 })
 
@@ -475,5 +500,67 @@ describe('the OneBarGold page', () => {
     ]) {
       expect(drawing).not.toMatch(/USD|\$|\d{4}-\d\d/)
     }
+  })
+})
+
+describe('the QQQ page', () => {
+  const html = readFileSync(
+    join(prototype, 'qqq-opening-range-breakout.html'),
+    'utf8',
+  )
+  const card = projects.find((p) => p.slug === 'qqq-opening-range-breakout')!
+
+  it('names the card text and the price-only note beside QQQ', () => {
+    expect(html).toContain(card.tagline)
+    expect(html).toContain(card.role)
+    expect(html).toContain(card.stack.join(', '))
+    expect(html).toContain('price only, without dividends or costs</span>')
+  })
+
+  it('has no link to the private repo', () => {
+    expect(html).not.toMatch(/github\.com/)
+  })
+
+  it('is wired, with its own head and the caveat', () => {
+    expect(rebuiltPages['qqq-opening-range-breakout.html']).toBe(
+      '/work/qqq-opening-range-breakout',
+    )
+    expect(render('qqq-opening-range-breakout.html')).toMatch(
+      /<link rel="canonical" href="[^"]+\/work\/qqq-opening-range-breakout" \/>/,
+    )
+    expect(html).toContain('Backtests are not a promise of future results.')
+  })
+
+  it('has a card picture of the new scene 5, and the same words for it in the page and the card', async () => {
+    const sharp = (await import('sharp')).default
+    const index = readFileSync(join(prototype, 'index.html'), 'utf8')
+    const alt = card.media[0].alt
+    expect(index).toContain(`alt="${alt}"`)
+    expect(alt).toMatch(/holding QQQ made more/i)
+    expect(alt).not.toMatch(/\d/)
+    const big = readFileSync(
+      join(prototype, 'assets/qqq-opening-range-breakout.webp'),
+    )
+    expect(
+      readFileSync(
+        join(
+          process.cwd(),
+          'public/work/qqq-opening-range-breakout/results.webp',
+        ),
+      ).equals(big),
+    ).toBe(true)
+    const phone = readFileSync(
+      join(prototype, 'assets/qqq-opening-range-breakout-phone.webp'),
+    )
+    const size = async (b: Buffer) => {
+      const m = await sharp(b).metadata()
+      return [m.width, m.height]
+    }
+    expect(await size(big)).toEqual([1600, 900])
+    expect(await size(phone)).toEqual([700, 525])
+    expect(big.length).toBeGreaterThan(25_000)
+    expect(big.length).toBeLessThan(110_000)
+    expect(phone.length).toBeGreaterThan(10_000)
+    expect(phone.length).toBeLessThan(45_000)
   })
 })

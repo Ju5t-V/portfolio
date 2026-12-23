@@ -8,6 +8,7 @@ export const rebuiltPages = {
   'xauusd-breakout-systems.html': '/work/xauusd-breakout-systems',
   'onebar-gold-ea.html': '/work/onebar-gold-ea',
   'ag03mk2-deck-toggle.html': '/work/ag03mk2-deck-toggle',
+  'qqq-opening-range-breakout.html': '/work/qqq-opening-range-breakout',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

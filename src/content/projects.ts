@@ -165,7 +165,7 @@ const raw: Project[] = [
     problem:
       'Does an opening range breakout on QQQ hold up on data it was not tuned on?',
     built: [
-      'A minute-bar backtester with one trade per day, flat by the close',
+      'A minute-bar backtester with one trade per day at most, none held overnight',
       'A parameter sweep with a held-out test period',
       'A live runner for an Alpaca paper account with a pattern day trader guard',
     ],
@@ -175,7 +175,7 @@ const raw: Project[] = [
       {
         type: 'image',
         src: '/work/qqq-opening-range-breakout/results.webp',
-        alt: 'Held-out results of the QQQ opening range breakout: return, Sharpe ratio, maximum drawdown, profit factor and trades, above the tuning-against-held-out table.',
+        alt: 'The strategy beside holding QQQ in both periods: holding QQQ made more, and the strategy fell far less, shown as return bars up and drawdown bars down, with a note that backtests are not a promise of future results.',
       },
     ],
     featured: true,

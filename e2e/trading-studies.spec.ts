@@ -1,18 +1,12 @@
 import { expect, test } from '@playwright/test'
 import crypto from '../src/content/studies/crypto-momentum.json'
 import fib from '../src/content/studies/fibonacci-bos-indicator.json'
-import qqq from '../src/content/studies/qqq-opening-range-breakout.json'
 
 const studies = [
   {
     slug: 'crypto-momentum',
     data: crypto,
     diagram: 'Cross-sectional momentum rebalance',
-  },
-  {
-    slug: 'qqq-opening-range-breakout',
-    data: qqq,
-    diagram: 'QQQ opening range breakout trading day',
   },
   {
     slug: 'fibonacci-bos-indicator',
@@ -40,11 +34,7 @@ for (const { slug, data, diagram } of studies) {
   })
 }
 
-for (const slug of [
-  'crypto-momentum',
-  'qqq-opening-range-breakout',
-  'fibonacci-bos-indicator',
-]) {
+for (const slug of ['crypto-momentum', 'fibonacci-bos-indicator']) {
   test(`${slug} hero is its results still`, async ({ page }) => {
     await page.goto(`/work/${slug}`)
     await expect(page.locator('.work-media img')).toHaveAttribute(

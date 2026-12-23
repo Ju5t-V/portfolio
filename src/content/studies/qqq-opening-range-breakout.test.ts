@@ -20,6 +20,7 @@ const files = {
   sweep: source('sweep.csv'),
   trades: source('trades.csv'),
   config: source('config.yaml'),
+  benchmark: source('benchmark.csv'),
 }
 const mdx = readFileSync(
   join(__dirname, '..', 'work', 'qqq-opening-range-breakout.mdx'),
@@ -44,6 +45,17 @@ describe('qqq opening range breakout study', () => {
       expect(typedFigures(text, values)).toEqual([])
       expect(text).not.toMatch(numberedClaim)
     }
+  })
+
+  it('shows the return of simply holding QQQ beside its own', () => {
+    const table = results.tables.find((t) => /holding QQQ/.test(t.caption))!
+    expect(table.rows.map((r) => r[1])).toEqual([
+      'This strategy',
+      'Holding QQQ',
+      'This strategy',
+      'Holding QQQ',
+    ])
+    expect(mdx).toContain('holding QQQ made more')
   })
 
   it('by-year rows add up to the trade file', () => {

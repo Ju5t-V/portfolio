@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QQQ opening range breakout — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/qqq.css" />
+    <link rel="stylesheet" href="css/qqq-court.css" />
+    <link rel="stylesheet" href="css/qqq-results.css" />
+    <link rel="stylesheet" href="css/qqq-motion.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/qqq.js"></script>
+  </head>
+  <body class="st st--qqq">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>Work 07 / 10</span>
+    </header>
+
+    <main>
+      <section class="open" id="s1" data-scene="open" aria-labelledby="hero-title">
+        <p class="line"><span>01 / The open</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="open__court">
+          <div class="open__box">
+            <h1 class="hero__title" id="hero-title">QQQ opening range breakout</h1>
+            <i class="edge edge--t" aria-hidden="true"></i><i class="edge edge--r" aria-hidden="true"></i><i class="edge edge--b" aria-hidden="true"></i><i class="edge edge--l" aria-hidden="true"></i>
+          </div>
+          <div class="fork" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+              <path d="M0 50L7 44L14 55L22 49L33 26L41 34L53 4L61 13L74 -20L82 -11L104 -46" />
+              <path d="M22 49L33 74L41 66L53 96L61 87L74 120L82 111L104 146" />
+            </svg>
+            <span class="fork__n fork__n--up">Above: buy</span>
+            <span class="fork__n fork__n--dn">Below: short</span>
+          </div>
+        </div>
+        <div class="open__foot">
+          <p class="hero__tag">An opening range breakout on QQQ, tuned on one period and judged on a held-out one.</p>
+          <dl class="facts">
+            <div><dt>Status</dt><dd>Experiment</dd></div>
+            <div><dt>Period</dt><dd>2026</dd></div>
+            <div><dt>Role</dt><dd>Solo project</dd></div>
+            <div><dt>Stack</dt><dd>Python, pandas, Alpaca API</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="range" id="s2" data-scene="range" aria-labelledby="range-title">
+        <p class="line"><span>02 / The range</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="wrap range__grid">
+          <div class="range__text">
+            <h2 class="title" id="range-title">30 minutes build the range</h2>
+            <p class="lead">Does an opening range breakout on QQQ hold up outside the years it was tuned on?</p>
+            <p>The idea comes from Zarattini and Aziz, “Can Day Trading Really Be Profitable?”. I wanted to test it myself, with my own costs, and keep the part of the data I tuned on apart from the part I judged it on.</p>
+          </div>
+          <figure class="rangefig" data-range>
+            <span class="rangefig__n">Range high</span>
+            <div class="rangefig__plot" role="img" aria-label="Illustration: price bars over the first 30 minutes. Each new high or low pushes the box outward, and it never shrinks.">
+<!--range-->
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-env="444:548.2,374.5:548.2,363.6:548.2,363.6:548.2,363.6:590.9,363.6:682.5,363.6:725.9,363.6:725.9,363.6:730,363.6:730,363.6:730,223.6:730,181.8:730,181.8:730,181.8:730,181.8:730,181.8:730,181.8:799.3,181.8:940.6,181.8:943.6,181.8:1000,181.8:1000,181.8:1000,181.8:1000,181.8:1000,181.8:1000,0:1000,0:1000,0:1000,0:1000">
+<rect class="q-fill" data-grow x="0" y="0" width="1000" height="1000"/>
+<path class="q-stair" data-stair d="M0 444V444H33.3V374.5H66.7V363.6H100V363.6H133.3V363.6H166.7V363.6H200V363.6H233.3V363.6H266.7V363.6H300V363.6H333.3V363.6H366.7V223.6H400V181.8H433.3V181.8H466.7V181.8H500V181.8H533.3V181.8H566.7V181.8H600V181.8H633.3V181.8H666.7V181.8H700V181.8H733.3V181.8H766.7V181.8H800V181.8H833.3V181.8H866.7V0H900V0H933.3V0H966.7V0H1000"/><path class="q-stair" data-stair d="M0 548.2V548.2H33.3V548.2H66.7V548.2H100V548.2H133.3V590.9H166.7V682.5H200V725.9H233.3V725.9H266.7V730H300V730H333.3V730H366.7V730H400V730H433.3V730H466.7V730H500V730H533.3V730H566.7V799.3H600V940.6H633.3V943.6H666.7V1000H700V1000H733.3V1000H766.7V1000H800V1000H833.3V1000H866.7V1000H900V1000H933.3V1000H966.7V1000H1000"/>
+<path class="q-bar" data-bar d="M16.7 444V548.2"/>
+<path class="q-bar" data-bar d="M50 374.5V444"/>
+<path class="q-bar" data-bar d="M83.4 363.6V403.3"/>
+<path class="q-bar" data-bar d="M116.7 403.3V496.8"/>
+<path class="q-bar" data-bar d="M150 482.3V590.9"/>
+<path class="q-bar" data-bar d="M183.4 590.9V682.5"/>
+<path class="q-bar" data-bar d="M216.7 682.5V725.9"/>
+<path class="q-bar" data-bar d="M250 704.5V724.9"/>
+<path class="q-bar" data-bar d="M283.4 607.5V730"/>
+<path class="q-bar" data-bar d="M316.7 500V607.5"/>
+<path class="q-bar" data-bar d="M350 382.1V500"/>
+<path class="q-bar" data-bar d="M383.4 223.6V382.1"/>
+<path class="q-bar" data-bar d="M416.7 181.8V223.6"/>
+<path class="q-bar" data-bar d="M450 211.6V263.6"/>
+<path class="q-bar" data-bar d="M483.4 254.5V295.5"/>
+<path class="q-bar" data-bar d="M516.7 295.5V475.4"/>
+<path class="q-bar" data-bar d="M550 475.4V615.6"/>
+<path class="q-bar" data-bar d="M583.4 615.6V799.3"/>
+<path class="q-bar" data-bar d="M616.7 799.3V940.6"/>
+<path class="q-bar" data-bar d="M650 921.4V943.6"/>
+<path class="q-bar" data-bar d="M683.4 921.4V1000"/>
+<path class="q-bar" data-bar d="M716.7 886.8V934.8"/>
+<path class="q-bar" data-bar d="M750 777.4V886.8"/>
+<path class="q-bar" data-bar d="M783.4 588.8V777.4"/>
+<path class="q-bar" data-bar d="M816.7 390V588.8"/>
+<path class="q-bar" data-bar d="M850 197.5V390"/>
+<path class="q-bar" data-bar d="M883.4 0V197.5"/>
+<path class="q-bar" data-bar d="M916.7 15.1V124.5"/>
+<path class="q-bar" data-bar d="M950 102.7V136.8"/>
+<path class="q-bar" data-bar d="M983.4 135.3V227.3"/>
+<rect class="q-box" data-grow x="0" y="0" width="1000" height="1000"/>
+</svg>
+<!--/range-->
+            </div>
+            <span class="rangefig__n">Range low</span>
+            <figcaption class="axis"><span>The open</span><span>Illustration, no prices</span><span>30 minutes</span></figcaption>
+          </figure>
+        </div>
+        <div class="wrap built">
+          <h2 class="title title--s" id="built-title">What I built</h2>
+          <ul class="built__list">
+            <li>A Python backtester over minute bars of QQQ, with one trade per day at most and no trade held overnight</li>
+            <li>A parameter sweep over opening range length, stop type, profit target and direction</li>
+            <li>A live runner for an Alpaca paper account, sharing the range, stop, target and sizing code with the backtester. It finds the breakout its own way, from the live price</li>
+            <li>A guard for the US pattern day trader rule, which skips the day trade when the account is small and the day trades are used up</li>
+            <li>A dashboard for the live runner</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="break" id="s3" data-scene="break" aria-labelledby="break-title">
+        <p class="line"><span>03 / The break</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="wrap break__intro">
+          <h2 class="title" id="break-title">Which side does price leave by?</h2>
+          <dl class="rules">
+            <div><dt>Price above range high</dt><dd>Buy</dd></div>
+            <div><dt>Price below range low</dt><dd>Short</dd></div>
+            <div><dt>Stop</dt><dd>The other side of the range</dd></div>
+            <div><dt>15:55 ET</dt><dd>Flatten everything</dd></div>
+          </dl>
+        </div>
+        <div class="hold" data-hold="day">
+          <div class="stage stage--day">
+            <div class="picks" role="group" aria-label="Pick a drawn day" hidden>
+              <button type="button" data-pick="up" aria-pressed="true">Break up</button>
+              <button type="button" data-pick="down" aria-pressed="false">Break down</button>
+              <button type="button" data-pick="none" aria-pressed="false">No break</button>
+            </div>
+<!--days-->
+<figure class="day" data-day="up" data-side="buy" data-fill="330" data-exit="950">
+<figcaption class="day__cap"><b class="day__name">Break up</b><span class="day__say" data-say>Bought above the range, out at 15:55 ET</span></figcaption>
+<div class="court" role="img" aria-label="Illustration of a break up. Price leaves the range at the top: buy. The stop is at the range low and is not reached. Out at 15:55 ET.">
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="q-trade" data-trade x="330" y="0" width="620" height="610"/>
+<rect class="q-fill" data-box x="0" y="390" width="240" height="220"/>
+<path class="q-edge" data-edge d="M240 390H1000M240 610H1000"/>
+<path class="q-entry" data-entry d="M330 390H950"/>
+<path class="q-out" d="M950 0V1000"/>
+<rect class="q-box" data-box x="0" y="390" width="240" height="220"/>
+<path class="q-price" data-price d="M0 505L5 510.6L10 472.4L15 480.7L20 470L25 480.9L30 499.3L35 496.1L40 520L45 527.6L50 548.5L55 549.7L60 545L65 550.6L70 533.2L75 509.3L80 500L85 480.3L90 469.9L95 441.5L100 430L105 438.2L110 448L115 446L120 455L125 475.5L130 507.3L135 516.8L140 560L145 567.3L150 596.5L155 597.6L160 592.7L165 610L170 586.1L175 585.1L180 585.1L185 555L190 526.5L195 509.1L200 475.8L205 459.8L210 415.9L215 390L220 406.6L225 420.1L230 412.6L235 430.5L240 440L245 438.3L250 456.1L255 461.2L260 496.3L265 499L270 505.3L275 520L280 503.1L285 478.6L290 465.5L295 444.9L300 440L305 417.5L310 433.9L315 398.6L320 396L325 396L330 390L335 376.7L340 377.2L345 370.7L350 367.5L355 367.8L360 351.9L365 342.5L370 343.5L375 352.7L380 345L385 359.1L390 349.3L395 352L400 383L405 380.2L410 376L415 389.9L420 405L425 395.3L430 393.5L435 383.7L440 381.1L445 392.1L450 382.7L455 354.3L460 362L465 363.6L470 350L475 356.4L480 360.3L485 331.5L490 326.3L495 338.9L500 329.1L505 349.7L510 318.5L515 319.3L520 328.5L525 339.8L530 319L535 324.6L540 320L545 329.3L550 298.4L555 307.3L560 281.3L565 274.9L570 285L575 277.7L580 272.2L585 281.7L590 258.3L595 272.7L600 250L605 262.4L610 273.1L615 247.1L620 247L625 275.4L630 264.4L635 264.6L640 292.8L645 273.7L650 285L655 290L660 282.9L665 251.5L670 264.5L675 267.2L680 238.6L685 255.5L690 250.3L695 223.2L700 225.8L705 231.5L710 225.6L715 223.2L720 205L725 214.6L730 220.3L735 225.6L740 216.4L745 214.4L750 230.8L755 202.6L760 206.8L765 230.1L770 225L775 232.4L780 228.4L785 208L790 192.8L795 189.6L800 203.3L805 185.1L810 163.1L815 172.1L820 154.7L825 158.1L830 161.4L835 156.2L840 142L845 141.8L850 130L855 141.3L860 149.8L865 151.5L870 144.9L875 153.3L880 141.7L885 152.5L890 160L895 149.3L900 165.3L905 142.6L910 145.2L915 144.1L920 110.5L925 107.9L930 130.5L935 118.8L940 104.3L945 88.1L950 95"/>
+<path class="q-mark" data-mark="fill" d="M330 390h.01"/><path class="q-mark" data-mark="exit" d="M950 95h.01"/>
+<path class="q-now" data-now d="M950 95h.01"/>
+</svg>
+<span class="q-n q-n--high" data-name="range">Range high</span><span class="q-n q-n--low" data-name="range">Range low</span>
+<span class="q-word q-word--buy" data-name="word" style="left:33%">Buy</span><span class="q-n q-n--stop q-n--stop-buy" data-name="stop" style="left:33%">Stop</span>
+</div>
+<p class="axis" aria-hidden="true"><span>30 minutes</span><span>Illustration, no prices</span><span data-out>15:55 ET</span></p>
+</figure>
+<figure class="day" data-day="down" data-side="short" data-fill="400" data-exit="815">
+<figcaption class="day__cap"><b class="day__name">Break down</b><span class="day__say" data-say>Shorted below the range, stopped at the other side</span></figcaption>
+<div class="court" role="img" aria-label="Illustration of a break down. Price leaves the range at the bottom: short. Then it turns, crosses the whole range and hits the stop at the range high.">
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="q-trade" data-trade x="400" y="390" width="415" height="610"/>
+<rect class="q-fill" data-box x="0" y="390" width="240" height="220"/>
+<path class="q-edge" data-edge d="M240 390H1000M240 610H1000"/>
+<path class="q-entry" data-entry d="M400 610H815"/>
+<path class="q-out" d="M950 0V1000"/>
+<rect class="q-box" data-box x="0" y="390" width="240" height="220"/>
+<path class="q-price" data-price d="M0 505L5 510.6L10 472.4L15 480.7L20 470L25 480.9L30 499.3L35 496.1L40 520L45 527.6L50 548.5L55 549.7L60 545L65 550.6L70 533.2L75 509.3L80 500L85 480.3L90 469.9L95 441.5L100 430L105 438.2L110 448L115 446L120 455L125 475.5L130 507.3L135 516.8L140 560L145 567.3L150 596.5L155 597.6L160 592.7L165 610L170 586.1L175 585.1L180 585.1L185 555L190 526.5L195 509.1L200 475.8L205 459.8L210 415.9L215 390L220 406.6L225 420.1L230 412.6L235 430.5L240 440L245 432.9L250 445.3L255 444.9L260 474.6L265 471.8L270 472.8L275 494.7L280 487.1L285 484.6L290 500L295 500.6L300 512.1L305 520.8L310 557.2L315 541.9L320 570L325 547.3L330 556.7L335 536.2L340 532.9L345 522.5L350 520L355 529.3L360 526.9L365 531L370 545.5L375 568.2L380 562.2L385 589.6L390 581.3L395 585.5L400 610L405 614.7L410 610L415 623.4L420 624.2L425 640.8L430 651.5L435 654.2L440 664.1L445 687.6L450 680L455 663.8L460 673L465 676.1L470 673.6L475 668.5L480 670.5L485 640L490 632.9L495 643.7L500 640L505 662.6L510 641.5L515 652.4L520 671.6L525 693L530 682.2L535 697.9L540 710.7L545 726.4L550 709.2L555 731.9L560 735L565 716.1L570 729L575 724.5L580 721.9L585 734.2L590 713.7L595 730.8L600 703.1L605 716.9L610 705L615 699.1L620 703L625 735.4L630 728.4L635 732.6L640 764.8L645 749.7L650 762.7L655 783.2L660 780L665 747.4L670 749.8L675 742L680 702.9L685 709.2L690 693.5L695 655.9L700 650L705 646.5L710 633.4L715 623.9L720 584.4L725 593.3L730 584.2L735 560L740 570.1L745 572.7L750 593.8L755 570.2L760 579.1L765 600L770 579.7L775 571.3L780 552.3L785 516.8L790 486.6L795 468.3L800 466.9L805 433.7L810 396.6L815 390L820 372.4L825 375.1L830 377.7L835 371.7L840 356.8L845 355.9L850 327.1L855 344.2L860 330L865 344.6L870 338.7L875 347.7L880 336.7L885 348.1L890 372.3L895 355.3L900 365L905 359.3L910 362.8L915 362.7L920 330L925 328.3L930 351.8L935 341L940 327.5L945 312.2L950 320"/>
+<path class="q-mark" data-mark="fill" d="M400 610h.01"/><path class="q-mark" data-mark="exit" d="M815 390h.01"/>
+<path class="q-now" data-now d="M950 320h.01"/>
+</svg>
+<span class="q-n q-n--high" data-name="range">Range high</span><span class="q-n q-n--low" data-name="range">Range low</span>
+<span class="q-word q-word--short" data-name="word" style="left:40%">Short</span><span class="q-n q-n--stop q-n--stop-short" data-name="stop" style="left:40%">Stop</span>
+</div>
+<p class="axis" aria-hidden="true"><span>30 minutes</span><span>Illustration, no prices</span><span data-out>15:55 ET</span></p>
+</figure>
+<figure class="day" data-day="none">
+<figcaption class="day__cap"><b class="day__name">No break</b><span class="day__say" data-say>Price never left the range: no trade</span></figcaption>
+<div class="court" role="img" aria-label="Illustration of a day with no break. Price stays inside the range until 15:55 ET, so there is no trade.">
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="q-fill" data-box x="0" y="390" width="240" height="220"/>
+<path class="q-edge" data-edge d="M240 390H1000M240 610H1000"/>
+<path class="q-out" d="M950 0V1000"/>
+<rect class="q-box" data-box x="0" y="390" width="240" height="220"/>
+<path class="q-price" data-price d="M0 505L5 510.6L10 472.4L15 480.7L20 470L25 480.9L30 499.3L35 496.1L40 520L45 527.6L50 548.5L55 549.7L60 545L65 550.6L70 533.2L75 509.3L80 500L85 480.3L90 469.9L95 441.5L100 430L105 438.2L110 448L115 446L120 455L125 475.5L130 507.3L135 516.8L140 560L145 567.3L150 596.5L155 597.6L160 592.7L165 610L170 586.1L175 585.1L180 585.1L185 555L190 526.5L195 509.1L200 475.8L205 459.8L210 415.9L215 390L220 406.6L225 420.1L230 412.6L235 430.5L240 440L245 435.9L250 451.3L255 453.9L260 486.6L265 486.8L270 490.8L275 515.7L280 511.1L285 511.6L290 530L295 524.4L300 529.8L305 532.3L310 562.6L315 541.1L320 549L325 554.1L330 577.3L335 570.7L340 585L345 572.1L350 566.3L355 564L360 545.6L365 533.6L370 532L375 538.6L380 516.6L385 527.8L390 503.4L395 491.6L400 500L405 490.2L410 471L415 469.9L420 456.2L425 458.3L430 454.5L435 442.7L440 438.1L445 447.1L450 425L455 416.6L460 433.5L465 444.3L470 449.6L475 452.3L480 462L485 439.2L490 439.9L495 458.4L500 454.5L505 481L510 470L515 453.1L520 458.9L525 466.9L530 442.7L535 445L540 444.4L545 446.6L550 416.1L555 425.3L560 415L565 406.6L570 430L575 436L580 443.9L585 466.7L590 456.7L595 484.3L600 467.1L605 491.4L610 506.1L615 484.1L620 488L625 520.4L630 520L635 514.7L640 543.9L645 525.9L650 536.1L655 553.6L660 556.8L665 535.7L670 559L675 572L680 553.7L685 580.9L690 575L695 559.7L700 563L705 569.3L710 564.2L715 562.4L720 530.8L725 547.6L730 546.3L735 544.6L740 528.4L745 519.4L750 515L755 501.1L760 505.8L765 529.6L770 525.7L775 540.8L780 545.3L785 533.3L790 526.6L795 531.8L800 540L805 535.6L810 513.5L815 522.3L820 504.8L825 508L830 511.2L835 505.9L840 491.6L845 491.2L850 463L855 480.8L860 479.4L865 471.3L870 455L875 461.7L880 448.5L885 457.8L890 479.8L895 460.6L900 484.2L905 469.1L910 479.3L915 485.8L920 459.9L925 464.9L930 495L935 491L940 484.1L945 475.5L950 490"/>
+<path class="q-now" data-now d="M950 490h.01"/>
+</svg>
+<span class="q-n q-n--high" data-name="range">Range high</span><span class="q-n q-n--low" data-name="range">Range low</span>
+</div>
+<p class="axis" aria-hidden="true"><span>30 minutes</span><span>Illustration, no prices</span><span data-out>15:55 ET</span></p>
+</figure>
+<!--/days-->
+          </div>
+        </div>
+      </section>
+
+      <section class="whole" id="s4" data-scene="whole" aria-labelledby="whole-title">
+        <p class="line"><span>04 / The whole day</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="wrap whole__in">
+          <div class="whole__head">
+            <h2 class="title" id="whole-title">One trading day</h2>
+            <p class="key"><span><i class="sw sw--both"></i>In the backtest</span><span><i class="sw sw--live"></i>Live runner only, not in the figures</span></p>
+          </div>
+          <ol class="day8" data-day8>
+            <li class="is-live"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-ink" d="M8 50H60M44 32L62 50L44 68" /><path class="p-chalk" d="M82 18V82" /></svg><p>Sell yesterday’s overnight position</p><small>Live runner only</small></li>
+            <li class="is-live"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M50 12V88M68 12V88M86 12V88" /><path class="p-ink" d="M4 50H36M26 38L38 50L26 62" /></svg><p>PDT guard: skip if no day trades left</p><small>Live runner only</small></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M4 30H96V70H4Z" /><path class="p-ink" d="M8 54L22 40L36 62L52 34L68 66L82 46L96 52" /></svg><p>Build the range from 30 minutes</p></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M0 30H100M0 70H100" /><path class="p-ink" d="M0 52L18 60L36 44L50 50L66 24L78 32L96 6" /></svg><p>Price above range high: buy</p></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M0 30H100M0 70H100" /><path class="p-ink" d="M0 48L18 40L36 56L50 50L66 76L78 68L96 94" /></svg><p>Price below range low: short</p></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M0 30H100M0 70H100" /><path class="p-ink" d="M0 18L16 26L32 12L48 40L60 34L76 70" /><path class="p-ink p-x" d="M76 70h.01" /></svg><p>Stop at the other side of the range</p></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M0 30H100M0 70H100M72 0V100" /><path class="p-ink" d="M0 26L20 12L38 22L56 8L72 14" /><path class="p-ink p-x" d="M72 14h.01" /></svg><p>Flatten everything at 15:55 ET</p></li>
+            <li class="is-live"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="p-chalk" d="M18 18V82" /><path class="p-ink" d="M34 50H90M74 32L92 50L74 68" /></svg><p>Buy QQQ to hold overnight</p><small>Live runner only</small></li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="figs">
+        <section class="against" id="s5" data-scene="against" aria-labelledby="against-title">
+          <p class="line"><span>05 / Against doing nothing</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+          <h2 class="sr-only" id="against-title">The strategy beside simply holding QQQ</h2>
+          <div class="hold" data-hold="split">
+            <div class="stage stage--split">
+              <div class="verdicts">
+                <p class="verdicts__ask" aria-hidden="true">The strategy beside simply holding QQQ</p>
+                <p data-verdict="up">Holding QQQ made more.</p>
+                <p data-verdict="dn">The strategy fell far less.</p>
+              </div>
+<!--split-->
+<div class="split" style="--up:91.02;--down:35.63">
+<div class="half half--train" role="group" aria-label="Train 2020 to 2023"><p class="half__n"><b>Tuned on</b><span>2020 to 2023</span></p><div class="pairs"><div class="pair pair--strat"><div class="pair__plot"><div class="col col--up" data-col="73.82" style="--v:73.82"><i></i><b>+73.82%</b></div><div class="col col--dn" data-col="-13.83" style="--v:13.83"><i></i><b>−13.83%</b></div></div><p class="pair__n">This strategy</p></div><div class="pair pair--hold"><div class="pair__plot"><div class="col col--up" data-col="91.02" style="--v:91.02"><i></i><b>+91.02%</b></div><div class="col col--dn" data-col="-35.63" style="--v:35.63"><i></i><b>−35.63%</b></div></div><p class="pair__n">Holding QQQ</p></div></div></div>
+<div class="half half--test" role="group" aria-label="Test 2024 to mid 2026"><p class="half__n"><b>Judged on</b><span>2024 to mid 2026</span></p><div class="pairs"><div class="pair pair--strat"><div class="pair__plot"><div class="col col--up" data-col="37.79" style="--v:37.79"><i></i><b>+37.79%</b></div><div class="col col--dn" data-col="-9.5" style="--v:9.5"><i></i><b>−9.50%</b></div></div><p class="pair__n">This strategy</p></div><div class="pair pair--hold"><div class="pair__plot"><div class="col col--up" data-col="78.68" style="--v:78.68"><i></i><b>+78.68%</b></div><div class="col col--dn" data-col="-22.86" style="--v:22.86"><i></i><b>−22.86%</b></div></div><p class="pair__n">Holding QQQ</p></div></div></div>
+</div>
+<!--/split-->
+              <p class="key"><span><i class="sw sw--strat"></i>This strategy</span><span><i class="sw sw--hold"></i>Holding QQQ, price only, without dividends or costs</span><span>Up: return. Down: max drawdown. One scale.</span></p>
+            </div>
+          </div>
+          <div class="wrap notes">
+            <div class="notes__copy">
+              <p class="lead">In both periods, simply holding QQQ made more. The strategy fell far less on the way: its worst drawdown was less than half of QQQ’s.</p>
+              <p>On the test period the two paid about the same for the risk taken.</p>
+              <p>I tuned on the first part of the data and judged on the rest. The sweep is wide, so the best config on the first part is partly luck, and the held-out part is the number to look at.</p>
+<!--run-->
+<p class="run">QQQ minute bars, trades from 2020-01-02 to 2026-07-01, one config of 36 in the sweep: 30-minute opening range, range stop, no profit target, both directions. Tuned on 2020 to 2023 and checked on 2024 to mid 2026. A rerun matches every trade with 1% risk per trade, positions of at most 100% of equity, $0.01 a share slippage and no commission.</p>
+<!--/run-->
+            </div>
+            <div class="notes__tables">
+<!--against-->
+<div class="scroll" tabindex="0" role="region" aria-label="Against simply holding QQQ, price only, without dividends or costs">
+<table><caption>Against simply holding QQQ, price only, without dividends or costs</caption>
+<thead><tr><th scope="col">Period</th><th scope="col">What</th><th scope="col">Return</th><th scope="col">Sharpe</th><th scope="col">Max drawdown</th></tr></thead>
+<tbody><tr><th scope="row">Train 2020 to 2023</th><td>This strategy</td><td>73.82%</td><td>1.16</td><td>−13.83%</td></tr>
+<tr class="is-hold"><th scope="row">Train 2020 to 2023</th><td>Holding QQQ</td><td>91.02%</td><td>0.73</td><td>−35.63%</td></tr>
+<tr><th scope="row">Test 2024 to mid 2026</th><td>This strategy</td><td>37.79%</td><td>1.27</td><td>−9.50%</td></tr>
+<tr class="is-hold"><th scope="row">Test 2024 to mid 2026</th><td>Holding QQQ</td><td>78.68%</td><td>1.22</td><td>−22.86%</td></tr></tbody></table></div>
+<!--/against-->
+<!--periods-->
+<div class="scroll" tabindex="0" role="region" aria-label="Tuning period against held-out period">
+<table><caption>Tuning period against held-out period</caption>
+<thead><tr><th scope="col">Period</th><th scope="col">Profit factor</th><th scope="col">Trades</th></tr></thead>
+<tbody><tr><th scope="row">Train 2020 to 2023</th><td>1.20</td><td>1,001</td></tr>
+<tr><th scope="row">Test 2024 to mid 2026</th><td>1.21</td><td>624</td></tr></tbody></table></div>
+<!--/periods-->
+            </div>
+          </div>
+        </section>
+
+        <section class="yearly" id="s6" data-scene="yearly" aria-labelledby="yearly-title">
+          <p class="line"><span>06 / Year by year</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+          <div class="wrap yearly__grid">
+            <div class="yearly__head">
+              <h2 class="title" id="yearly-title">Year by year</h2>
+              <p>The returns depend on the sizing, so the by-year table uses only R multiples and win rates, which do not.</p>
+            </div>
+            <figure class="yearfig" data-years>
+              <p class="yearfig__n"><b>Tuned on</b><b>Judged on</b></p>
+<!--years-->
+<ol class="years" style="--top:46.6">
+<li><b>2.2</b><i style="--v:2.2"></i><span>2020</span></li>
+<li><b>28.0</b><i style="--v:28"></i><span>2021</span></li>
+<li><b>29.5</b><i style="--v:29.5"></i><span>2022</span></li>
+<li><b>23.2</b><i style="--v:23.2"></i><span>2023</span></li>
+<li class="is-cut"><b>46.6</b><i style="--v:46.6"></i><span>2024</span></li>
+<li><b>26.5</b><i style="--v:26.5"></i><span>2025</span></li>
+<li><b>5.1</b><i style="--v:5.1"></i><span>2026</span></li>
+</ol>
+<!--/years-->
+              <figcaption>Sum of R, 2020 to mid 2026</figcaption>
+            </figure>
+            <div class="yearly__table">
+<!--yearly-->
+<div class="scroll" tabindex="0" role="region" aria-label="By year, from the trade list">
+<table><caption>By year, from the trade list</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Profit factor in R</th><th scope="col">Sum of R</th></tr></thead>
+<tbody><tr><th scope="row">2020</th><td>253</td><td>44.7%</td><td>1.02</td><td>2.2</td></tr>
+<tr><th scope="row">2021</th><td>250</td><td>50.8%</td><td>1.28</td><td>28.0</td></tr>
+<tr><th scope="row">2022</th><td>250</td><td>48.8%</td><td>1.27</td><td>29.5</td></tr>
+<tr><th scope="row">2023</th><td>248</td><td>45.6%</td><td>1.21</td><td>23.2</td></tr>
+<tr><th scope="row">2024</th><td>252</td><td>47.2%</td><td>1.42</td><td>46.6</td></tr>
+<tr><th scope="row">2025</th><td>250</td><td>50.0%</td><td>1.26</td><td>26.5</td></tr>
+<tr><th scope="row">2026</th><td>122</td><td>51.6%</td><td>1.11</td><td>5.1</td></tr></tbody></table></div>
+<!--/yearly-->
+            </div>
+          </div>
+        </section>
+        <p class="caveat">Backtests are not a promise of future results.</p>
+      </div>
+
+      <section class="limitsec" id="s7" data-scene="exit" aria-labelledby="limits-title">
+        <p class="line"><span>07 / Limits</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="limits-title">Limits</h2>
+          <ul class="bounds">
+            <li>The files did not record the costs or the risk per trade of this run, and the saved config is a later one. I found the settings by rerunning the backtest until every trade matched.</li>
+            <li>The sweep scored both periods side by side, so I cannot prove that the later one had no influence on the choice.</li>
+            <li>On half days the backtest closed its trades after the early close, using after-hours prices. A rerun without those bars gave a slightly better test result and a slightly worse training one.</li>
+            <li>The result depends on low costs. A rerun with more slippage lowered it clearly.</li>
+            <li>The backtest simulates the day trades only. The overnight hold is part of the live runner and is not in these figures.</li>
+            <li>The pattern day trader rule limits day trades on a small account. The guard is in the live runner, not in the backtest.</li>
+            <li>The strategy was built for an Alpaca paper account, and the README says to paper trade for months before any real money. This page makes no claim about live fills.</li>
+            <li>The source repo is private, so this page has no link to it.</li>
+          </ul>
+          <p class="last">Backtests are not a promise of future results.</p>
+        </div>
+        <div class="leave">
+          <div class="exit__prompt">
+            <h2 class="sr-only" id="exit-title">Exit</h2>
+            <p aria-hidden="true">close<span class="cursor"></span></p>
+          </div>
+          <ul class="menu">
+            <li>
+              <a class="menu__row" href="index.html#work">
+                <span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__row menu__row--next" href="/work/fibonacci-bos-indicator">
+                <span class="menu__t"><small class="label">Next · 08</small>Fibonacci BOS Fast</span>
+                <img src="assets/fibonacci-bos-indicator.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+                <span class="menu__a" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

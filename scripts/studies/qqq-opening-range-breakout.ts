@@ -2,7 +2,12 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import type { StudyResults } from '../../src/content/schema'
 
 type Row = Record<string, string>
-type Sources = { sweep: string; trades: string; config: string }
+type Sources = {
+  sweep: string
+  trades: string
+  config: string
+  benchmark: string
+}
 
 const n = (v: string | number, d: number) =>
   Number(v).toLocaleString('en-US', {
@@ -49,7 +54,12 @@ export function byYear(trades: Row[]) {
   })
 }
 
-export function parse({ sweep, trades, config }: Sources): StudyResults {
+export function parse({
+  sweep,
+  trades,
+  config,
+  benchmark,
+}: Sources): StudyResults {
   const want = {
     or_min: configValue(config, 'opening_range_minutes'),
     stop: configValue(config, 'stop_type'),
@@ -69,6 +79,12 @@ export function parse({ sweep, trades, config }: Sources): StudyResults {
     n(row[`${p}_pf`], 2),
     n(row[`${p}_trades`], 0),
   ]
+  const holding = (p: 'train' | 'test') => {
+    const held = parseCsv(benchmark).find((r) => r.period === p)
+    if (!held) throw new Error(`benchmark.csv has no ${p} row`)
+    return [pct(held['ret%']), n(held.sharpe, 2), pct(held['dd%'])]
+  }
+  const strategy = (p: 'train' | 'test') => period(p).slice(0, 3)
   const start = tradeRows[0].date
   const end = tradeRows.at(-1)!.date
   const target =
@@ -76,7 +92,7 @@ export function parse({ sweep, trades, config }: Sources): StudyResults {
   const sides = row.direction === 'both' ? 'both directions' : 'long only'
   return {
     label: 'QQQ opening range breakout results',
-    run: `QQQ minute bars, trades from ${start} to ${end}, one config of ${sweepRows.length} in the sweep: ${row.or_min}-minute opening range, ${row.stop} stop, ${target}, ${sides}. Tuned on 2020 to 2023 and checked on 2024 to mid 2026. The costs and risk per trade of this run were not recorded with its results.`,
+    run: `QQQ minute bars, trades from ${start} to ${end}, one config of ${sweepRows.length} in the sweep: ${row.or_min}-minute opening range, ${row.stop} stop, ${target}, ${sides}. Tuned on 2020 to 2023 and checked on 2024 to mid 2026. A rerun matches every trade with 1% risk per trade, positions of at most 100% of equity, $0.01 a share slippage and no commission.`,
     tiles: [
       { label: 'Test return', value: pct(row['test_ret%']) },
       { label: 'Test Sharpe', value: n(row.test_sharpe, 2) },
@@ -98,6 +114,17 @@ export function parse({ sweep, trades, config }: Sources): StudyResults {
         rows: [
           ['Train 2020 to 2023', ...period('train')],
           ['Test 2024 to mid 2026', ...period('test')],
+        ],
+      },
+      {
+        caption:
+          'Against simply holding QQQ, price only, without dividends or costs',
+        columns: ['Period', 'What', 'Return', 'Sharpe', 'Max drawdown'],
+        rows: [
+          ['Train 2020 to 2023', 'This strategy', ...strategy('train')],
+          ['Train 2020 to 2023', 'Holding QQQ', ...holding('train')],
+          ['Test 2024 to mid 2026', 'This strategy', ...strategy('test')],
+          ['Test 2024 to mid 2026', 'Holding QQQ', ...holding('test')],
         ],
       },
       {
@@ -134,6 +161,7 @@ if (process.argv[1]?.endsWith('qqq-opening-range-breakout.ts')) {
     sweep: read('sweep.csv'),
     trades: read('trades.csv'),
     config: read('config.yaml'),
+    benchmark: read('benchmark.csv'),
   })
   writeFileSync(output, `${JSON.stringify(data, null, 2)}\n`)
   console.log(

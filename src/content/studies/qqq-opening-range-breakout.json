@@ -1,6 +1,6 @@
 {
   "label": "QQQ opening range breakout results",
-  "run": "QQQ minute bars, trades from 2020-01-02 to 2026-07-01, one config of 36 in the sweep: 30-minute opening range, range stop, no profit target, both directions. Tuned on 2020 to 2023 and checked on 2024 to mid 2026. The costs and risk per trade of this run were not recorded with its results.",
+  "run": "QQQ minute bars, trades from 2020-01-02 to 2026-07-01, one config of 36 in the sweep: 30-minute opening range, range stop, no profit target, both directions. Tuned on 2020 to 2023 and checked on 2024 to mid 2026. A rerun matches every trade with 1% risk per trade, positions of at most 100% of equity, $0.01 a share slippage and no commission.",
   "tiles": [
     {
       "label": "Test return",
@@ -50,6 +50,46 @@
           "-9.50%",
           "1.21",
           "624"
+        ]
+      ]
+    },
+    {
+      "caption": "Against simply holding QQQ, price only, without dividends or costs",
+      "columns": [
+        "Period",
+        "What",
+        "Return",
+        "Sharpe",
+        "Max drawdown"
+      ],
+      "rows": [
+        [
+          "Train 2020 to 2023",
+          "This strategy",
+          "73.82%",
+          "1.16",
+          "-13.83%"
+        ],
+        [
+          "Train 2020 to 2023",
+          "Holding QQQ",
+          "91.02%",
+          "0.73",
+          "-35.63%"
+        ],
+        [
+          "Test 2024 to mid 2026",
+          "This strategy",
+          "37.79%",
+          "1.27",
+          "-9.50%"
+        ],
+        [
+          "Test 2024 to mid 2026",
+          "Holding QQQ",
+          "78.68%",
+          "1.22",
+          "-22.86%"
         ]
       ]
     },

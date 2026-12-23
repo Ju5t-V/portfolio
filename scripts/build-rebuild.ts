@@ -129,9 +129,13 @@ export function renderPage(
 
 export function localRefs(path: string, text: string): string[] {
   const refs = path.endsWith('.css')
-    ? text.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)
+    ? text
+        .replace(/url\(\s*(['"]?)data:[\s\S]*?\1\s*\)/g, '')
+        .matchAll(/url\(['"]?([^'")]+)['"]?\)/g)
     : text.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g)
-  return Array.from(refs, ([, ref]) => posix.join(posix.dirname(path), ref))
+  return Array.from(refs, ([, ref]) => ref)
+    .filter((ref) => !ref.startsWith('#'))
+    .map((ref) => posix.join(posix.dirname(path), ref))
 }
 
 function readAssets(source: string): Map<string, Buffer> {
