@@ -33,7 +33,7 @@ Design language: a pit-wall telemetry screen in a Nothing-inspired style. Monoch
 
 ## 2. Quality gates
 
-Every push to `main` runs CI (`.github/workflows/ci.yml`, Node 24), in this order:
+Every push to `main` runs CI (`.github/workflows/ci.yml`, Node 24). The `checks` job runs these in order:
 
 1. `npm run lint` (ESLint 9, `eslint-config-next`)
 2. Comment ratchet: `python3 tools/comment_ratchet.py check src e2e scripts tools`
@@ -41,8 +41,9 @@ Every push to `main` runs CI (`.github/workflows/ci.yml`, Node 24), in this orde
 4. `npm test`: Vitest. Last local run on 2026-12-20: 23 files, 134 passed, 2 skipped.
 5. `npm run check:links`
 6. `npm run build` (its `prebuild` step runs `check-confirm.ts` and `build-rebuild.ts`)
-7. `npm run test:e2e`: Playwright with axe accessibility checks
-8. `npx lhci autorun`: Lighthouse CI, mobile, 3 runs each on home, about and two case studies. It fails the build below performance 0.95 (0.90 on home), accessibility 1.0, best practices 0.95, SEO 1.0, or LCP above 2 s (3 s on home and Coding Survival).
+7. `npx lhci autorun`: Lighthouse CI, mobile, 3 runs each on home, about and two case studies. It fails the build below performance 0.95 (0.90 on home), accessibility 1.0, best practices 0.95, SEO 1.0, or LCP above 2 s (3 s on home and Coding Survival).
+
+At the same time the `e2e` job runs `npm run test:e2e` (Playwright with axe accessibility checks), split over four machines with `--shard`.
 
 Rules the team works to: a task is done only when it has run for real and the evidence is linked; bugs need a failing reproduction first; V approves frames and wording before any commit or deploy; only `main` is pushed.
 
