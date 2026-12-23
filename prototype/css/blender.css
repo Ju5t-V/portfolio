@@ -229,6 +229,34 @@
   gap: 2rem;
 }
 
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 32rem);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.feature__copy {
+  display: grid;
+  gap: 1rem;
+  align-content: end;
+}
+
+.feature .label b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature .clip {
+    max-width: 20rem;
+  }
+}
+
 .clips {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 18rem));

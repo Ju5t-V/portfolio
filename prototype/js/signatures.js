@@ -95,7 +95,7 @@ const builders = {
   frames(root) {
     const s = svg();
     for (let i = 0; i < 9; i++) el('circle', { cx: 3 + i * 8, cy: H / 2, r: 2, class: `sd${i < 3 ? ' sd--red' : ''}` }, s).style.animationDelay = `${i * 60}ms`;
-    root.append(s, Object.assign(document.createElement('span'), { className: 'sig__txt', textContent: '10 s · 24 fps' }));
+    root.append(s, Object.assign(document.createElement('span'), { className: 'sig__txt', textContent: '15–17 s · 24 fps' }));
   },
   shell(root) {
     const s = svg();

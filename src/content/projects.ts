@@ -269,13 +269,14 @@ const raw: Project[] = [
     slug: 'blender-product-video',
     title: 'Blender product video',
     tagline:
-      'One product photo in, a ten-second vertical video out, built in Blender from a node graph.',
+      'One product photo in, a 15 to 17 second vertical video out, built in Blender from a node graph.',
     status: 'in-progress',
     period: '2026',
-    role: 'Directed a Claude PM, which ran Codex and Claude workers',
+    role:
+      'Directed a Claude PM, which ran Claude workers, with Codex workers early on',
     stack: ['Blender', 'Python', 'TripoSR', 'ffmpeg'],
     problem:
-      'Turn one product photo into a short product video without modelling by hand: a photo goes in, and a 10 s, 1080x1920 H.264 video, a poster and a .blend file come out.',
+      'Turn one product photo into a short product video without modelling by hand: a photo goes in, and a finished 1080x1920 H.264 video of 15 to 17 s comes out.',
     built: [
       'A node graph from product photos to export, saved as one JSON file',
       'A 3D model from the photo with TripoSR, rebuilt into a clean body',

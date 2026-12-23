@@ -71,7 +71,7 @@ test('the Blender page names every source of its frames and ships silent videos'
   request,
 }) => {
   await page.goto('/work/blender-product-video')
-  await expect(page.locator('.frame')).toHaveCount(9)
+  await expect(page.locator('.frame')).toHaveCount(12)
   await expect(
     page.locator('.credit a[href*="commons.wikimedia.org"]').first(),
   ).toBeVisible()
@@ -84,6 +84,52 @@ test('the Blender page names every source of its frames and ships silent videos'
     const body = await (await request.get(src!)).body()
     expect(body.includes('soun'), src!).toBe(false)
   }
+})
+
+test('the Blender page says the watch film is unofficial, right beside it', async ({
+  page,
+}) => {
+  await page.goto('/work/blender-product-video')
+  const film = page.locator('.feature', {
+    has: page.locator('source[src$="eclipse.mp4"]'),
+  })
+  await expect(
+    film.getByText('Unofficial concept film', { exact: true }),
+  ).toBeVisible()
+  await expect(
+    film.getByText('not made for, or endorsed by, Swatch or OMEGA'),
+  ).toBeVisible()
+})
+
+test('the Blender page asks for no video until one is near', async ({
+  page,
+}) => {
+  const asked: string[] = []
+  page.on('request', (r) => {
+    if (r.url().endsWith('.mp4')) asked.push(r.url())
+  })
+  await page.goto('/work/blender-product-video')
+  await page.waitForLoadState('networkidle')
+  expect(asked).toEqual([])
+  await page.locator('.feature video').scrollIntoViewIfNeeded()
+  await expect.poll(() => asked.length).toBeGreaterThan(0)
+})
+
+test('the Blender page plays no video by itself with reduced motion, only from its button', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/work/blender-product-video')
+  const clips = await page.locator('.clip').all()
+  expect(clips).toHaveLength(4)
+  for (const clip of clips) {
+    await clip.locator('video').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(300)
+    await expect(clip.locator('video')).toHaveJSProperty('paused', true)
+  }
+  const last = clips[3]
+  await last.getByRole('button', { name: 'Play the clip' }).click()
+  await expect(last.locator('video')).toHaveJSProperty('paused', false)
 })
 
 test('the mouse page waits to load the 3D shell until it is near, then draws it', async ({

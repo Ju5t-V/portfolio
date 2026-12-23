@@ -28,11 +28,11 @@
         <div class="hero__grid">
           <h1 class="hero__title" id="hero-title">Blender product video</h1>
           <div class="hero__copy">
-            <p class="hero__tag">One product photo in. A ten-second vertical video out, built in Blender from a node graph.</p>
+            <p class="hero__tag">One product photo in. A 15 to 17 second vertical video out, built in Blender from a node graph.</p>
             <dl class="bios">
               <div><dt>Status</dt><dd>In progress</dd></div>
               <div><dt>Period</dt><dd>2026</dd></div>
-              <div><dt>Role</dt><dd>Directed a Claude PM, which ran Codex and Claude workers</dd></div>
+              <div><dt>Role</dt><dd>Directed a Claude PM, which ran Claude workers, with Codex workers early on</dd></div>
               <div><dt>Stack</dt><dd>Blender, Python, TripoSR, ffmpeg</dd></div>
             </dl>
           </div>
@@ -71,11 +71,11 @@
               <li class="node"><b>01</b><h3>Product photos</h3><p>The photo goes in.</p></li>
               <li class="node"><b>02</b><h3>Product info</h3><p>Its name and real-world size.</p></li>
               <li class="node"><b>03</b><h3>Brief to storyboard</h3><p>An AI agent writes the shot list; the graph checks it against a schema.</p></li>
-              <li class="node"><b>04</b><h3>3D model</h3><p>TripoSR builds a mesh from the photo; a clean body is fitted over it.</p></li>
-              <li class="node"><b>05</b><h3>Look</h3><p>Glass and liquid, the set, the lights, optional haze.</p></li>
-              <li class="node"><b>06</b><h3>Shots</h3><p>Nine shot types, such as orbit, push-in, spray and bloom.</p></li>
-              <li class="node"><b>07</b><h3>Edit</h3><p>ffmpeg joins the clips and adds an end card.</p></li>
-              <li class="node node--out"><b>08</b><h3>Export</h3><p>H.264 in 9:16, 1:1 and 16:9.</p></li>
+              <li class="node"><b>04</b><h3>3D model</h3><p>TripoSR builds a mesh from the photo; a clean body is fitted over it. A customer’s own GLB or OBJ can go in instead.</p></li>
+              <li class="node"><b>05</b><h3>Look</h3><p>Glass and liquid, a pastel or cinematic world with props and colours, the lights, optional haze.</p></li>
+              <li class="node"><b>06</b><h3>Shots</h3><p>Nine shot types, such as orbit, spray, bloom and phoenix. Up to five shots.</p></li>
+              <li class="node"><b>07</b><h3>Edit</h3><p>ffmpeg joins the clips, burns in text, dissolves between shots and ends on a dark or pale end card.</p></li>
+              <li class="node node--out"><b>08</b><h3>Export</h3><p>H.264. 9:16, 1:1 and 16:9 are supported and tested; the finished films are 9:16 so far.</p></li>
             </ol>
           </div>
           <p class="note">Each node has a cache key made from its own settings and the nodes before it. Change only the look, and Blender runs again but the 3D model is not made again.</p>
@@ -87,7 +87,7 @@
         <div class="build__grid">
           <div class="copy">
             <h2 class="game-title" id="build-title">Build and render</h2>
-            <p>Blender builds the scene from the graph: clear glass with a tinted liquid, a studio set, a light rig and a camera that fits the bottle. EEVEE draws quick previews. Cycles draws the finals on the GPU.</p>
+            <p>Blender builds the scene from the graph: clear glass with a tinted liquid, a studio set, a light rig and a camera that fits the bottle. EEVEE draws quick previews. Cycles draws the finals on the GPU, and a final render picks up where it stopped if the GPU drops out.</p>
             <p>The hero frame was rendered at four sample counts. Sixty-four samples was chosen: it shows no visible difference to 256.</p>
           </div>
           <figure class="spp" aria-labelledby="spp-cap">
@@ -107,7 +107,7 @@
         <div class="frames__stage">
           <div class="frames__head">
             <h2 class="game-title" id="frames-title">Frames so far</h2>
-            <p>Nine frames from the test renders: three stills and six key frames of the bloom shot, where a flower grows and the bottle slides out of it.</p>
+            <p>Twelve frames: three test stills, then key frames cut from the two finished ads. The pastel ad opens on a bloom shot, where a flower grows and the bottle slides out of it. The cinematic ad opens on a phoenix shot, where the bottle is reborn from fire.</p>
           </div>
           <ol class="reel">
             <li class="frame">
@@ -133,45 +133,66 @@
             </li>
             <li class="frame">
               <picture>
-                <source media="(max-width: 760px)" srcset="assets/blender/bloom-1-phone.webp" />
-                <img src="assets/blender/bloom-1.webp" alt="A green bud breaking out of cracked soil on a lilac ground." width="720" height="1280" loading="lazy" decoding="async" />
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-pastel-1-phone.webp" />
+                <img src="assets/blender/ad-pastel-1.webp" alt="A green bud on a stem breaking out of cracked soil, on a lilac ground." width="720" height="1280" loading="lazy" decoding="async" />
               </picture>
-              <p class="label"><b>Bloom</b> frame 20 of 192</p>
+              <p class="label"><b>Pastel ad</b> 1.5 s, the bloom grows</p>
             </li>
             <li class="frame">
               <picture>
-                <source media="(max-width: 760px)" srcset="assets/blender/bloom-2-phone.webp" />
-                <img src="assets/blender/bloom-2.webp" alt="A pale blue flower fully open on its stem, with the top of a bottle cap just showing in its centre." width="720" height="1280" loading="lazy" decoding="async" />
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-pastel-2-phone.webp" />
+                <img src="assets/blender/ad-pastel-2.webp" alt="The bottle resting in the centre of a fully open pale blue flower." width="720" height="1280" loading="lazy" decoding="async" />
               </picture>
-              <p class="label"><b>Bloom</b> frame 76 of 192</p>
+              <p class="label"><b>Pastel ad</b> 3.5 s, the bottle in the flower</p>
             </li>
             <li class="frame">
               <picture>
-                <source media="(max-width: 760px)" srcset="assets/blender/bloom-3-phone.webp" />
-                <img src="assets/blender/bloom-3.webp" alt="The bottle rising out of the centre of the open flower." width="720" height="1280" loading="lazy" decoding="async" />
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-pastel-3-phone.webp" />
+                <img src="assets/blender/ad-pastel-3.webp" alt="The bottle standing on the floor beside the huge blue flower, which towers over it." width="720" height="1280" loading="lazy" decoding="async" />
               </picture>
-              <p class="label"><b>Bloom</b> frame 100 of 192</p>
+              <p class="label"><b>Pastel ad</b> 6.5 s, out of the flower</p>
             </li>
             <li class="frame">
               <picture>
-                <source media="(max-width: 760px)" srcset="assets/blender/bloom-4-phone.webp" />
-                <img src="assets/blender/bloom-4.webp" alt="The flower tilted over, with the bottle sliding down one of its petals." width="720" height="1280" loading="lazy" decoding="async" />
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-pastel-4-phone.webp" />
+                <img src="assets/blender/ad-pastel-4.webp" alt="The bottle among thorny branches and pale blue roses, with petals on the floor." width="720" height="1280" loading="lazy" decoding="async" />
               </picture>
-              <p class="label"><b>Bloom</b> frame 134 of 192</p>
+              <p class="label"><b>Pastel ad</b> 12 s, the hero shot</p>
             </li>
             <li class="frame">
               <picture>
-                <source media="(max-width: 760px)" srcset="assets/blender/bloom-5-phone.webp" />
-                <img src="assets/blender/bloom-5.webp" alt="The bottle standing on the floor beneath the flower, which has rolled up toward the top of the frame." width="720" height="1280" loading="lazy" decoding="async" />
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-pastel-5-phone.webp" />
+                <img src="assets/blender/ad-pastel-5.webp" alt="A pale end card reading PERFUME above a thin line and the words Discover the fragrance." width="720" height="1280" loading="lazy" decoding="async" />
               </picture>
-              <p class="label"><b>Bloom</b> frame 156 of 192</p>
+              <p class="label"><b>Pastel ad</b> 14.7 s, the end card</p>
             </li>
             <li class="frame">
               <picture>
-                <source media="(max-width: 760px)" srcset="assets/blender/bloom-6-phone.webp" />
-                <img src="assets/blender/bloom-6.webp" alt="A close view of the bottle on the floor with its plain label, and two petals beside it." width="720" height="1280" loading="lazy" decoding="async" />
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-cine-1-phone.webp" />
+                <img src="assets/blender/ad-cine-1.webp" alt="A tall fire burning on a black mirror floor, with sparks rising." width="720" height="1280" loading="lazy" decoding="async" />
               </picture>
-              <p class="label"><b>Bloom</b> frame 192 of 192</p>
+              <p class="label"><b>Cinematic ad</b> 2.5 s, the phoenix fire</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-cine-2-phone.webp" />
+                <img src="assets/blender/ad-cine-2.webp" alt="A close view of the bottle filling with amber liquid, with thin red threads of dye curling through it." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Cinematic ad</b> 6 s, the bottle fills</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-cine-3-phone.webp" />
+                <img src="assets/blender/ad-cine-3.webp" alt="The full amber bottle with a plain label, sparks drifting around it and chunks of ice at its base." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Cinematic ad</b> 13 s, the hero shot</p>
+            </li>
+            <li class="frame">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/blender/ad-cine-4-phone.webp" />
+                <img src="assets/blender/ad-cine-4.webp" alt="A dark end card reading PERFUME above a thin line and the words Discover the fragrance." width="720" height="1280" loading="lazy" decoding="async" />
+              </picture>
+              <p class="label"><b>Cinematic ad</b> 16.6 s, the end card</p>
             </li>
           </ol>
           <p class="credit">
@@ -185,15 +206,29 @@
         <p class="line"><span>05 / Motion</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
         <div class="wrap">
           <h2 class="paper-title" id="motion-title">Motion</h2>
+          <div class="feature">
+            <figure class="clip">
+              <video aria-label="An unofficial concept film for a watch: a total eclipse, the watch lit at the edge, close views of the dial, and the watch on the Moon with the Earth behind it" poster="assets/blender/eclipse-poster.webp" width="720" height="1280" muted playsinline loop preload="none">
+                <source src="assets/blender/eclipse.mp4" type="video/mp4" />
+              </video>
+              <button class="clipbtn" type="button" hidden></button>
+            </figure>
+            <div class="feature__copy">
+              <p class="label"><b>Unofficial concept film</b> · 16.5 s, 396 frames</p>
+              <h3 class="game-title">Mission to the Moon</h3>
+              <p>A watch film in the same Blender renderer: an eclipse, the lit dial, then the watch on the Moon. It is an unofficial concept film. It is not made for, or endorsed by, Swatch or OMEGA.</p>
+              <p>Its 3D model was not made by the node graph above or by TripoSR. It was built another way.</p>
+            </div>
+          </div>
           <ul class="clips">
             <li>
               <figure class="clip">
-                <video aria-label="The perfume bottle rocking as the liquid inside it slops from side to side" poster="assets/blender/slosh-poster.webp" width="540" height="960" muted playsinline loop preload="none">
-                  <source src="assets/blender/slosh.mp4" type="video/mp4" />
+                <video aria-label="The finished pastel ad: a flower grows from the soil, opens, and the perfume bottle slides out of it, then a mist and a hero shot, and an end card" poster="assets/blender/poster-pastel.webp" width="720" height="1280" muted playsinline loop preload="none">
+                  <source src="assets/blender/ad-pastel.mp4" type="video/mp4" />
                 </video>
                 <button class="clipbtn" type="button" hidden></button>
               </figure>
-              <p class="label"><b>Slosh</b> a 3 s test</p>
+              <p class="label"><b>Pastel ad</b> 15 s, 360 frames</p>
             </li>
             <li>
               <figure class="clip">
@@ -206,15 +241,15 @@
             </li>
             <li>
               <figure class="clip">
-                <video aria-label="A flower grows from the soil, opens, and the perfume bottle slides out of it" poster="assets/blender/bloom-poster.webp" width="540" height="960" muted playsinline loop preload="none">
-                  <source src="assets/blender/bloom.mp4" type="video/mp4" />
+                <video aria-label="The finished cinematic ad: a phoenix of fire, the bottle filling with amber liquid, then a mist and a hero shot among sparks, and an end card" poster="assets/blender/poster-cine.webp" width="720" height="1280" muted playsinline loop preload="none">
+                  <source src="assets/blender/ad-cinematic.mp4" type="video/mp4" />
                 </video>
                 <button class="clipbtn" type="button" hidden></button>
               </figure>
-              <p class="label"><b>Bloom</b> the 8 s preview</p>
+              <p class="label"><b>Cinematic ad</b> 17 s, 408 frames</p>
             </li>
           </ul>
-          <p class="note">Silent loops. The renders have no sound track here.</p>
+          <p class="note">Silent loops. The two finished ads and the watch film are rendered at 1080×1920 and shown smaller here.</p>
         </div>
       </section>
 
@@ -223,20 +258,19 @@
         <div class="wrap">
           <h2 class="game-title" id="out-title">Video out</h2>
           <dl class="specs">
-            <div><dt class="label">Length</dt><dd>10.0 s</dd></div>
+            <div><dt class="label">Length</dt><dd>15 / 17 s</dd></div>
             <div><dt class="label">Size</dt><dd>1080×1920</dd></div>
             <div><dt class="label">Rate</dt><dd>24 fps</dd></div>
-            <div><dt class="label">Frames</dt><dd>240</dd></div>
+            <div><dt class="label">Frames</dt><dd>360 / 408</dd></div>
           </dl>
-          <p class="note">An H.264 video, plus a poster still and the .blend file it was built from.</p>
+          <p class="note">H.264 video, 9:16 so far. The schema takes 5 to 30 s.</p>
           <div class="limits">
             <div class="limits__col">
               <h3 class="game-title">Limits</h3>
               <ul class="ledger ledger--x">
                 <li>One photo gives a lumpy 3D shape. The body is rebuilt from the photo’s silhouette and matches its slices to a mean error of 1.69 mm.</li>
                 <li>The label reads PERFUME: it is placeholder art on a test bottle.</li>
-                <li>The soda ads are not shown, because their bottle photo carries a real brand’s label.</li>
-                <li>The six bloom frames and the 8 s clip were rendered before the last bloom fixes (crack outline, petal cut at the edge, stamens over the label). The fixed version is not shown here.</li>
+                <li>The two finished ads shown here are 9:16 only. 1:1 and 16:9 are supported and tested.</li>
               </ul>
             </div>
           </div>
