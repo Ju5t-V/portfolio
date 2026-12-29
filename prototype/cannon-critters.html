@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cannon Critters — Voon Shao Zhe</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/cannon-critters.css" />
+    <link rel="stylesheet" href="css/cannon-critters-scenes.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/cannon-critters.js"></script>
+  </head>
+  <body class="st st--cc">
+    <header class="top label"><a href="index.html#work">← All work</a><span>Work 13 / 13</span></header>
+
+    <main>
+      <section class="hero" data-scene="fire" aria-labelledby="title">
+        <p class="line"><span>01 / Fire</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="hero__in">
+          <div class="hero__words">
+            <h1 class="hero__title" id="title">Cannon Critters</h1>
+            <p class="hero__tag">You are the cannonball. Land in a nest and you catch a critter.</p>
+            <p class="note">A Roblox game I am making. It is not finished and not published.</p>
+          </div>
+          <div class="shot" aria-hidden="true">
+            <div class="shot__smoke"><i></i><i></i><i></i><i></i><i></i></div>
+            <img src="assets/cannon-critters-toastferret.webp" alt="" width="720" height="410" class="shot__critter" fetchpriority="high" decoding="async" />
+            <img src="assets/cannon-critters-cannon.webp" alt="" width="720" height="756" class="shot__cannon" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+        <div class="deck">
+          <dl class="bios">
+            <div><dt>status</dt><dd>in progress</dd></div>
+            <div><dt>critters</dt><dd>22</dd></div>
+            <div><dt>islands</dt><dd>2</dd></div>
+            <div><dt>my part</dt><dd>ideas and decisions</dd></div>
+          </dl>
+          <p class="credit">This page is not the game. I laid it out with 3D renders of the game's own models. Here a Toastferret flies. In the game, you do. AI agents write the code and build the models. I decide what goes in.</p>
+        </div>
+      </section>
+
+      <section class="flight" data-scene="flight" aria-labelledby="flight-title">
+        <div class="hold" data-hold>
+          <div class="stage" data-stage>
+            <p class="line"><span>02 / Flight</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+            <h2 class="title" id="flight-title">One shot</h2>
+            <div class="sky" aria-hidden="true">
+              <i class="cloud cloud--a"></i><i class="cloud cloud--b"></i><i class="cloud cloud--c"></i>
+              <img src="assets/cannon-critters-island-1.webp" alt="" width="1100" height="670" class="isle" fetchpriority="low" decoding="async" />
+              <img src="assets/cannon-critters-nest.webp" alt="" width="600" height="359" class="nest nest--back" fetchpriority="low" decoding="async" />
+              <i class="ring"></i>
+              <img src="assets/cannon-critters-hub.webp" alt="" width="900" height="661" class="hub" fetchpriority="low" decoding="async" />
+              <i class="puff" style="--at: 0.067; --s: 1.5"></i><i class="puff" style="--at: 0.133; --s: 1"></i><i class="puff" style="--at: 0.200; --s: 1.9"></i><i class="puff" style="--at: 0.267; --s: 1.2"></i><i class="puff" style="--at: 0.333; --s: 0.8"></i><i class="puff" style="--at: 0.400; --s: 1.5"></i><i class="puff" style="--at: 0.467; --s: 1"></i><i class="puff" style="--at: 0.533; --s: 1.9"></i><i class="puff" style="--at: 0.600; --s: 1.2"></i><i class="puff" style="--at: 0.667; --s: 0.8"></i><i class="puff" style="--at: 0.733; --s: 1.5"></i><i class="puff" style="--at: 0.800; --s: 1"></i><i class="puff" style="--at: 0.867; --s: 1.9"></i>
+              <img src="assets/cannon-critters-toastferret.webp" alt="" width="720" height="410" class="flyer" fetchpriority="low" decoding="async" />
+              <img src="assets/cannon-critters-nest.webp" alt="" width="600" height="359" class="nest nest--front" fetchpriority="low" decoding="async" />
+              <img src="assets/cannon-critters-cannon.webp" alt="" width="720" height="756" class="gun" fetchpriority="low" decoding="async" />
+              <div class="kept"><i></i><i></i><i></i><img src="assets/cannon-critters-toastferret.webp" alt="" width="720" height="410" decoding="async" /></div>
+              <p class="catch"><b>Toastferret</b><span>Common</span><span>+2 coins a second</span></p>
+            </div>
+            <ol class="moments">
+              <li><h3>Aim</h3><p>Turn the cannon and set the power. A ring shows where you will land.</p></li>
+              <li><h3>Fire</h3><p>You fly in an arc and come down where the ring was.</p></li>
+              <li><h3>Land</h3><p>Hit a nest and you catch a critter. Closer to the middle means better odds of a rare one.</p></li>
+              <li><h3>Keep</h3><p>It moves into your pen and earns coins every second. Coins buy a stronger cannon.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="book" data-scene="collection" aria-labelledby="book-title">
+        <p class="line"><span>03 / Collection</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="book-title">22 to catch</h2>
+            <p class="lead">Each one is an animal mixed with an object. There are seven tiers, and rarer ones stand taller here.</p>
+          </div>
+          <p class="note">Aim matters. At the edge of a nest the odds are set to 75% Common. In the middle it is 36%.</p>
+        </div>
+        <div class="tiers">
+          <section class="tier tier--common" aria-labelledby="t-common">
+            <h3 class="tier__name" id="t-common">Common</h3>
+            <ul class="crew">
+              <li class="crit"><img src="assets/cannon-critters-toastferret.webp" alt="A ferret with a slice of buttered toast for a back." width="720" height="410" loading="lazy" decoding="async" /><div><h4>Toastferret</h4><p>Pops up when startled, always lightly buttered.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-kettlehog.webp" alt="A hedgehog with a kettle for a body." width="420" height="420" loading="lazy" decoding="async" /><div><h4>Kettlehog</h4><p>Whistles when it is happy. Mostly happy.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-pillowpug.webp" alt="A pug shaped like a pillow." width="358" height="420" loading="lazy" decoding="async" /><div><h4>Pillowpug</h4><p>Naps professionally, bounces recreationally.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-stamplemming.webp" alt="A lemming crossed with a rubber stamp." width="325" height="420" loading="lazy" decoding="async" /><div><h4>Stamplemming</h4><p>Stamps every burrow entrance before moving in.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-mittenmarmot.webp" alt="A marmot wearing red mittens." width="420" height="405" loading="lazy" decoding="async" /><div><h4>Mittenmarmot</h4><p>Waves with its whole belly.</p></div></li>
+            </ul>
+          </section>
+          <section class="tier tier--uncommon" aria-labelledby="t-uncommon">
+            <h3 class="tier__name" id="t-uncommon">Uncommon</h3>
+            <ul class="crew">
+              <li class="crit"><img src="assets/cannon-critters-thimbledormouse.webp" alt="A dormouse with a thimble for a hat." width="328" height="420" loading="lazy" decoding="async" /><div><h4>Thimbledormouse</h4><p>Keeps its spare seeds under its hat.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-bucklebeetle.webp" alt="A beetle with a buckle across its shell." width="420" height="408" loading="lazy" decoding="async" /><div><h4>Bucklebeetle</h4><p>Clicks its shell shut when it hears thunder.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-spoolstoat.webp" alt="A stoat with a spool of thread for a body." width="420" height="261" loading="lazy" decoding="async" /><div><h4>Spoolstoat</h4><p>Leaves a trail of thread back to its den.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-zippernewt.webp" alt="A newt with a zip along its body." width="420" height="230" loading="lazy" decoding="async" /><div><h4>Zippernewt</h4><p>Zips its jacket shut before every swim.</p></div></li>
+            </ul>
+          </section>
+          <section class="tier tier--rare" aria-labelledby="t-rare">
+            <h3 class="tier__name" id="t-rare">Rare</h3>
+            <ul class="crew">
+              <li class="crit"><img src="assets/cannon-critters-waffleotter.webp" alt="An otter with a waffle for a belly." width="357" height="420" loading="lazy" decoding="async" /><div><h4>Waffleotter</h4><p>Floats on its back with a syrup pocket.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-lampsloth.webp" alt="A sloth under a lampshade." width="315" height="420" loading="lazy" decoding="async" /><div><h4>Lampsloth</h4><p>Glows softly and moves even more softly.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-teacoati.webp" alt="A coati crossed with a teacup." width="359" height="420" loading="lazy" decoding="async" /><div><h4>Teacoati</h4><p>Dunks its tail to see if the tea is ready.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-gogglegecko.webp" alt="A gecko wearing large goggles." width="420" height="261" loading="lazy" decoding="async" /><div><h4>Gogglegecko</h4><p>Polishes its goggles before climbing anything shiny.</p></div></li>
+            </ul>
+          </section>
+          <section class="tier tier--epic" aria-labelledby="t-epic">
+            <h3 class="tier__name" id="t-epic">Epic</h3>
+            <ul class="crew">
+              <li class="crit"><img src="assets/cannon-critters-trumpetoad.webp" alt="A toad with a trumpet." width="394" height="420" loading="lazy" decoding="async" /><div><h4>Trumpetoad</h4><p>Announces itself. Then announces itself again.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-cactusquirrel.webp" alt="A squirrel with a cactus for a tail." width="290" height="420" loading="lazy" decoding="async" /><div><h4>Cactusquirrel</h4><p>Hoards acorns, politely prickly about it.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-jukeboxjackal.webp" alt="A jackal with a jukebox for a body." width="366" height="420" loading="lazy" decoding="async" /><div><h4>Jukeboxjackal</h4><p>Picks the next song with a flick of its ears.</p></div></li>
+            </ul>
+          </section>
+          <section class="tier tier--legendary" aria-labelledby="t-legendary">
+            <h3 class="tier__name" id="t-legendary">Legendary</h3>
+            <ul class="crew">
+              <li class="crit"><img src="assets/cannon-critters-pianosaur.webp" alt="A dinosaur with piano keys." width="420" height="377" loading="lazy" decoding="async" /><div><h4>Pianosaur</h4><p>Eighty-eight teeth, every one in tune.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-compassibex.webp" alt="An ibex with a compass on its side." width="300" height="420" loading="lazy" decoding="async" /><div><h4>Compassibex</h4><p>Always finds the steepest way home.</p></div></li>
+            </ul>
+          </section>
+          <section class="tier tier--mythic" aria-labelledby="t-mythic">
+            <h3 class="tier__name" id="t-mythic">Mythic</h3>
+            <ul class="crew">
+              <li class="crit"><img src="assets/cannon-critters-projectordillo.webp" alt="An armadillo crossed with a film projector." width="418" height="420" loading="lazy" decoding="async" /><div><h4>Projectordillo</h4><p>Screens its dreams on the walls of its burrow.</p></div></li>
+              <li class="crit"><img src="assets/cannon-critters-kaleidowader.webp" alt="A wading bird with patterned wings." width="420" height="381" loading="lazy" decoding="async" /><div><h4>Kaleidowader</h4><p>Changes the pattern in its wings with every turn.</p></div></li>
+            </ul>
+          </section>
+          <section class="tier tier--secret" aria-labelledby="t-secret">
+            <h3 class="tier__name" id="t-secret">Secret</h3>
+            <div class="shadows"><img src="assets/cannon-critters-shadow-1.webp" alt="The dark outline of a secret critter." width="297" height="420" loading="lazy" decoding="async" /><img src="assets/cannon-critters-shadow-2.webp" alt="The dark outline of another secret critter." width="384" height="420" loading="lazy" decoding="async" /><p>Two more. The plan is for the game to show a question mark until you catch one, so they stay shadows here too.</p></div>
+          </section>
+        </div>
+        <p class="credit credit--in">Blender renders of the models in the game, not screenshots. My notes show no test catch yet for the 14 newest critters.</p>
+      </section>
+
+      <section class="made" data-scene="made" aria-labelledby="made-title">
+        <p class="line"><span>04 / How one is made</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="made-title">It needs two yeses</h2>
+            <p class="lead">I check the drawing. Then I check the model. Only after both does a critter go into the game.</p>
+          </div>
+          <ol class="gates">
+            <li><img src="assets/cannon-critters-round.webp" alt="A smooth, round cartoon ferret with a slice of toast on its back." width="640" height="383" loading="lazy" decoding="async" /><div><b class="vote vote--no">No</b><h3>First drawing</h3><p>Made with an AI image tool. Too round. I wanted blocks.</p></div></li>
+            <li><img src="assets/cannon-critters-blocky.webp" alt="The same toast ferret drawn again out of cubes." width="640" height="383" loading="lazy" decoding="async" /><div><b class="vote">Yes</b><h3>Second drawing</h3><p>The same tool, now blocky. I approved it on 3 December.</p></div></li>
+            <li><img src="assets/cannon-critters-render.webp" alt="A Blender render of the blocky Toastferret on a grey floor." width="640" height="383" loading="lazy" decoding="async" /><div><b class="vote">Yes</b><h3>3D model</h3><p>An AI agent built it in Blender from the drawing. I approved this render on 4 December.</p></div></li>
+            <li><img src="assets/cannon-critters-catch.webp" alt="Roblox Studio capture. A card in the middle of a nest says Toastferret, Common, inner ring, 1 in 1, plus 2 coins a second." width="995" height="392" loading="lazy" decoding="async" /><div><b class="vote vote--in">In</b><h3>In the game</h3><p>A real catch in Roblox Studio, 4 December.</p></div></li>
+          </ol>
+          <p class="note">The first drawings of Compassibex and Mittenmarmot were rejected and drawn again. Kaleidowader's model went back twice.</p>
+        </div>
+      </section>
+
+      <section class="calls" data-scene="decided" aria-labelledby="calls-title">
+        <p class="line"><span>05 / Decided</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="calls-title">What I decided</h2>
+          <ul class="calls__list">
+            <li><h3>Mix an animal with an object</h3><p>Every critter is an original. No borrowed characters.</p></li>
+            <li><h3>Blocks, not blobs</h3><p>Critters, islands and cannon are all chunky cubes, so they belong together.</p></li>
+            <li><h3>Walk to the cannon</h3><p>You used to start fixed in place at a single cannon. I want you to run around and pick one. This part is still being built.</p></li>
+            <li><h3>Only the pen pays</h3><p>A critter earns coins once it has a place in your pen. Places are limited, so you choose.</p></li>
+            <li><h3>No trading for now</h3><p>Trades need protection from scams first.</p></li>
+            <li><h3>No release date</h3><p>I dropped the first target so the game could grow.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="proof" data-scene="checked" aria-labelledby="proof-title">
+        <p class="line"><span>06 / Checked</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="proof-title">Checked in Studio</h2>
+            <p class="lead">Studio is Roblox's editor. The game can be played there before it is published.</p>
+          </div>
+          <figure class="cap">
+            <img src="assets/cannon-critters-aim.webp" alt="Roblox Studio capture. The view over the cannon: a green island with two wooden nests, a teal ring on the left nest, a second island far behind, and the Pen, Upgrade and FIRE buttons." width="991" height="462" loading="lazy" decoding="async" />
+            <figcaption class="credit">Real capture from Studio, 4 December 2026. The ring on the left nest marks the landing.</figcaption>
+          </figure>
+          <ul class="log">
+            <li><time datetime="2026-12-03">3 Dec</time><span>The landing matched the preview exactly, with keys, the aim pad and the FIRE button.</span></li>
+            <li><time datetime="2026-12-03">3 Dec</time><span>Two players joined one test. One fired ten times and landed all ten.</span></li>
+            <li><time datetime="2026-12-04">4 Dec</time><span>All five nests gave a catch. The volcano nest needs cannon level 5.</span></li>
+            <li><time datetime="2026-12-04">4 Dec</time><span>The first catch went into the pen by itself and started to earn.</span></li>
+            <li><time datetime="2026-12-04">4 Dec</time><span>All 22 critter models loaded.</span></li>
+            <li><time datetime="2026-12-05">5 Dec</time><span>I signed off the new buttons and panels, seen on a desktop and a simulated iPhone. On the phone the pen panel is still too short.</span></li>
+          </ul>
+          <p class="note proof__note">My AI project manager ran the Studio checks and wrote down each result. They came before the walk-up cannons, so the full round has to be proven again. Separately, 337 automated tests passed on 6 December 2026.</p>
+          <div class="cheat">
+            <div class="copy">
+              <h3 class="title title--s">Then it tried to cheat</h3>
+              <p>A test script fired again the moment it landed and skipped the wait. The game let it.</p>
+              <p>Now the server makes everyone wait. The same attack caught less than half as many.</p>
+            </div>
+            <dl class="tally">
+              <div><dt>Before the fix</dt><dd><b>29</b> catches in 60 seconds</dd><dd class="tally__sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></dd></div>
+              <div><dt>After the fix</dt><dd><b>12</b> catches in 60 seconds</dd><dd class="tally__sq tally__sq--ok" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="todo" data-scene="unfinished" aria-labelledby="todo-title">
+        <p class="line"><span>07 / Not finished</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="todo-title">Still in the air</h2>
+            <img src="assets/cannon-critters-island-2.webp" alt="A floating island, half pink crystals and half dark lava rock with a volcano." width="800" height="545" loading="lazy" decoding="async" />
+          </div>
+          <div class="limits">
+            <div class="limits__col">
+              <h3 class="title title--s">Not proven yet</h3>
+              <ul class="ledger ledger--x">
+                <li>Climbing into a walk-up cannon, firing it and coming back. So far they appear, and you can walk to them.</li>
+                <li>Two players in two of the new cannons.</li>
+                <li>A real phone and a real gamepad.</li>
+                <li>A full playtest from a cold start.</li>
+                <li>Saving after publishing. So far it runs on a stand-in store.</li>
+              </ul>
+            </div>
+            <div class="limits__col limits__col--next">
+              <h3 class="title title--s">Not built yet</h3>
+              <ul class="ledger ledger--go">
+                <li>A bigger hub, with a barn plot for each of 12 players.</li>
+                <li>An egg stand: one egg for each island, paid for with coins.</li>
+                <li>A golden nest: one minute of better odds, every ten minutes.</li>
+                <li>A leaderboard, emotes and high-fives.</li>
+                <li>A book of the critters you have caught.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exit" data-scene="exit" aria-labelledby="exit-title">
+        <p class="line"><span>08 / Exit</span><i class="line__bar" style="--n: 8" aria-hidden="true"></i></p>
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">exit<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row menu__row--next" href="/work/pkr-uhf2w-radio">
+              <span class="menu__t"><small class="label">Next · 01</small>PKR-UHF2W kart radio</span>
+              <img src="assets/pkr-uhf2w-radio.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li><a class="menu__row" href="index.html#work"><span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span></a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

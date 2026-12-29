@@ -236,10 +236,10 @@ describe('the Blender and mouse pages', () => {
 
   it('lists every project once in the gallery, counted to the card', () => {
     const html = read('index.html')
-    const cards = html.match(/<li class="card card--[a-l]">/g) ?? []
-    expect(cards).toHaveLength(12)
-    expect(html).toContain('data-track-total>12<')
-    expect(read('css/gallery-phone.css')).toContain("content: ' / 12'")
+    const cards = html.match(/<li class="card card--[a-m]">/g) ?? []
+    expect(cards).toHaveLength(13)
+    expect(html).toContain('data-track-total>13<')
+    expect(read('css/gallery-phone.css')).toContain("content: ' / 13'")
   })
 })
 

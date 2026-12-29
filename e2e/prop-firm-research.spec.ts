@@ -70,18 +70,18 @@ test('has its title, canonical and description, and no console errors', async ({
     'content',
     project.tagline,
   )
-  await expect(page.locator('header.top')).toContainText('Work 12 / 12')
+  await expect(page.locator('header.top')).toContainText('Work 12 / 13')
   await expect(page.locator('.verdict')).toHaveText('Closed. Goal not reached.')
   await page.waitForLoadState('networkidle')
   await inHold(page, 1)
   expect(problems).toEqual([])
 })
 
-test('wraps to the first project', async ({ page }) => {
+test('leads on to Cannon Critters', async ({ page }) => {
   await page.goto(URL)
   const next = page.locator('.menu__row--next')
-  await expect(next).toHaveAttribute('href', '/work/pkr-uhf2w-radio')
-  await expect(next).toContainText('Next · 01')
+  await expect(next).toHaveAttribute('href', '/work/cannon-critters')
+  await expect(next).toContainText('Next · 13')
 })
 
 for (const width of [320, 390, 768, 1280, 1440]) {

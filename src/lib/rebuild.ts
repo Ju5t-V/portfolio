@@ -13,6 +13,7 @@ export const rebuiltPages = {
   'crypto-momentum.html': '/work/crypto-momentum',
   'switch-audit-tool.html': '/work/switch-audit-tool',
   'prop-firm-research.html': '/work/prop-firm-research',
+  'cannon-critters.html': '/work/cannon-critters',
   'how-i-work.html': '/how-i-work',
 } as const
 

@@ -1,0 +1,681 @@
+/* 2. Flight. Nothing pans: islands stand still and one critter crosses the gap */
+.flight .title {
+  padding: 0.25rem var(--gutter) 0;
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.sky {
+  --isle: 47;
+  --hub: 34;
+  --gun: 17;
+  --crit: 12;
+  --pal: 7;
+  position: relative;
+  height: clamp(20rem, 48vw, 42rem);
+  overflow: hidden;
+  container-type: size;
+}
+
+.sky > * {
+  --u: min(1cqw, 1.72cqh);
+  /* Muzzle, nest and top of the arc, in the drawing's unit */
+  --mx: calc(100cqw - 27 * var(--u));
+  --my: calc(100cqh - 27 * var(--u));
+  --nx: calc(4cqw + 16.5 * var(--u));
+  --ny: calc(100cqh - 18.6 * var(--u));
+  --peak: calc(100cqh - 34 * var(--u));
+  position: absolute;
+}
+
+.sky .isle {
+  left: 4cqw;
+  bottom: calc(1 * var(--u));
+  width: calc(var(--isle) * var(--u));
+  max-width: none;
+}
+
+.sky .hub {
+  right: 2cqw;
+  bottom: calc(0.5 * var(--u));
+  width: calc(var(--hub) * var(--u));
+  max-width: none;
+}
+
+.gun {
+  right: calc(2cqw + 7.5 * var(--u));
+  bottom: calc(12.5 * var(--u));
+  width: calc(var(--gun) * var(--u));
+}
+
+.nest {
+  left: calc(var(--nx) - 8 * var(--u));
+  top: calc(var(--ny) - 4.8 * var(--u));
+  width: calc(16 * var(--u));
+}
+
+.nest--back {
+  clip-path: inset(0 0 45% 0);
+}
+
+.nest--front {
+  clip-path: inset(55% 0 0 0);
+}
+
+.ring {
+  left: calc(var(--nx) - 5 * var(--u) + var(--off, 0) * 20 * var(--u));
+  top: calc(var(--ny) - 2.6 * var(--u) + var(--off, 0) * 2 * var(--u));
+  width: calc(10 * var(--u));
+  height: calc(5.2 * var(--u));
+  border: calc(0.7 * var(--u)) solid #0b7f74;
+  border-radius: 50%;
+  background: rgb(60 214 187 / 0.55);
+}
+
+.puff {
+  --t: var(--at);
+  left: calc(var(--mx) + (var(--nx) - var(--mx)) * var(--t) - var(--s) * 0.5 * var(--u));
+  top: calc(var(--my) + (var(--ny) - var(--my)) * var(--t) - var(--peak) * 4 * var(--t) * (1 - var(--t)) - var(--s) * 0.5 * var(--u));
+  width: calc(var(--s) * var(--u));
+  aspect-ratio: 1;
+  background: var(--cloud);
+}
+
+.flyer {
+  --t: var(--flown, 1);
+  left: calc(var(--crit) * -0.5 * var(--u));
+  top: calc(var(--crit) * -0.42 * var(--u));
+  width: calc(var(--crit) * var(--u));
+  transform: translate(
+      calc(var(--mx) + (var(--nx) - var(--mx)) * var(--t)),
+      calc(var(--my) + (var(--ny) - var(--my)) * var(--t) - var(--peak) * 4 * var(--t) * (1 - var(--t)))
+    )
+    rotate(calc(18deg - 18deg * var(--t))) scale(var(--grow, 1));
+}
+
+.kept {
+  right: calc(2cqw + 21 * var(--u));
+  bottom: calc(10.5 * var(--u));
+  width: calc(var(--pal) * var(--u));
+}
+
+.kept i {
+  position: absolute;
+  left: 20%;
+  bottom: 105%;
+  width: calc(1.3 * var(--u));
+  aspect-ratio: 1;
+  border: calc(0.25 * var(--u)) solid #a86400;
+  background: var(--gold);
+}
+
+.kept i:nth-child(2) {
+  left: 48%;
+  bottom: 135%;
+}
+
+.kept i:nth-child(3) {
+  left: 72%;
+  bottom: 110%;
+}
+
+.catch {
+  left: 4cqw;
+  bottom: calc(30 * var(--u));
+  display: grid;
+  padding: 0.7rem 1rem;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.catch b {
+  font-size: 1.25rem;
+}
+
+.cloud {
+  --c: 5;
+  width: calc(var(--c) * 2 * var(--u));
+  height: calc(var(--c) * 0.5 * var(--u));
+  background: #c9e6ff;
+}
+
+.cloud::before {
+  content: '';
+  position: absolute;
+  left: 25%;
+  bottom: 100%;
+  width: 45%;
+  height: 60%;
+  background: inherit;
+}
+
+.cloud--a {
+  left: 48%;
+  top: 48%;
+}
+
+.cloud--b {
+  --c: 3.4;
+  right: 6%;
+  top: 12%;
+}
+
+.cloud--c {
+  --c: 4;
+  left: 52%;
+  bottom: 9%;
+}
+
+.moments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--cloud);
+}
+
+.moments li {
+  padding: 1rem clamp(1rem, 2vw, 2rem) 1.25rem;
+  border-top: 8px solid var(--gold);
+}
+
+.moments li:first-child {
+  padding-left: var(--gutter);
+}
+
+.moments h3 {
+  font: 900 clamp(1.4rem, 1rem + 1vw, 2rem) / 1.1 var(--font-dot);
+  text-transform: uppercase;
+}
+
+.moments p {
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.is-held {
+  height: calc(var(--view) + var(--run));
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  height: var(--view);
+}
+
+.is-held .sky {
+  height: auto;
+  min-height: 17rem;
+}
+
+.is-held :is(.puff, .kept, .catch) {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.is-held :is(.puff, .kept, .catch).is-on {
+  opacity: 1;
+}
+
+.is-held .moments li {
+  border-top-color: #b9c9e6;
+}
+
+.is-held .moments li.is-on {
+  border-top-color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .sky {
+    --isle: 78;
+    --hub: 58;
+    --gun: 30;
+    --crit: 25;
+    --pal: 14;
+    height: 118vw;
+  }
+
+  .sky > * {
+    --u: min(1cqw, 0.92cqh);
+    --mx: calc(100cqw - 45 * var(--u));
+    --my: calc(100cqh - 43 * var(--u));
+    --nx: calc(33 * var(--u));
+    --ny: calc(100cqh - 73 * var(--u));
+    --peak: calc(100cqh - 82 * var(--u));
+  }
+
+  .sky .isle {
+    left: calc(4 * var(--u));
+    bottom: calc(44 * var(--u));
+  }
+
+  .gun {
+    right: calc(2cqw + 11 * var(--u));
+    bottom: calc(20 * var(--u));
+  }
+
+  .nest {
+    left: calc(var(--nx) - 14 * var(--u));
+    top: calc(var(--ny) - 8.4 * var(--u));
+    width: calc(28 * var(--u));
+  }
+
+  .ring {
+    left: calc(var(--nx) - 9 * var(--u) + var(--off, 0) * 26 * var(--u));
+    top: calc(var(--ny) - 4.6 * var(--u) + var(--off, 0) * 3 * var(--u));
+    width: calc(18 * var(--u));
+    height: calc(9.2 * var(--u));
+  }
+
+  .puff {
+    width: calc(var(--s) * 2 * var(--u));
+  }
+
+  .kept {
+    right: calc(2cqw + 36 * var(--u));
+    bottom: calc(17 * var(--u));
+  }
+
+  .kept i {
+    width: calc(2.6 * var(--u));
+    border-width: 2px;
+  }
+
+  .catch {
+    left: 4cqw;
+    bottom: calc(5 * var(--u));
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .catch b {
+    font-size: 1rem;
+  }
+
+  .moments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .moments li {
+    padding-inline: var(--gutter);
+  }
+
+  .moments p {
+    max-width: none;
+  }
+
+  .cloud--a {
+    left: 6%;
+    top: 24%;
+  }
+
+  .is-held .moments li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .is-held .moments li.is-now {
+    visibility: visible;
+  }
+}
+
+/* 3. Collection: one shelf a tier, in the game's own tier colours. Fewer on a shelf, so each stands taller */
+.book > .wrap {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.book .head {
+  margin-bottom: 1.5rem;
+}
+
+.tier {
+  --tier: #b4b4b4;
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 1rem clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) var(--gutter);
+  border-top: 12px solid var(--tier);
+  background: color-mix(in srgb, var(--tier) 26%, #ffffff);
+}
+
+.tier--uncommon {
+  --tier: #5ac869;
+}
+
+.tier--rare {
+  --tier: #468cff;
+}
+
+.tier--epic {
+  --tier: #aa50f0;
+}
+
+.tier--legendary {
+  --tier: #ffbe28;
+}
+
+.tier--mythic {
+  --tier: #ff5f8c;
+}
+
+.tier--secret {
+  --tier: #f5f5ff;
+}
+
+.tier__name {
+  font: 900 clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem) / 1 var(--font-dot);
+  text-transform: uppercase;
+}
+
+.crew {
+  --n: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 1.5rem clamp(1rem, 2vw, 2rem);
+}
+
+:is(.tier--uncommon, .tier--rare) .crew {
+  --n: 4;
+}
+
+.tier--epic .crew {
+  --n: 3;
+}
+
+:is(.tier--legendary, .tier--mythic) .crew {
+  --n: 2;
+}
+
+.crit {
+  display: grid;
+  grid-row: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: 0.9rem;
+}
+
+.crit img {
+  align-self: end;
+  width: 100%;
+  height: var(--tall, clamp(7rem, 11vw, 11rem));
+  object-fit: contain;
+  object-position: 0 100%;
+}
+
+.tier--epic {
+  --tall: clamp(9rem, 15vw, 15rem);
+}
+
+:is(.tier--legendary, .tier--mythic) {
+  --tall: clamp(12rem, 21vw, 21rem);
+}
+
+.crit h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.crit p {
+  max-width: 30ch;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.shadows {
+  display: flex;
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.shadows img {
+  width: auto;
+  height: clamp(8rem, 21vw, 21rem);
+}
+
+.shadows p {
+  flex: 1;
+  max-width: 34ch;
+}
+
+.credit--in {
+  padding: 1.5rem var(--gutter) var(--section);
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  .tier .crew {
+    --n: 1;
+    gap: 1rem;
+  }
+
+  .crit {
+    grid-row: auto;
+    grid-template: auto / min(7rem, 36vw) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .crit img {
+    height: 6rem;
+    object-position: 50% 50%;
+  }
+
+  .tier--epic .crit {
+    grid-template-columns: min(9rem, 46vw) minmax(0, 1fr);
+  }
+
+  .tier--epic .crit img {
+    height: 8rem;
+  }
+
+  :is(.tier--legendary, .tier--mythic) .crit {
+    grid-template: auto auto / minmax(0, 1fr);
+  }
+
+  :is(.tier--legendary, .tier--mythic) .crit img {
+    height: 13rem;
+    object-position: 0 100%;
+  }
+
+  .shadows {
+    flex-wrap: wrap;
+  }
+
+  .shadows p {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .tier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 4. Two gates, drawn as blocks between the pictures */
+.gates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.gates li {
+  display: grid;
+  align-content: start;
+}
+
+.gates img {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+
+.gates div {
+  position: relative;
+  padding-top: 2.5rem;
+}
+
+.gates h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.vote {
+  position: absolute;
+  left: 0;
+  top: -1.4rem;
+  padding: 0.45rem 0.8rem 0.4rem;
+  background: var(--grass);
+  color: var(--ink);
+  font: 900 2rem / 1 var(--font-dot);
+  text-transform: uppercase;
+}
+
+.vote--no {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.vote--in {
+  background: var(--gold);
+}
+
+/* 5. Decisions */
+.calls__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.calls__list li {
+  padding-top: 1rem;
+  border-top: 8px solid var(--gold);
+}
+
+.calls__list h3 {
+  margin-bottom: 0.6rem;
+  font: 800 clamp(1.4rem, 1.1rem + 1vw, 2rem) / 1.08 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.calls__list p {
+  max-width: 38ch;
+}
+
+/* 6. Studio. The capture is 991px wide and is never blown up past that */
+.cap {
+  display: grid;
+  grid-template-columns: minmax(0, 991px) minmax(12rem, 1fr);
+  gap: 0.75rem clamp(1rem, 2vw, 2rem);
+  align-items: end;
+}
+
+.cap img {
+  width: 100%;
+}
+
+.log {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  margin-block: clamp(2rem, 4vw, 3.5rem) 1.5rem;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.log time {
+  color: var(--gold);
+  font-family: var(--font-mono);
+}
+
+.proof__note {
+  max-width: 68ch;
+}
+
+.cheat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 2rem clamp(1.5rem, 5vw, 5rem);
+  margin-top: var(--section);
+}
+
+.tally {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+.tally dd b {
+  font: 900 3rem / 1 var(--font-dot);
+}
+
+.tally__sq {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1.75rem));
+  gap: 4px;
+  margin-top: 0.75rem;
+}
+
+.tally__sq i {
+  aspect-ratio: 1;
+  background: #ff8a5c;
+}
+
+.tally__sq--ok i {
+  background: var(--grass);
+}
+
+/* 7. Not finished */
+.todo .head img {
+  justify-self: end;
+  width: min(100%, 26rem);
+}
+
+@media (max-width: 1000px) {
+  .gates,
+  .calls__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .log,
+  .cheat,
+  .cap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .todo .head img {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .gates,
+  .calls__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cap img {
+    height: 16rem;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+}

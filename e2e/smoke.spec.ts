@@ -18,6 +18,7 @@ for (const path of [
   '/work/mouse-shell',
   '/work/switch-audit-tool',
   '/work/prop-firm-research',
+  '/work/cannon-critters',
   '/how-i-work',
 ]) {
   test(`${path} has no serious or critical axe violations`, async ({

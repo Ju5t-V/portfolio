@@ -47,6 +47,7 @@ test('every featured case study returns 200', async ({ request }) => {
     'mouse-shell',
     'switch-audit-tool',
     'prop-firm-research',
+    'cannon-critters',
   ]) {
     expect((await request.get('/work/' + slug)).status()).toBe(200)
   }

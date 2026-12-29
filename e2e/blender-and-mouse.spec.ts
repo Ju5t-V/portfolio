@@ -177,14 +177,14 @@ test('the mouse page stays whole in a browser with no 3D', async ({
   await context.close()
 })
 
-test.describe('gallery cards 09 to 12', () => {
+test.describe('gallery cards 09 to 13', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
 
-  test('count to twelve and name their credits', async ({ page }) => {
+  test('count to thirteen and name their credits', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('html')).toHaveClass(/is-live/)
-    await expect(page.locator('.card')).toHaveCount(12)
-    await expect(page.locator('[data-track-total]')).toHaveText('12')
+    await expect(page.locator('.card')).toHaveCount(13)
+    await expect(page.locator('[data-track-total]')).toHaveText('13')
     await expect(page.locator('.card--i .card__pop-li').last()).toContainText(
       'Santeri Viinamäki',
     )
@@ -193,13 +193,13 @@ test.describe('gallery cards 09 to 12', () => {
     )
   })
 
-  test('load nothing for cards 09 to 12 before the visitor scrolls near them', async ({
+  test('load nothing for cards 09 to 13 before the visitor scrolls near them', async ({
     page,
   }) => {
     const loaded: string[] = []
     page.on('request', (r) => {
       if (
-        /(mouse-shell|blender-product-video|switch-audit-tool|prop-firm-research)(-phone)?\.webp/.test(
+        /(mouse-shell|blender-product-video|switch-audit-tool|prop-firm-research|cannon-critters)(-phone)?\.webp/.test(
           r.url(),
         )
       )
@@ -212,16 +212,16 @@ test.describe('gallery cards 09 to 12', () => {
     await page.evaluate(() => {
       const run = document.querySelector('.work-run')!
       const { top, height } = run.getBoundingClientRect()
-      scrollTo(0, scrollY + top + (6 / 11) * (height - innerHeight))
+      scrollTo(0, scrollY + top + (6 / 12) * (height - innerHeight))
     })
-    await expect.poll(() => loaded.length).toBe(4)
+    await expect.poll(() => loaded.length).toBe(5)
   })
 
   async function lateCardsWait(page: Page) {
     const loaded: string[] = []
     page.on('request', (r) => {
       if (
-        /(mouse-shell|blender-product-video|switch-audit-tool|prop-firm-research)(-phone)?\.webp/.test(
+        /(mouse-shell|blender-product-video|switch-audit-tool|prop-firm-research|cannon-critters)(-phone)?\.webp/.test(
           r.url(),
         )
       )
@@ -235,19 +235,19 @@ test.describe('gallery cards 09 to 12', () => {
     )
     expect(loaded).toEqual([])
     await page.locator('.card--i').scrollIntoViewIfNeeded()
-    await expect.poll(() => loaded.length).toBe(4)
+    await expect.poll(() => loaded.length).toBe(5)
   }
 
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' })
-    test('full-size pictures for 09 to 12 load only after they scroll into view', async ({
+    test('full-size pictures for 09 to 13 load only after they scroll into view', async ({
       page,
     }) => {
       await lateCardsWait(page)
     })
   })
 
-  test('no 3D: full-size pictures for 09 to 12 load only after they scroll into view', async ({
+  test('no 3D: full-size pictures for 09 to 13 load only after they scroll into view', async ({
     baseURL,
   }) => {
     const browser = await chromium.launch({ args: ['--disable-3d-apis'] })

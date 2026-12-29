@@ -10,6 +10,7 @@ for (const path of [
   '/work/mouse-shell',
   '/work/switch-audit-tool',
   '/work/prop-firm-research',
+  '/work/cannon-critters',
   '/how-i-work',
   '/work/csv-import-engine',
   '/work/xauusd-breakout-systems',

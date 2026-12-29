@@ -16,6 +16,7 @@
         "http://localhost:3100/work/crypto-momentum",
         "http://localhost:3100/work/switch-audit-tool",
         "http://localhost:3100/work/prop-firm-research",
+        "http://localhost:3100/work/cannon-critters",
         "http://localhost:3100/how-i-work"
       ],
       "numberOfRuns": 3,

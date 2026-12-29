@@ -378,6 +378,33 @@ const raw: Project[] = [
     ],
     featured: true,
   },
+  {
+    slug: 'cannon-critters',
+    title: 'Cannon Critters',
+    tagline:
+      'A Roblox game where you are the cannonball and catch a critter where you land. In progress, not finished and not published.',
+    status: 'in-progress',
+    period: '2026',
+    role: 'Ideas and decisions; AI agents write the code and build the models',
+    stack: ['Roblox Studio', 'Luau', 'Blender'],
+    problem:
+      'A game where you are the cannonball: land in a nest and you catch a critter. It is not finished and not published.',
+    built: [
+      'A cannon you aim, with a ring that shows where you will land',
+      'Nests where a landing catches a critter, with better odds of a rare one near the middle',
+      'A pen where a caught critter earns coins that buy a stronger cannon',
+    ],
+    results: [],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/cannon-critters/cannon-critters.webp',
+        alt: "Blender renders of the game's models: a Toastferret flying out of a blue cannon, above other critters on green ground.",
+      },
+    ],
+    featured: true,
+  },
 ]
 
 export const projects: readonly Project[] = raw.map((p) =>
