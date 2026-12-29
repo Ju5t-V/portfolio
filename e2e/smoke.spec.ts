@@ -17,12 +17,14 @@ for (const path of [
   '/work/blender-product-video',
   '/work/mouse-shell',
   '/work/switch-audit-tool',
+  '/how-i-work',
 ]) {
   test(`${path} has no serious or critical axe violations`, async ({
     page,
   }) => {
     await page.goto(path)
     if (path === '/') await expect(page.locator('.loader')).toHaveCount(0)
+    await page.waitForLoadState('networkidle')
     const { violations } = await new AxeBuilder({ page }).analyze()
     const bad = violations.filter(
       (v) => v.impact === 'serious' || v.impact === 'critical',

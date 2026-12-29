@@ -28,4 +28,11 @@ describe('llms.txt', () => {
     }
     expect(text).toContain('https://github.com/Ju5t-V')
   })
+
+  it('links the page about how V works with AI agents', () => {
+    const [, section] = text.split('## How I build with AI')
+    expect(section.split('## ')[0]).toContain(
+      `[How I work with AI agents](${absoluteUrl('/how-i-work')}): `,
+    )
+  })
 })

@@ -6,8 +6,8 @@ import { s4Links } from '@/content/s4-links'
 const steps = [
   { label: 'Claude PM', evidence: 'Requirement:' },
   { label: 'Worker agents', evidence: 'Build:' },
-  { label: 'Review', evidence: 'README:' },
   { label: 'Tests', evidence: 'Test:' },
+  { label: 'Review', evidence: 'README:' },
 ]
 
 function CircuitConnector() {
@@ -73,6 +73,9 @@ export function AiWorkflow() {
           )
         })}
       </ul>
+      <a className="home-proof" href="/how-i-work">
+        How I work with AI agents, one ticket followed
+      </a>
     </section>
   )
 }

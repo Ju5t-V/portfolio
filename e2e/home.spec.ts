@@ -135,7 +135,7 @@ test.describe('without JavaScript', () => {
         await expect(card.locator('.card__act')).toHaveText('Open case study')
       }
       await expect(
-        page.locator('.work__hint').getByRole('link'),
+        page.locator('.work__hint').getByRole('link', { name: 'case study' }),
       ).toHaveAttribute('href', '/work/coding-survival')
       const scrollWidth = await page
         .locator('html')
@@ -153,9 +153,7 @@ test.describe('without JavaScript', () => {
       const link = contact.locator(`a[href="${url}"]`)
       await expect(link, id).toHaveCount(1)
     }
-    await contact
-      .getByRole('link', { name: 'About, timeline and how I build with AI' })
-      .click()
+    await contact.getByRole('link', { name: 'About and timeline' }).click()
     await expect(page).toHaveURL(/\/about$/)
     for (const name of ['How I build with AI', 'Timeline']) {
       await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
@@ -421,6 +419,7 @@ test.describe('head and files', () => {
         : {
             '/': 'Voon Shao Zhe — Pit Wall',
             '/about': 'About — Voon Shao Zhe',
+            '/how-i-work': 'How I work with AI agents — Voon Shao Zhe',
           }[path]
       await expect(page).toHaveTitle(title!)
       const canonical = page.locator('link[rel="canonical"]')
@@ -482,7 +481,7 @@ test.describe('head and files', () => {
     }
   })
 
-  test('the sitemap lists home, about and every case study once', async ({
+  test('the sitemap lists home, about, how I work and every case study once', async ({
     request,
   }) => {
     const xml = await (await request.get('/sitemap.xml')).text()
@@ -494,6 +493,7 @@ test.describe('head and files', () => {
       [
         '/',
         '/about',
+        '/how-i-work',
         ...projects.filter((p) => p.featured).map((p) => `/work/${p.slug}`),
       ].sort(),
     )

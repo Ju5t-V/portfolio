@@ -6,6 +6,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl('/'), changeFrequency: 'monthly', priority: 1 },
     { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.8 },
+    {
+      url: absoluteUrl('/how-i-work'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     ...projects
       .filter((p) => p.featured)
       .map((p) => ({

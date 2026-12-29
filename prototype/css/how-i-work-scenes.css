@@ -1,0 +1,461 @@
+/* 4. What each gate caught */
+.sieve {
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.gate {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.25rem, 2.2vw, 2.25rem);
+  border-top: 4px solid var(--ink);
+}
+
+.shot {
+  background: var(--card);
+}
+
+.shot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot .o,
+.shot .k {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.shot .k {
+  stroke-width: 9;
+}
+
+.shot .red {
+  stroke: var(--stamp);
+}
+
+.shot .redfill {
+  fill: var(--stamp);
+}
+
+.shot figcaption {
+  padding: 0.55rem 0.95rem 0.65rem;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.shot figcaption b {
+  font-weight: 500;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.gate__t {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gate h3 {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.gate p {
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 0.95rem + 0.55vw, 1.375rem);
+  line-height: 1.35;
+}
+
+.gate .blind {
+  font-size: 1rem;
+}
+
+/* 5. When it fails */
+.fails .title {
+  max-width: 25ch;
+}
+
+.steps3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.steps3 li {
+  position: relative;
+  min-height: clamp(9rem, 13vw, 12rem);
+  padding: 1.5rem clamp(1.1rem, 1.8vw, 1.75rem);
+  background: var(--card);
+}
+
+.steps3 li:nth-child(2) {
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+.steps3 li:nth-child(3) {
+  margin-top: clamp(3rem, 6vw, 6rem);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.nick {
+  position: absolute;
+  top: -14px;
+  left: 1.1rem;
+  width: 2.25rem;
+  height: 14px;
+  background: var(--stamp);
+}
+
+.nick + .nick {
+  left: 3.75rem;
+}
+
+.nick + .nick + .nick {
+  left: 6.4rem;
+}
+
+.steps3 h3 {
+  font-family: var(--font-mono);
+  font-size: clamp(1.375rem, 0.9rem + 1.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.steps3 p {
+  max-width: 28ch;
+  margin-top: 0.75rem;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  line-height: 1.35;
+}
+
+.st--hw .real {
+  max-width: 40ch;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.sizes,
+.turn,
+.usage,
+.mine {
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.sizes dl {
+  margin-top: 1.5rem;
+}
+
+.sizes dl > div {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 0.25rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: 0.9rem;
+  border-top: 2px solid var(--ink);
+  line-height: 1.35;
+}
+
+.sizes dt {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  font-weight: 500;
+}
+
+.sizes dt b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.sizes div:last-child dt b {
+  background: var(--ink);
+  color: var(--card);
+}
+
+/* 6. Memory: the one dark scene, where the files are the light things */
+.memory {
+  --bg: var(--ink);
+  --tty: var(--ink);
+  --text: var(--copy);
+  --green: var(--rack);
+  --seam: var(--rack);
+}
+
+.files {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+  color: var(--ink);
+}
+
+/* A folder: a tab, then the sheet */
+.files h3 {
+  display: inline-block;
+  padding: 0.6rem 1.75rem 0.4rem 1.1rem;
+  background: var(--rack);
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 100%, 0 100%);
+  font-family: var(--font-mono);
+  font-size: min(clamp(1.25rem, 1rem + 0.8vw, 1.75rem), 6vw);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.files li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: start;
+}
+
+.files p {
+  width: 100%;
+  min-height: 9rem;
+  padding: 1.1rem 1.1rem 1.4rem;
+  background: var(--card);
+  border-top: 6px solid var(--rack);
+  line-height: 1.4;
+}
+
+.turn > p {
+  max-width: 50ch;
+  margin-top: 0.75rem;
+}
+
+.turn ol {
+  margin-top: 1.5rem;
+}
+
+.turn li {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 0.2rem clamp(1.5rem, 4vw, 4rem);
+  align-items: baseline;
+  padding-block: 1rem;
+  border-top: 2px solid var(--rack);
+  line-height: 1.4;
+}
+
+.turn li b {
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.turn li:last-child {
+  padding-inline: 1.1rem;
+  margin-inline: -1.1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* 7. Cost and limits */
+.nums {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr 1.4fr;
+  gap: 1rem clamp(1rem, 3vw, 3rem);
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+.nums div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.nums dd {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 0.5rem + 10vw, 9.5rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.09em;
+}
+
+/* One session as a strip of tape, cut 14 times */
+.reel {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: clamp(3px, 0.5vw, 7px);
+  height: clamp(2.5rem, 6vw, 5.5rem);
+  margin-block: 1.25rem 1.5rem;
+}
+
+.reel i {
+  background: var(--ink);
+}
+
+.copy--two {
+  grid-template-columns: 5fr 7fr;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  max-width: none;
+}
+
+.copy--two p {
+  max-width: 62ch;
+}
+
+.usage > p {
+  max-width: 60ch;
+  margin-top: 0.75rem;
+}
+
+.modes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50fr 30fr 10fr 10fr;
+  gap: 0 var(--gap);
+  margin-top: 1.5rem;
+  line-height: 1.35;
+}
+
+.modes li {
+  display: grid;
+  align-content: start;
+}
+
+.modes li::before {
+  content: '';
+  height: clamp(3rem, 6vw, 5.5rem);
+  margin-bottom: 0.7rem;
+  background: var(--copy);
+}
+
+.modes li:nth-child(2)::before {
+  background: var(--card);
+}
+
+.modes li:nth-child(3)::before {
+  background: var(--ink);
+}
+
+.modes li:nth-child(4)::before {
+  background: var(--stamp);
+}
+
+.modes b {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.modes span {
+  font-size: 0.9375rem;
+}
+
+.modes p {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+}
+
+.mine ul {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem clamp(1rem, 2vw, 2rem);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: clamp(1.375rem, 0.8rem + 1.9vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .files h3 {
+    font-size: min(1.5rem, 3.2vw);
+  }
+}
+
+@media (max-width: 760px) {
+  .gate,
+  .copy--two,
+  .turn li,
+  .sizes dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps3,
+  .files {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps3 {
+    gap: 2rem;
+  }
+
+  .steps3 li:nth-child(n) {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .steps3 li:nth-child(2) {
+    margin-left: 6%;
+  }
+
+  .steps3 li:nth-child(3) {
+    margin-left: 12%;
+  }
+
+  .files p {
+    min-height: 0;
+  }
+
+  .nums {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .nums div:nth-child(2) {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .nums div:nth-child(2) dd {
+    font-size: 26vw;
+  }
+
+  .modes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  /* On a phone the bar comes apart: each part keeps its place and its share of the width */
+  .modes li::before {
+    width: calc(var(--w) * 1%);
+    height: 1.75rem;
+    margin: 0 0 0.4rem calc(var(--from) * 1%);
+  }
+
+  .modes p {
+    margin-top: 0.1rem;
+  }
+
+  .mine ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}

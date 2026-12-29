@@ -1,0 +1,464 @@
+/* 3. One ticket. The board is finished without JS; held, the ticket is carried across it by the scroll */
+.ticket {
+  --row: clamp(6.5rem, 9.4vw, 9.25rem);
+}
+
+.stage {
+  display: grid;
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+  padding: clamp(1rem, 2.4vw, 2.25rem) var(--gutter);
+}
+
+.stage__head {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 0.6rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.ticket .title {
+  max-width: none;
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--gap);
+}
+
+.gates,
+.cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.gates {
+  padding-bottom: 0.3rem;
+}
+
+.gates p {
+  padding-top: 0.45rem;
+  border-top: 4px solid var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.gates b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.rounds {
+  display: grid;
+  gap: var(--gap);
+}
+
+.round {
+  position: relative;
+  display: grid;
+}
+
+.cells {
+  min-height: var(--row);
+}
+
+/* A cell the ticket has been through keeps a pale copy of the card */
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.6rem clamp(0.6rem, 1.2vw, 1.1rem);
+  background: var(--slot);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--copy);
+}
+
+.cell > * {
+  position: relative;
+  z-index: 2;
+}
+
+.cell > .sr-only {
+  position: absolute;
+}
+
+.cell b {
+  font-family: var(--font-mono);
+  font-size: clamp(1.125rem, 0.6rem + 1.15vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.cell--off {
+  grid-column: span var(--s, 1);
+}
+
+/* Until its reason is told, a long slot looks like the single slots around it and gives nothing away */
+.is-held .cell--wide,
+.is-held .round:not(:has(.why.is-on)) .cell--off {
+  --w: calc((100% - (var(--s, 1) - 1) * var(--gap)) / var(--s, 1));
+  background: repeating-linear-gradient(90deg, var(--slot) 0 var(--w), transparent var(--w) calc(var(--w) + var(--gap)));
+}
+
+.cell--off::before {
+  content: none;
+}
+
+.cell--wide {
+  grid-column: span 2;
+}
+
+.cell--back {
+  align-items: center;
+}
+
+.cell .stamp {
+  font-family: var(--font-display);
+  font-size: min(clamp(1.25rem, 0.5rem + 1.45vw, 2.125rem), 2.15vw);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.cell--live::before {
+  background: var(--ink);
+}
+
+.cell--live {
+  color: var(--card);
+}
+
+.cell--live b {
+  font-size: clamp(1.5rem, 0.8rem + 1.9vw, 2.75rem);
+}
+
+/* The way back to the start, as long as the way it had come */
+.round:nth-child(-n + 3) .cells {
+  position: relative;
+}
+
+.round:nth-child(-n + 3) .cells::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: calc(var(--got) * 20%);
+  height: var(--gap);
+  background: var(--stamp);
+  transform: scaleX(var(--back, 1));
+  transform-origin: right;
+}
+
+.round:nth-child(1) {
+  --got: 2;
+}
+
+.round:nth-child(2) {
+  --got: 3;
+}
+
+.round:nth-child(3) {
+  --got: 4;
+}
+
+/* The reason stands in the gates that try never reached */
+.why {
+  align-self: center;
+  max-width: 44ch;
+  font-size: clamp(0.9375rem, 0.7rem + 0.55vw, 1.1875rem);
+  line-height: 1.32;
+}
+
+.why strong {
+  display: block;
+  margin-bottom: 0.2em;
+  font-weight: 500;
+}
+
+.mover {
+  display: none;
+}
+
+@media (min-width: 1001px) {
+  .round > * {
+    grid-area: 1 / 1;
+  }
+
+  .why {
+    position: relative;
+    margin-right: 1.5rem;
+  }
+
+  .round:nth-child(1) .why {
+    margin-left: calc(40% + 1.75rem);
+    font-size: clamp(1.0625rem, 0.6rem + 0.9vw, 1.5rem);
+  }
+
+  .round:nth-child(2) .why {
+    margin-left: calc(60% + 1.5rem);
+  }
+
+  .round:nth-child(3) .why {
+    max-width: none;
+    margin: 0 0.6rem 0 calc(80% + 1rem);
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .round:nth-child(4) > .why {
+    grid-area: 2 / 1;
+    max-width: none;
+    margin-top: 0.9rem;
+  }
+
+  .why--last strong {
+    display: inline;
+  }
+}
+
+@media (max-width: 1000px) {
+  .ticket {
+    --row: 3.25rem;
+  }
+
+  .stage__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gates span,
+  .cell .more {
+    display: none;
+  }
+
+  .gates b {
+    font-family: var(--font-sans);
+    font-size: min(0.875rem, 3.6vw);
+    letter-spacing: -0.01em;
+  }
+
+  .cell {
+    align-items: center;
+    padding: 0.2rem;
+    text-align: center;
+  }
+
+  .cell b,
+  .cell--live b {
+    font-size: min(0.9375rem, 3.5vw);
+  }
+
+  .cell .stamp {
+    font-size: min(1rem, 3.5vw);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .why {
+    max-width: 60ch;
+    padding: 0.6rem 0 0.9rem;
+    font-size: 1rem;
+  }
+}
+
+/* Held: set by the script when the whole board fits the screen */
+.hold.is-held {
+  height: calc(var(--view) + var(--run));
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  grid-template-rows: auto 1fr;
+  height: var(--view);
+}
+
+.is-held .rounds {
+  grid-template-rows: repeat(4, 1fr) auto;
+}
+
+.is-held .cells {
+  min-height: 0;
+}
+
+.is-held .cell::before {
+  opacity: 0;
+}
+
+.is-held .cell.is-on::before {
+  opacity: 1;
+}
+
+.is-held .cell > :not(.sr-only) {
+  opacity: 0;
+}
+
+.is-held .why {
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+
+.is-held .cell.is-on > :not(.sr-only),
+.is-held .why.is-on {
+  opacity: 1;
+}
+
+.is-held .cell.is-on .stamp {
+  animation: strike 0.22s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+
+.is-held .mover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  background: var(--card);
+  will-change: transform;
+}
+
+/* At rest the marks print on top of the ticket; sent back, it is lifted over the board */
+.is-held .mover.is-lifted {
+  z-index: 3;
+}
+
+.mover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(var(--filled, 0));
+  transform-origin: left;
+}
+
+.mover b {
+  position: absolute;
+  inset: 0 -7px auto;
+  overflow: hidden;
+  padding: 0.28rem 0.6rem;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Sent back, the ticket takes its stamp along */
+.mover .stamp {
+  position: absolute;
+  inset: 1.9rem 0 0.6rem;
+  width: max-content;
+  height: max-content;
+  margin: auto;
+  font-size: min(clamp(1.25rem, 0.5rem + 1.45vw, 2.125rem), 2.15vw);
+  font-style: normal;
+  letter-spacing: -0.02em;
+  visibility: hidden;
+}
+
+.mover.is-lifted .stamp {
+  visibility: visible;
+}
+
+/* One red tab for every time it was sent back */
+.mover i {
+  position: absolute;
+  top: -9px;
+  left: calc(6px + var(--k) * 22px);
+  width: 16px;
+  height: 12px;
+  background: var(--stamp);
+  scale: 1 0;
+  transform-origin: bottom;
+  transition: scale 0.2s var(--ease-out);
+}
+
+.mover i.is-on {
+  scale: 1;
+}
+
+@media (min-width: 1001px) {
+  .is-held > .stage {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+
+  .is-held .rounds {
+    grid-template-rows: repeat(4, minmax(6.25rem, min(8.5rem, 12vh))) auto;
+  }
+
+  .is-held .cells {
+    min-height: 6.25rem;
+  }
+
+  .is-held .cell {
+    padding-top: 1.9rem;
+  }
+
+  .is-held .round:nth-child(4) {
+    display: contents;
+  }
+
+  .is-held .round:nth-child(4) > .cells {
+    grid-area: 4 / 1;
+  }
+
+  .is-held .round:nth-child(4) > .why {
+    grid-area: 5 / 1;
+    margin-top: 0.4rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .is-held .round {
+    display: contents;
+  }
+
+  .is-held .why {
+    grid-area: 5 / 1;
+    align-self: start;
+    padding: 0.5rem 0 0;
+  }
+
+  .is-held .cells {
+    min-height: 2.75rem;
+  }
+
+  .mover b {
+    inset: 0 -3px auto;
+    height: 6px;
+    padding: 0;
+    text-indent: 100%;
+  }
+
+  .mover .stamp {
+    inset: 0;
+    width: min-content;
+    font-size: min(1rem, 3.5vw);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .mover i {
+    top: -6px;
+    left: calc(3px + var(--k) * 13px);
+    width: 10px;
+    height: 7px;
+  }
+}

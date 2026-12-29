@@ -1,7 +1,13 @@
 import { principles } from '../content/principles'
 import { profile } from '../content/profile'
 import { projects } from '../content/projects'
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from './site'
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_PAGES,
+  SITE_URL,
+  absoluteUrl,
+} from './site'
 
 export function buildLlmsTxt(): string {
   const { education, internship, certifications, socials } = profile
@@ -19,6 +25,7 @@ export function buildLlmsTxt(): string {
     '## How I build with AI',
     '',
     ...principles.map(({ text }) => `- ${text}`),
+    `- [How I work with AI agents](${absoluteUrl('/how-i-work')}): ${SITE_PAGES['/how-i-work'].description}`,
     '',
     '## Projects',
     '',

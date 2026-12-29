@@ -12,6 +12,7 @@ export const rebuiltPages = {
   'fibonacci-bos-indicator.html': '/work/fibonacci-bos-indicator',
   'crypto-momentum.html': '/work/crypto-momentum',
   'switch-audit-tool.html': '/work/switch-audit-tool',
+  'how-i-work.html': '/how-i-work',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

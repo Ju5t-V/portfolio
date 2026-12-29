@@ -16,7 +16,12 @@ import { PLATES } from '../prototype/js/switch-audit-data.js'
 import { rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
 import { SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from '../src/lib/site'
 import backtest from '../src/content/xauusd-backtest.json'
-import { buildRebuild, localRefs, renderPage } from './build-rebuild'
+import {
+  buildRebuild,
+  localRefs,
+  renderHead,
+  renderPage,
+} from './build-rebuild'
 import onebar from '../src/content/studies/onebar-gold-ea.json'
 import { groupDigits } from '../src/components/work/backtest-format'
 import { HELD_OUT_LAST, withReport as withOnebar } from './onebar-report'
@@ -42,7 +47,9 @@ describe('the rebuilt pages', () => {
       const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>/g)]
       expect(inline.every(([, attrs]) => attrs.includes('ld+json'))).toBe(true)
       expect(html).not.toMatch(/\son[a-z]+="/)
-      expect(html).not.toMatch(/prototype|P12|not the live site/i)
+      expect(html.replace(/ticket P12\.4d/gi, '')).not.toMatch(
+        /prototype|P12|not the live site/i,
+      )
     },
   )
 
@@ -50,13 +57,27 @@ describe('the rebuilt pages', () => {
     const html = render(file)
     const url = absoluteUrl(rebuiltPages[file])
     const project = projects.find(({ slug }) => url.endsWith(`/work/${slug}`))
+    const own = {
+      'how-i-work.html': {
+        title: 'How I work with AI agents — Voon Shao Zhe',
+        description:
+          'I own the goal and the decisions, a project manager agent hands out the work, and the proof decides.',
+      },
+    }[file as string] ?? {
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+    }
     expect(html).toContain(`<link rel="canonical" href="${url}" />`)
     expect(html).toContain(
-      project ? `<title>${project.title} — ` : `<title>${SITE_TITLE}</title>`,
+      project ? `<title>${project.title} — ` : `<title>${own.title}</title>`,
     )
     expect(html).toContain(
-      `name="description" content="${project?.tagline ?? SITE_DESCRIPTION}"`,
+      `name="description" content="${project?.tagline ?? own.description}"`,
     )
+  })
+
+  it('refuses a page it has no title for', () => {
+    expect(() => renderHead('nope.html' as never)).toThrow('nope.html')
   })
 
   it('keeps gallery copy in step with the project content', () => {

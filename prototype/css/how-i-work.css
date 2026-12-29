@@ -1,0 +1,412 @@
+/* How I work: job cards in a planning rack. Pale card = checked and passed on, red = sent back, black = settled */
+.st--hw {
+  color-scheme: light;
+  --rack: #aab55c;
+  --slot: #96a14a;
+  --copy: #dde2b4;
+  --card: #fffdf4;
+  --ink: #191d0a;
+  --stamp: #b3150f;
+  --bg: var(--rack);
+  --tty: var(--rack);
+  --text: var(--ink);
+  --muted: var(--ink);
+  --green: var(--ink);
+  --red: var(--ink);
+  --line: var(--ink);
+  --seam: var(--ink);
+  --gutter: clamp(1rem, 4.4vw, 4rem);
+  --gap: clamp(4px, 0.6vw, 8px);
+}
+
+.st--hw main section {
+  overflow-x: clip;
+}
+
+.st--hw .line {
+  border-block-width: 2px;
+}
+
+.title {
+  max-width: 21ch;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 1.1rem + 3vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 30ch;
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.st--hw .lead {
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.note {
+  max-width: 66ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 0.24em 0.42em 0.2em;
+  background: var(--stamp);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -4deg;
+}
+
+.stamp--live {
+  background: var(--ink);
+  color: var(--card);
+  rotate: 0deg;
+}
+
+/* 1. Title */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 3rem);
+}
+
+.hero__in {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, 3rem) var(--gutter);
+}
+
+.hero__words {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+.st--hw .hero__title {
+  font-size: clamp(3rem, 0.6rem + 8.4vw, 8.25rem);
+}
+
+.st--hw .hero__tag {
+  max-width: 34ch;
+  font-weight: 500;
+}
+
+.job {
+  position: relative;
+  rotate: 2.5deg;
+}
+
+/* The T of a T-card: the head is wider than the body, so it hangs in the rack */
+.job__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+}
+
+.job__body {
+  margin-inline: 1.1rem;
+  padding: clamp(1rem, 1.8vw, 1.75rem);
+  background: var(--card);
+}
+
+.job__what {
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.job__log {
+  margin-top: 0.5rem;
+}
+
+.job__log li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(2.6rem, 4.6vw, 4.25rem);
+  border-bottom: 2px solid var(--ink);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+}
+
+.job__log li:last-child {
+  border: 0;
+}
+
+.job__log .stamp {
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.125rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job {
+    animation: hang 0.7s var(--ease-out) backwards;
+  }
+
+  .job__log .stamp {
+    animation: strike 0.24s cubic-bezier(0.3, 0, 0.2, 1) calc(0.75s + var(--i) * 0.34s) backwards;
+  }
+}
+
+@keyframes hang {
+  from {
+    transform: translateY(-3rem) rotate(-5deg);
+  }
+}
+
+@keyframes strike {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* 2. The crew */
+.crew .wrap {
+  display: grid;
+  gap: clamp(1.75rem, 3.4vw, 3.25rem);
+}
+
+.chain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.tcard {
+  position: relative;
+}
+
+.tcard h3 {
+  padding: 0.7rem 1.1rem;
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.tcard p {
+  min-height: 6.25rem;
+  margin-inline: 1.1rem;
+  padding: 0.9rem 1.1rem 1.1rem;
+  background: var(--card);
+  line-height: 1.4;
+}
+
+/* The hand-over from me to the PM */
+.tcard--me::after {
+  content: '';
+  position: absolute;
+  top: 1.35rem;
+  left: 100%;
+  width: 3rem;
+  height: 4px;
+  background: var(--ink);
+}
+
+.rack {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1rem;
+  background: var(--slot);
+}
+
+.slot h3 {
+  padding: 0.7rem 0.85rem;
+  border-top: 4px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.slot ul {
+  display: grid;
+  gap: 6px;
+}
+
+.tc {
+  --face: var(--card);
+  --type: var(--ink);
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 7.6rem;
+  margin-inline: 0.85rem;
+  padding: 0.1rem 0 0.7rem;
+  color: var(--type);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  background: var(--face);
+}
+
+.tc > * {
+  padding-inline: 0.75rem;
+}
+
+.tc b {
+  margin: 0 -0.85rem 0.45rem;
+  padding: 0.5rem 0.85rem 0.45rem;
+  border-bottom: 2px solid var(--type);
+  background: var(--face);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.tc small {
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+}
+
+.tc--s {
+  --face: var(--copy);
+}
+
+.tc--l {
+  --face: var(--ink);
+  --type: var(--card);
+}
+
+/* 8. Exit */
+.exit {
+  --bg: var(--ink);
+  --tty: var(--ink);
+  --text: var(--rack);
+  --muted: var(--rack);
+  --green: var(--rack);
+  --seam: var(--rack);
+  --line: var(--rack);
+  --red: var(--rack);
+}
+
+.exit .line {
+  border-top: 0;
+}
+
+.st--hw .menu__row:focus-visible,
+.st--hw .menu__row:focus-visible .label {
+  background: var(--rack);
+  color: var(--ink);
+}
+
+.st--hw .menu__row:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (hover: hover) {
+  .st--hw .menu__row:hover,
+  .st--hw .menu__row:hover .label {
+    background: var(--rack);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 1000px) {
+  .rack {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .slot {
+    grid-column: span 2;
+  }
+
+  .slot:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__in,
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+  }
+
+  .hero__in {
+    gap: 1.5rem;
+  }
+
+  .job {
+    rotate: 1.2deg;
+  }
+
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .tcard p {
+    min-height: 0;
+  }
+
+  .tcard--me::after {
+    top: 100%;
+    left: 2.2rem;
+    width: 4px;
+    height: 1.75rem;
+  }
+
+  .slot.slot {
+    grid-column: 1 / -1;
+  }
+
+  .tc {
+    grid-template-columns: 1fr auto;
+    gap: 0 0.5rem;
+    min-height: 0;
+  }
+
+  .tc b {
+    grid-column: 1 / -1;
+  }
+
+  .tc span {
+    padding-right: 0;
+  }
+
+  .tc small {
+    margin-top: 0.1rem;
+  }
+}

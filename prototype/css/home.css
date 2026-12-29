@@ -104,6 +104,10 @@
   max-width: 52ch;
 }
 
+.chrome__br a {
+  white-space: nowrap;
+}
+
 /* Gallery */
 .work {
   position: relative;

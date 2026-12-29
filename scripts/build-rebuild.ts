@@ -22,12 +22,7 @@ import {
   projectJsonLd,
   workMeta,
 } from '../src/lib/seo'
-import {
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_TITLE,
-  absoluteUrl,
-} from '../src/lib/site'
+import { SITE_NAME, SITE_PAGES, absoluteUrl } from '../src/lib/site'
 
 const ASSET_DIRS = ['assets', 'css', 'fonts', 'js', 'vendor']
 
@@ -50,16 +45,14 @@ const escapeHtml = (text: string) =>
 
 export function renderHead(file: RebuiltFile): string {
   const project = featured.find((p) => `/work/${p.slug}` === rebuiltPages[file])
-  if (!project && file !== 'index.html') {
-    throw new Error(`${file} has no featured project`)
+  const path = rebuiltPages[file]
+  const page = SITE_PAGES[path as keyof typeof SITE_PAGES]
+  if (!project && !page) {
+    throw new Error(`${file} has no featured project or site page`)
   }
   const { title, description, url } = project
     ? workMeta(project)
-    : {
-        title: SITE_TITLE,
-        description: SITE_DESCRIPTION,
-        url: absoluteUrl('/'),
-      }
+    : { ...page, url: absoluteUrl(path) }
   const image = absoluteUrl(ogImage.path)
   const meta = [
     ['name', 'description', description],

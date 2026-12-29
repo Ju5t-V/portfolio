@@ -1,6 +1,6 @@
 export const principles = [
   {
-    text: 'AI writes, I verify: tests and review before merge.',
+    text: 'AI writes, and nothing counts until it is proven: tests and review before release.',
     evidence: 'Verify:',
   },
   {
