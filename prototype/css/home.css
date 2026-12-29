@@ -105,6 +105,8 @@
 }
 
 .chrome__br a {
+  display: inline-block;
+  line-height: 1.5rem;
   white-space: nowrap;
 }
 
