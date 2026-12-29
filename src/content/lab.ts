@@ -42,6 +42,20 @@ const raw: LabItem[] = [
     summary: 'Android lap tracker.',
     status: 'design',
   },
+  {
+    slug: 'screen-mirror',
+    title: 'Screen mirror',
+    summary:
+      'Windows tool in Rust and Direct3D 11 that shows a live, flipped copy of a monitor, so it reads correctly in a real mirror. 11 unit and 2 screen tests pass; delay, refresh rate and unplugging a monitor are not tested yet.',
+    status: 'in-progress',
+  },
+  {
+    slug: 'vesa-mount-plate',
+    title: 'VESA mount plate',
+    summary:
+      'A 240 × 182 mm adapter plate for a monitor arm, for my own desk. Designed and strength-checked by calculation; not printed yet.',
+    status: 'design',
+  },
 ]
 
 export const lab: readonly LabItem[] = raw.map((i) => labItemSchema.parse(i))

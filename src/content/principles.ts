@@ -4,8 +4,8 @@ export const principles = [
     evidence: 'Verify:',
   },
   {
-    text: 'Cross-review: Claude reviews Codex’s work, Codex reviews Claude’s.',
-    evidence: 'Cross-review:',
+    text: 'No agent reviews its own work: a separate reviewer gets only the ticket and the diff.',
+    evidence: 'Review:',
   },
   {
     text: 'Nothing invented ships: a confirm gate blocks unverified content.',

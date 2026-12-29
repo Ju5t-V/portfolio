@@ -5,7 +5,7 @@ import { s4Links } from '@/content/s4-links'
 
 const steps = [
   { label: 'Claude PM', evidence: 'Requirement:' },
-  { label: 'Codex agents + sub-agents', evidence: 'Build:' },
+  { label: 'Worker agents', evidence: 'Build:' },
   { label: 'Review', evidence: 'README:' },
   { label: 'Tests', evidence: 'Test:' },
 ]

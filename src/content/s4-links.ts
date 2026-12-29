@@ -34,9 +34,8 @@ const raw: S4Link[] = [
     verified: true,
   },
   {
-    label:
-      'Cross-review: the review rules this site was built under (README.md)',
-    url: 'https://github.com/Ju5t-V/portfolio/blob/83f69249abf2c53e91a679f8bab3e5aaef925898/README.md#L75-L80',
+    label: 'Review: the review rules this site is built under (README.md)',
+    url: 'https://github.com/Ju5t-V/portfolio/blob/f19a916a0d44722a32b25c13c25c2a68368d4e4d/README.md#L72-L77',
     verified: true,
   },
   {
