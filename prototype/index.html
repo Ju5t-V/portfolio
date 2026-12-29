@@ -67,7 +67,7 @@
         <div class="work__head">
           <p class="label">02 / Index</p>
           <h2 id="work-title" class="work__title">Selected work</h2>
-          <p class="work__count" aria-hidden="true">10</p>
+          <p class="work__count" aria-hidden="true">11</p>
           <p class="label work__hint">Each plate opens its case study. Coding Survival plays a demo first, or <a href="coding-survival.html">read its case study</a>.</p>
         </div>
 
@@ -300,9 +300,33 @@
             </a>
             <div class="card__meta"><span class="sig" data-sig="shell"></span><span class="label"><span class="card__status">Design · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
           </li>
+
+          <li class="card card--k">
+            <a class="card__hit" href="switch-audit-tool.html" data-open>
+              <span class="card__index">11</span>
+              <span class="card__media">
+                <picture class="late">
+                  <source media="(max-width: 760px)" data-srcset="assets/switch-audit-tool-phone.webp" />
+                  <img src="assets/switch-audit-tool-tiny.webp" data-src="assets/switch-audit-tool.webp" alt="The app after a demo scan of 27 fake switches: 558 rows, with unauthorized ports in red and ports with no session in yellow, above the words &quot;Demo data: 27 fake switches and a fake ServiceNow&quot;." width="1600" height="900" decoding="async" />
+                </picture>
+                <noscript><picture><source media="(max-width: 760px)" srcset="assets/switch-audit-tool-phone.webp" /><img src="assets/switch-audit-tool.webp" alt="The app after a demo scan of 27 fake switches: 558 rows, with unauthorized ports in red and ports with no session in yellow, above the words &quot;Demo data: 27 fake switches and a fake ServiceNow&quot;." width="1600" height="900" /></picture></noscript>
+              </span>
+              <span class="card__info">
+                <span class="card__title">Switch Audit Tool</span>
+                <span class="card__tag">A Windows app that asks a list of Cisco switches what is plugged in, and writes it all in one table.</span>
+                <span class="card__pop card__pop-role">Directed a Claude PM, which ran Codex and Claude workers</span>
+                <span class="card__pop card__pop-stack"><span>Python 3.12</span><span>Netmiko</span><span>CustomTkinter</span><span>PyInstaller</span><span>pytest</span></span>
+                <span class="card__pop card__pop-h">Built</span>
+                <span class="card__pop card__pop-li">A read-only scan that writes one row per connected port to a CSV file</span>
+                <span class="card__pop card__pop-li">Quick actions for one port at a time, with a preview, a confirm and a change log</span>
+                <span class="card__pop card__pop-li">A compare tab that checks a scan against a ServiceNow device list</span>
+              </span>
+            </a>
+            <div class="card__meta"><span class="sig" data-sig="chunks"></span><span class="label"><span class="card__status">Experiment · 2026</span><span class="card__sep"> · </span><span class="card__act">Open case study</span></span></div>
+          </li>
         </ol>
         <div class="track" aria-hidden="true">
-          <p class="track__now"><span data-track-n>01</span><span class="track__of"> / <span data-track-total>10</span></span></p>
+          <p class="track__now"><span data-track-n>01</span><span class="track__of"> / <span data-track-total>11</span></span></p>
           <div class="track__copy" data-track-copy>
             <p class="track__title" data-track-title></p>
             <p class="track__tag" data-track-tag></p>

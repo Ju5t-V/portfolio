@@ -107,7 +107,7 @@ if (!reduced && has3d) {
   mountOnceScrolled();
 }
 
-// Cards 09 and 10 fetch their pictures only when the visitor gets near them: the gallery's focus on cards 7 and up, or the cards scrolling into view when there is no gallery.
+// Cards 09 to 11 fetch their pictures only when the visitor gets near them: the gallery's focus on cards 7 and up, or the cards scrolling into view when there is no gallery.
 function wakeLate() {
   for (const el of document.querySelectorAll('.late > *')) {
     if (el.dataset.srcset) el.srcset = el.dataset.srcset;
@@ -148,7 +148,7 @@ const galleryP = reduced || !has3d
         pulls: phone.pulls,
         onFocus(i) {
           focused = i;
-          if (i >= cards.length - 4) wakeLate();
+          if (i >= 6) wakeLate();
           syncPlayers();
         },
       }),

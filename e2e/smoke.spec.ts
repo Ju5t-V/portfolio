@@ -16,6 +16,7 @@ for (const path of [
   '/work/pkr-uhf2w-radio',
   '/work/blender-product-video',
   '/work/mouse-shell',
+  '/work/switch-audit-tool',
 ]) {
   test(`${path} has no serious or critical axe violations`, async ({
     page,

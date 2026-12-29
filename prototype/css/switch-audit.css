@@ -1,0 +1,353 @@
+/* The app paints an orange banner in demo mode. The page wears it until the limits, where the demo ends */
+.st--sw {
+  color-scheme: light;
+  --demo: #e8710a;
+  --ink: #0b1018;
+  --bad: #b8102a;
+  --odd: #ffd21f;
+  --lit: #74e6a8;
+  --bg: var(--demo);
+  --tty: transparent;
+  --text: var(--ink);
+  --muted: var(--ink);
+  --green: var(--ink);
+  --red: var(--ink);
+  --line: var(--ink);
+  --seam: transparent;
+}
+
+.on-ink {
+  --bg: var(--ink);
+  --text: #ffffff;
+  --muted: #b9c3d1;
+  --green: var(--demo);
+  --red: var(--demo);
+  --line: #46566e;
+}
+
+.on-paper {
+  --bg: #ffffff;
+}
+
+.on-steel {
+  --bg: #c3ced9;
+}
+
+.st--sw .line {
+  border-block: 0;
+  background: none;
+}
+
+.st--sw .line__bar {
+  background: linear-gradient(90deg, var(--green) calc(var(--n) * 14px), color-mix(in srgb, var(--green) 30%, var(--bg)) 0);
+}
+
+.st--sw .bios dt::after {
+  border-bottom-color: currentColor;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.2rem + 5vw, 5.75rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.title--s {
+  font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);
+  line-height: 1;
+}
+
+.note {
+  max-width: 58ch;
+}
+
+/* Label-maker tape: beside every picture made of demo data */
+.tape {
+  width: fit-content;
+  padding: 0.3rem 0.7rem;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.on-ink .tape,
+.on-paper .tape {
+  background: var(--demo);
+  color: var(--ink);
+}
+
+/* 1. The front of one switch */
+.front {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: var(--section);
+}
+
+.front__words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+  gap: 1.25rem clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  padding: 0 var(--gutter);
+}
+
+.front__plate {
+  overflow: hidden;
+  padding-left: var(--gutter);
+}
+
+.plate {
+  display: block;
+  width: max(100%, 58rem);
+  height: auto;
+}
+
+.plate__face {
+  fill: var(--ink);
+}
+
+.plate__name {
+  fill: #ffffff;
+  font: 900 40px var(--font-dot);
+}
+
+.plate__sub {
+  fill: #b9c3d1;
+  font: 500 17px var(--font-mono);
+}
+
+.jack__hole {
+  fill: #2c394b;
+}
+
+.is-off .jack__hole,
+.jack__up {
+  fill: none;
+  stroke: #56677f;
+  stroke-width: 2;
+}
+
+.jack__plug {
+  fill: #dfe6ee;
+}
+
+.jack__lamp {
+  fill: none;
+  stroke: var(--lit);
+  stroke-width: 6;
+}
+
+.is-u .jack__lamp {
+  stroke: #ff5a5f;
+}
+
+.is-n .jack__lamp {
+  stroke: var(--odd);
+}
+
+.front__plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem var(--gutter) 0 0;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.key li::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  border: 3px solid var(--ink);
+  background: var(--lit);
+  vertical-align: -0.05em;
+}
+
+.key .key--n::before {
+  background: linear-gradient(90deg, var(--odd) 34%, var(--ink) 0 66%, var(--odd) 0);
+}
+
+.key .key--u::before {
+  background: #ff5a5f;
+}
+
+.front .bios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 5vw, 5rem);
+  padding: 0 var(--gutter);
+}
+
+/* 2. Three answers, one row */
+.job .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.job .head {
+  margin-bottom: 0.5rem;
+}
+
+.slips {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1.1fr;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.slip {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem 1.4rem;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.slip h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.slip__cmd {
+  color: #b9c3d1;
+  font-size: 0.9375rem;
+}
+
+.slip__cmd::before {
+  content: '# ';
+  font-family: var(--font-mono);
+}
+
+.slip__out {
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+.slip mark,
+.chip {
+  display: inline-block;
+  padding: 0 0.3em;
+  background: var(--demo);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.slip mark {
+  margin-inline: -0.1em;
+}
+
+.sheet {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: #ffffff;
+}
+
+.sheet__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+}
+
+.sheet__row dt {
+  padding-bottom: 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.sheet__row dd {
+  font-size: clamp(1rem, 0.75rem + 0.45vw, 1.1875rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1000px) {
+  .slips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .head,
+  .front__words,
+  .front .bios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .sheet__row div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #c3ced9;
+  }
+
+  .sheet__row dt {
+    padding: 0;
+  }
+}
+
+/* The plugs go in, port by port, as the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .jack__plug,
+  .jack__lamp {
+    animation: plug 0.35s var(--ease-out) calc(0.25s + var(--i) * 45ms) backwards;
+  }
+
+  .jack__lamp {
+    animation-name: lamp;
+    animation-delay: calc(0.5s + var(--i) * 45ms);
+  }
+}
+
+@keyframes plug {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes lamp {
+  from {
+    opacity: 0;
+  }
+}

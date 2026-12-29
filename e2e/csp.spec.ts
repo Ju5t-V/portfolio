@@ -8,6 +8,7 @@ for (const path of [
   '/work/pkr-uhf2w-radio',
   '/work/blender-product-video',
   '/work/mouse-shell',
+  '/work/switch-audit-tool',
   '/work/csv-import-engine',
   '/work/xauusd-breakout-systems',
   '/work/onebar-gold-ea',

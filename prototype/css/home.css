@@ -190,6 +190,7 @@
 .card--h { grid-column: 9 / span 4; margin-top: 18%; }
 .card--i { grid-column: 1 / span 5; }
 .card--j { grid-column: 7 / span 6; margin-top: 12%; }
+.card--k { grid-column: 2 / span 5; }
 
 .card__hit {
   all: unset;

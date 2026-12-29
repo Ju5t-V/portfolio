@@ -272,8 +272,7 @@ const raw: Project[] = [
       'One product photo in, a 15 to 17 second vertical video out, built in Blender from a node graph.',
     status: 'in-progress',
     period: '2026',
-    role:
-      'Directed a Claude PM, which ran Claude workers, with Codex workers early on',
+    role: 'Directed a Claude PM, which ran Claude workers, with Codex workers early on',
     stack: ['Blender', 'Python', 'TripoSR', 'ffmpeg'],
     problem:
       'Turn one product photo into a short product video without modelling by hand: a photo goes in, and a finished 1080x1920 H.264 video of 15 to 17 s comes out.',
@@ -316,6 +315,37 @@ const raw: Project[] = [
         type: 'image',
         src: '/work/mouse-shell/changes.webp',
         alt: 'One stiffened shell from the front, underneath and the side, with the added parts in orange, the slimmed parts in blue and the angled button in green.',
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: 'switch-audit-tool',
+    title: 'Switch Audit Tool',
+    tagline:
+      'A Windows app that asks a list of Cisco switches what is plugged in, and writes it all in one table.',
+    status: 'experiment',
+    period: 'Nov to Dec 2026',
+    role: 'Directed a Claude PM, which ran Codex and Claude workers',
+    stack: ['Python 3.12', 'Netmiko', 'CustomTkinter', 'PyInstaller', 'pytest'],
+    problem:
+      'By hand, you type three commands on every switch and line up the answers, port by port. This app does that for a whole list. It is an experiment, and everything shown here is demo data: 27 fake switches and a fake ServiceNow.',
+    built: [
+      'A read-only scan that writes one row per connected port to a CSV file',
+      'Quick actions for one port at a time, with a preview, a confirm and a change log',
+      'A compare tab that checks a scan against a ServiceNow device list',
+      'A demo mode with 27 fake switches and a fake ServiceNow',
+    ],
+    results: [
+      '458 tests passed, plus 12 against the running fake switches (9 December 2026)',
+      'Compare has never run against a real ServiceNow',
+    ],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/switch-audit-tool/scan.webp',
+        alt: 'The app after a demo scan: 27 fake switches, 558 rows, with unauthorized ports in red and ports with no session in yellow.',
       },
     ],
     featured: true,

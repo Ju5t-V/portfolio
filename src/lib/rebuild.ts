@@ -11,6 +11,7 @@ export const rebuiltPages = {
   'qqq-opening-range-breakout.html': '/work/qqq-opening-range-breakout',
   'fibonacci-bos-indicator.html': '/work/fibonacci-bos-indicator',
   'crypto-momentum.html': '/work/crypto-momentum',
+  'switch-audit-tool.html': '/work/switch-audit-tool',
 } as const
 
 export type RebuiltFile = keyof typeof rebuiltPages

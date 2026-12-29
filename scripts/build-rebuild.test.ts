@@ -12,6 +12,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { projects } from '../src/content/projects'
+import { PLATES } from '../prototype/js/switch-audit-data.js'
 import { rebuiltFiles, rebuiltPages } from '../src/lib/rebuild'
 import { SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from '../src/lib/site'
 import backtest from '../src/content/xauusd-backtest.json'
@@ -214,10 +215,43 @@ describe('the Blender and mouse pages', () => {
 
   it('lists every project once in the gallery, counted to the card', () => {
     const html = read('index.html')
-    const cards = html.match(/<li class="card card--[a-j]">/g) ?? []
-    expect(cards).toHaveLength(10)
-    expect(html).toContain('data-track-total>10<')
-    expect(read('css/gallery-phone.css')).toContain("content: ' / 10'")
+    const cards = html.match(/<li class="card card--[a-k]">/g) ?? []
+    expect(cards).toHaveLength(11)
+    expect(html).toContain('data-track-total>11<')
+    expect(read('css/gallery-phone.css')).toContain("content: ' / 11'")
+  })
+})
+
+describe('the Switch Audit page', () => {
+  it('previews the five commands the app sends, one per line', () => {
+    const html = readFileSync(join(prototype, 'switch-audit-tool.html'), 'utf8')
+    const block = html.match(/<pre><code>(configure[\s\S]*?)<\/code>/)?.[1]
+    expect(block?.split(/\r?\n/)).toEqual([
+      'configure terminal',
+      'interface Gi1/0/4',
+      'switchport access vlan 130',
+      'end',
+      'clear authentication sessions interface Gi1/0/4',
+    ])
+  })
+
+  it('prints the scan figures its own data gives', () => {
+    const html = readFileSync(join(prototype, 'switch-audit-tool.html'), 'utf8')
+    const ports = PLATES.join('')
+    const count = (state: RegExp) => (ports.match(state) ?? []).length
+    const printed = (name: string) =>
+      Number(html.match(new RegExp(`data-n="${name}">(\\d+)<`))?.[1])
+    expect(printed('rows')).toBe(count(/[aun]/g))
+    expect(printed('unauthorized')).toBe(count(/u/g))
+    expect(printed('nosession')).toBe(count(/n/g))
+    const sums = [
+      ...html.matchAll(/<dt>(?:Match|Missing|Different name)<\/dt><dd>(\d+)</g),
+    ]
+    const [match, missing, renamed] = sums.map(([, n]) => Number(n))
+    expect([missing, renamed]).toEqual([PLATES.length, PLATES.length])
+    expect(html).toContain(
+      `${match + missing + renamed} of the ${count(/[aun]/g)} rows`,
+    )
   })
 })
 

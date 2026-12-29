@@ -1,0 +1,596 @@
+/* 3. The scan */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.stage > :not(.line) {
+  margin-inline: var(--gutter);
+}
+
+.scan__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.scan .scan__head .title {
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.75rem);
+}
+
+.says {
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.4;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.tally div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0.35rem 0.75rem 0.5rem;
+}
+
+.tally .is-unauthorized {
+  background: var(--bad);
+}
+
+.tally .is-nosession {
+  background: var(--odd);
+  color: var(--ink);
+}
+
+.tally dt {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.tally dd {
+  font-family: var(--font-mono);
+  font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.view img {
+  width: 100%;
+  height: auto;
+}
+
+.stage > .tape {
+  justify-self: start;
+}
+
+/* Held: native sticky, only when all of the stage fits the screen */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  height: max(var(--need), min(var(--view), 100svh));
+  padding-bottom: 1rem;
+}
+
+.is-held .says li {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+}
+
+.is-held .says .is-on {
+  visibility: visible;
+}
+
+.is-held .view {
+  position: relative;
+}
+
+.is-held .view picture {
+  display: none;
+}
+
+.view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scan__after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 2.5rem clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.look {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.cmds {
+  font-size: 0.9375rem;
+}
+
+.cmds li {
+  padding: 0.5rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+.cmds small {
+  font-size: 0.875rem;
+}
+
+.shot__pan {
+  overflow-x: auto;
+}
+
+.shot__pan img {
+  width: 100%;
+  min-width: 46rem;
+  height: auto;
+}
+
+.shot figcaption,
+.dialog figcaption {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 62ch;
+  padding-top: 0.75rem;
+}
+
+/* 4. Four gates */
+.gate ol {
+  display: grid;
+  grid-template-columns: 1.1fr 1.35fr 1.1fr 1fr;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-height: 21rem;
+  padding: 1.25rem clamp(1rem, 1.7vw, 1.75rem) 1.5rem;
+  background: #1b2432;
+}
+
+.step + .step {
+  border-left: 2px solid var(--ink);
+}
+
+.step h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.step__body {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.step pre {
+  margin: 0.75rem 0 0;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* The barrier in front of a step that is not open yet */
+.step::after {
+  content: 'Locked';
+  position: absolute;
+  inset: 4.25rem 0 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, var(--demo) 0 18px, var(--ink) 18px 36px);
+  color: transparent;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.step.is-shut::after {
+  transform: none;
+}
+
+.step.is-shut .step__body {
+  visibility: hidden;
+}
+
+.gate fieldset {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gate legend {
+  padding: 0 0 0.6rem;
+}
+
+.gate label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6d7f99;
+  line-height: 1.35;
+}
+
+.gate label b {
+  display: block;
+  font-family: var(--font-mono);
+}
+
+.gate label:has(:checked) {
+  border-color: var(--demo);
+}
+
+.gate input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--demo);
+}
+
+.btn {
+  min-height: 2.9rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--demo);
+  border-radius: 0;
+  background: var(--demo);
+  color: var(--ink);
+  font: 600 1rem/1.25 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn--quiet {
+  border-color: #8fa0b8;
+  background: transparent;
+  color: #ffffff;
+}
+
+.on-ink :focus-visible {
+  outline: 3px solid #ffffff;
+}
+
+.step__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.refused {
+  padding: 0.9rem 1rem;
+  background: var(--bad);
+  color: #ffffff;
+}
+
+.refused b {
+  display: block;
+}
+
+.after {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.after dd {
+  font-family: var(--font-mono);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.after div + div dd {
+  color: var(--demo);
+}
+
+.gate__note {
+  padding-top: 0.9rem;
+  color: var(--muted);
+}
+
+.change__after {
+  display: grid;
+  grid-template-columns: minmax(0, 423px) minmax(0, 1fr);
+  gap: 2.5rem clamp(2rem, 7vw, 7rem);
+  align-items: start;
+  margin-top: var(--section);
+}
+
+.dialog img {
+  width: 100%;
+  height: auto;
+  outline: 1px solid #46566e;
+}
+
+.refuse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+/* 5. Two lists that should fit together */
+.match .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.match .head {
+  margin-bottom: 0.5rem;
+}
+
+.pairs {
+  display: grid;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.pairs__heads,
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+}
+
+.pairs__heads {
+  margin-bottom: -0.9rem;
+  font-weight: 600;
+}
+
+.pairs__heads span + span {
+  padding-left: 2.4rem;
+}
+
+.pair p {
+  display: grid;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 3.6rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.pair .pair__scan {
+  --tip: 1.4rem;
+  z-index: 1;
+  grid-template-columns: 0.8fr 1.1fr 1.2fr;
+  margin-right: calc(var(--tip) * -1);
+  padding: 0.5rem 2.2rem 0.5rem 1rem;
+  background: var(--ink);
+  color: #ffffff;
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+}
+
+.pair .pair__cmdb {
+  --tip: 1.4rem;
+  grid-template-columns: 1.2fr 1fr;
+  margin-left: 4px;
+  padding: 0.5rem 1rem 0.5rem 2.4rem;
+  background: #c3ced9;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--tip) 50%);
+}
+
+.pair--diff .pair__cmdb {
+  background: var(--odd);
+}
+
+.pair--none .pair__cmdb {
+  background: var(--bad);
+  color: #ffffff;
+}
+
+.sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.5rem, 6vw, 6rem);
+  margin-top: clamp(1rem, 4vw, 3rem);
+}
+
+.sums div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.sums dt::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  background: #7e8ea1;
+  vertical-align: -0.1em;
+}
+
+.sums .sums__none dt::before {
+  background: var(--bad);
+}
+
+.sums .sums__diff dt::before {
+  background: var(--odd);
+}
+
+.sums dd {
+  font-family: var(--font-dot);
+  font-size: clamp(4rem, 2rem + 8vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+/* 476, 25 and 25 of 526, to scale */
+.share {
+  height: 4rem;
+  background: linear-gradient(90deg, #7e8ea1 90.49%, var(--bad) 0 95.25%, var(--odd) 0);
+}
+
+.warn {
+  max-width: 22ch;
+  margin-block: 0.5rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* 6. Tests */
+.tests .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 8vw, 8rem);
+}
+
+.score dt {
+  max-width: 24ch;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.score dd {
+  font-family: var(--font-dot);
+  font-size: clamp(6rem, 2rem + 19vw, 18rem);
+  font-weight: 900;
+  line-height: 0.85;
+}
+
+.tests .title--s {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 1000px) {
+  .gate ol,
+  .scan__after {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    min-height: 0;
+  }
+
+  .step + .step {
+    border-top: 2px solid var(--ink);
+    border-left: 0;
+  }
+
+  .pair .pair__scan {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .pair .pair__scan span:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .pair .pair__cmdb {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .scan__head,
+  .change__after,
+  .limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .limits {
+    gap: 3rem;
+  }
+
+  .stage {
+    gap: 0.6rem;
+  }
+
+  .stage .line {
+    margin-bottom: -0.5rem;
+  }
+
+  .tally {
+    grid-template-columns: 1fr 0.8fr 0.8fr 1.35fr 1.15fr;
+  }
+
+  .tally div {
+    padding: 0.25rem 0.4rem 0.35rem;
+  }
+
+  .tally dt {
+    font-size: 0.6875rem;
+    letter-spacing: -0.02em;
+  }
+
+  .pairs__heads,
+  .pair {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .pair p {
+    font-size: 0.8125rem;
+  }
+
+  .pair .pair__scan {
+    --tip: 0.9rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.5rem 1.2rem 0.5rem 0.6rem;
+  }
+
+  .pair .pair__cmdb {
+    --tip: 0.9rem;
+    padding: 0.5rem 0.4rem 0.5rem 1.4rem;
+  }
+
+  .pairs__heads span + span {
+    padding-left: 1.4rem;
+  }
+
+  .sums {
+    gap: 1rem;
+  }
+
+  .sums dd {
+    font-size: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step::after {
+    transition: transform 0.45s var(--ease-in-out);
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+  }
+}

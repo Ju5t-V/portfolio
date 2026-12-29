@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Switch Audit Tool — Voon Shao Zhe</title>
+    <link rel="preload" href="fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <!-- Repeated from base.css: Chrome aborts the incoming transition when only a linked sheet opts in -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <link rel="stylesheet" href="css/switch-audit.css" />
+    <link rel="stylesheet" href="css/switch-audit-scenes.css" />
+    <script defer src="vendor/gsap@3.13.0/gsap.min.js"></script>
+    <script defer src="vendor/gsap@3.13.0/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/switch-audit.js"></script>
+  </head>
+  <body class="st st--sw">
+    <header class="top label">
+      <a href="index.html#work">← All work</a>
+      <span>2026</span>
+    </header>
+
+    <main>
+      <section class="front" data-scene="front" aria-labelledby="hero-title">
+        <p class="line"><span>01 / Who is plugged in</span><i class="line__bar" style="--n: 1" aria-hidden="true"></i></p>
+        <div class="front__words">
+          <h1 class="hero__title" id="hero-title">Switch Audit Tool</h1>
+          <p class="hero__tag">A Windows app that asks a list of Cisco switches what is plugged in, and writes it all in one table.</p>
+        </div>
+        <figure class="front__plate">
+          <svg class="plate" viewBox="0 0 1220 206" role="img" aria-label="Front of a fake switch, SW-01, with 24 ports. 15 devices are authorized, 3 are unauthorized, 3 have no session and 3 ports are empty.">
+            <rect class="plate__face" width="1220" height="206" />
+            <text class="plate__name" x="28" y="66">SW-01</text>
+            <text class="plate__sub" x="28" y="96">24 ports</text>
+            <g aria-hidden="true">
+              <g class="jack is-a" style="--i: 0"><path class="jack__hole" d="M176 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M188 46h36v34h-36z" /><g class="jack__lamp"><path d="M182 27h48" /></g></g>
+              <g class="jack is-a" style="--i: 1"><path class="jack__hole" d="M176 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M188 132h36v34h-36z" /><g class="jack__lamp"><path d="M182 113h48" /></g></g>
+              <g class="jack is-u" style="--i: 2"><path class="jack__hole" d="M248 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M260 46h36v34h-36z" /><g class="jack__lamp"><path d="M270 21l16 12m0 -12l-16 12" /></g></g>
+              <g class="jack is-a" style="--i: 3"><path class="jack__hole" d="M248 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M260 132h36v34h-36z" /><g class="jack__lamp"><path d="M254 113h48" /></g></g>
+              <g class="jack is-a" style="--i: 4"><path class="jack__hole" d="M320 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M332 46h36v34h-36z" /><g class="jack__lamp"><path d="M326 27h48" /></g></g>
+              <g class="jack is-a" style="--i: 5"><path class="jack__hole" d="M320 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M332 132h36v34h-36z" /><g class="jack__lamp"><path d="M326 113h48" /></g></g>
+              <g class="jack is-off" style="--i: 6"><path class="jack__hole" d="M392 36h60v44h-14v10h-32v-10h-14z" /></g>
+              <g class="jack is-n" style="--i: 7"><path class="jack__hole" d="M392 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M404 132h36v34h-36z" /><g class="jack__lamp"><path d="M398 113h14m20 0h14" /></g></g>
+              <g class="jack is-a" style="--i: 8"><path class="jack__hole" d="M464 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M476 46h36v34h-36z" /><g class="jack__lamp"><path d="M470 27h48" /></g></g>
+              <g class="jack is-off" style="--i: 9"><path class="jack__hole" d="M464 122h60v44h-14v10h-32v-10h-14z" /></g>
+              <g class="jack is-n" style="--i: 10"><path class="jack__hole" d="M536 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M548 46h36v34h-36z" /><g class="jack__lamp"><path d="M542 27h14m20 0h14" /></g></g>
+              <g class="jack is-n" style="--i: 11"><path class="jack__hole" d="M536 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M548 132h36v34h-36z" /><g class="jack__lamp"><path d="M542 113h14m20 0h14" /></g></g>
+              <g class="jack is-a" style="--i: 12"><path class="jack__hole" d="M624 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M636 46h36v34h-36z" /><g class="jack__lamp"><path d="M630 27h48" /></g></g>
+              <g class="jack is-a" style="--i: 13"><path class="jack__hole" d="M624 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M636 132h36v34h-36z" /><g class="jack__lamp"><path d="M630 113h48" /></g></g>
+              <g class="jack is-u" style="--i: 14"><path class="jack__hole" d="M696 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M708 46h36v34h-36z" /><g class="jack__lamp"><path d="M718 21l16 12m0 -12l-16 12" /></g></g>
+              <g class="jack is-a" style="--i: 15"><path class="jack__hole" d="M696 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M708 132h36v34h-36z" /><g class="jack__lamp"><path d="M702 113h48" /></g></g>
+              <g class="jack is-a" style="--i: 16"><path class="jack__hole" d="M768 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M780 46h36v34h-36z" /><g class="jack__lamp"><path d="M774 27h48" /></g></g>
+              <g class="jack is-a" style="--i: 17"><path class="jack__hole" d="M768 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M780 132h36v34h-36z" /><g class="jack__lamp"><path d="M774 113h48" /></g></g>
+              <g class="jack is-u" style="--i: 18"><path class="jack__hole" d="M840 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M852 46h36v34h-36z" /><g class="jack__lamp"><path d="M862 21l16 12m0 -12l-16 12" /></g></g>
+              <g class="jack is-a" style="--i: 19"><path class="jack__hole" d="M840 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M852 132h36v34h-36z" /><g class="jack__lamp"><path d="M846 113h48" /></g></g>
+              <g class="jack is-a" style="--i: 20"><path class="jack__hole" d="M912 36h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M924 46h36v34h-36z" /><g class="jack__lamp"><path d="M918 27h48" /></g></g>
+              <g class="jack is-a" style="--i: 21"><path class="jack__hole" d="M912 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M924 132h36v34h-36z" /><g class="jack__lamp"><path d="M918 113h48" /></g></g>
+              <g class="jack is-off" style="--i: 22"><path class="jack__hole" d="M984 36h60v44h-14v10h-32v-10h-14z" /></g>
+              <g class="jack is-a" style="--i: 23"><path class="jack__hole" d="M984 122h60v44h-14v10h-32v-10h-14z" /><path class="jack__plug" d="M996 132h36v34h-36z" /><g class="jack__lamp"><path d="M990 113h48" /></g></g>
+              <path class="jack__up" d="M1072 36h60v36h-60z" />
+              <path class="jack__up" d="M1072 122h60v36h-60z" />
+              <path class="jack__up" d="M1144 36h60v36h-60z" />
+              <path class="jack__up" d="M1144 122h60v36h-60z" />
+            </g>
+          </svg>
+          <figcaption>
+            <p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p>
+            <ul class="key"><li class="key--a">Authorized</li><li class="key--n">No session</li><li class="key--u">Unauthorized</li></ul>
+          </figcaption>
+        </figure>
+        <dl class="bios">
+          <div><dt>Status</dt><dd>Experiment, shown on demo data</dd></div>
+          <div><dt>Period</dt><dd>Nov to Dec 2026</dd></div>
+          <div><dt>Role</dt><dd>Directed a Claude PM, which ran Codex and Claude workers</dd></div>
+          <div><dt>Stack</dt><dd>Python 3.12, Netmiko, CustomTkinter, PyInstaller, pytest</dd></div>
+        </dl>
+      </section>
+
+      <section class="job" data-scene="job" aria-labelledby="job-title">
+        <p class="line"><span>02 / The job</span><i class="line__bar" style="--n: 2" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="job-title">Three answers, one row</h2>
+            <p class="lead">By hand, you type three commands and line up the answers, port by port. This app does that for every switch on the list.</p>
+          </div>
+          <ol class="slips" data-slips>
+            <li class="slip"><h3>Who is on the port</h3><p class="slip__cmd"><code>show lldp neighbors</code></p><p class="slip__out"><code><mark data-from="device">DEV01001</mark>  Gi1/0/4</code></p></li>
+            <li class="slip"><h3>Did it sign in</h3><p class="slip__cmd"><code>show authentication sessions</code></p><p class="slip__out"><code>Gi1/0/4  <mark data-from="mac">0201.004a.84ba</mark>  <mark data-from="method">mab</mark>  <mark data-from="status">Auth</mark></code></p></li>
+            <li class="slip"><h3>Which VLAN it is in</h3><p class="slip__cmd"><code>show interfaces status</code></p><p class="slip__out"><code>Gi1/0/4  connected  <mark data-from="vlan">110</mark></code></p></li>
+          </ol>
+          <div class="sheet" data-sheet>
+            <dl class="sheet__row">
+              <div><dt>Switch</dt><dd>SW-01</dd></div>
+              <div><dt>Port</dt><dd>Gi1/0/4</dd></div>
+              <div><dt>Device</dt><dd><span class="chip" data-to="device">DEV01001</span></dd></div>
+              <div><dt>MAC</dt><dd><span class="chip" data-to="mac">02:01:00:4a:84:ba</span></dd></div>
+              <div><dt>VLAN</dt><dd><span class="chip" data-to="vlan">110</span></dd></div>
+              <div><dt>Method</dt><dd><span class="chip" data-to="method">mab</span></dd></div>
+              <div><dt>Status</dt><dd><span class="chip" data-to="status">Authorized</span></dd></div>
+            </dl>
+          </div>
+          <p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p>
+          <p class="note">The result is a CSV file that opens in Excel. A new scan never overwrites an old one.</p>
+        </div>
+      </section>
+
+      <section class="scan" data-scene="scan" aria-labelledby="scan-title">
+        <div class="hold" data-hold>
+          <div class="stage" data-stage>
+            <p class="line"><span>03 / The scan</span><i class="line__bar" style="--n: 3" aria-hidden="true"></i></p>
+            <div class="scan__head">
+              <h2 class="title" id="scan-title">27 switches, one by one</h2>
+              <ol class="says" data-says>
+                  <li>The first switch answers. Every port with something plugged in becomes a row.</li>
+                  <li>Then the next switch. The tool asks one at a time.</li>
+                  <li>It leaves out uplinks and trunks. It only lists the ports where devices plug in.</li>
+                  <li>Switch 26 has a different password. The tool notes the error and moves on.</li>
+                  <li>Switch 27 does not answer at all. It notes that too.</li>
+                  <li>Done: 551 rows, 2 errors. The red and yellow rows are the ones to look at.</li>
+              </ol>
+            </div>
+            <dl class="tally">
+                <div class="is-switches"><dt>Switches</dt><dd data-n="switches">27</dd></div>
+                <div class="is-rows"><dt>Rows</dt><dd data-n="rows">551</dd></div>
+                <div class="is-errors"><dt>Errors</dt><dd data-n="errors">2</dd></div>
+                <div class="is-unauthorized"><dt>Unauthorized</dt><dd data-n="unauthorized">75</dd></div>
+                <div class="is-nosession"><dt>No session</dt><dd data-n="nosession">75</dd></div>
+            </dl>
+            <div class="view" data-view role="img" aria-label="A rack of 27 fake switches beside a table. 25 switches answer and fill the table with 551 rows: 75 unauthorized in red, 75 with no session in yellow. The last two fail, one on a wrong password and one on a closed port.">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/switch-audit-scan-phone.webp" width="700" height="860" />
+                <img src="assets/switch-audit-scan.webp" alt="" width="2320" height="1080" loading="lazy" decoding="async" />
+              </picture>
+              <canvas data-canvas hidden></canvas>
+            </div>
+            <p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p>
+          </div>
+        </div>
+        <div class="wrap scan__after">
+          <div class="look">
+            <h3 class="title title--s">A scan can only look</h3>
+            <p>It knows five commands, and all of them start with <code>show</code>. It refuses anything else.</p>
+            <ul class="cmds">
+              <li><code>show lldp neighbors</code></li>
+              <li><code>show authentication sessions</code></li>
+              <li><code>show interfaces status</code></li>
+              <li><code>show mac address-table dynamic</code> <small>optional</small></li>
+              <li><code>show vlan brief</code> <small>optional</small></li>
+            </ul>
+            <p>Passwords stay in memory. They are never written to a file or a log.</p>
+          </div>
+          <figure class="shot">
+            <div class="shot__pan" tabindex="0" role="region" aria-label="Screenshot of the scan results">
+              <img src="assets/switch-audit-scan-app.webp" alt="The app after a scan: 27 of 27 switches, 558 rows, 2 errors, 75 unauthorized, 75 no session, and a table of ports with red and yellow rows." width="1190" height="547" loading="lazy" decoding="async" />
+            </div>
+            <figcaption><p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p><p>The app itself, 3 December 2026. The demo makes up new devices each time it starts. That run found 558 rows. My drawing above uses a run with 551.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="change on-ink" data-scene="change" aria-labelledby="change-title">
+        <p class="line"><span>04 / Quick actions</span><i class="line__bar" style="--n: 4" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="change-title">Nothing is sent until you confirm</h2>
+            <p class="lead">Quick actions are the only part that can change a switch. One switch, one port at a time.</p>
+          </div>
+          <form class="gate" data-gate>
+            <ol>
+              <li class="step">
+                <h3>1. Look up</h3>
+                <div class="step__body">
+                  <fieldset disabled data-ports>
+                    <legend>Pick a port on SW-01</legend>
+                    <label><input type="radio" name="port" value="ok" checked /><span><b>Gi1/0/4</b> DEV01001, VLAN 110</span></label>
+                    <label><input type="radio" name="port" value="uplink" /><span><b>Gi1/1/1</b> Uplink</span></label>
+                  </fieldset>
+                  <button class="btn" type="button" data-preview hidden>Preview VLAN 130</button>
+                </div>
+              </li>
+              <li class="step" data-step="preview">
+                <h3>2. Preview</h3>
+                <div class="step__body">
+                  <div data-commands>
+                    <p>These exact commands, and no others:</p>
+                    <pre><code>configure terminal
+interface Gi1/0/4
+switchport access vlan 130
+end
+clear authentication sessions interface Gi1/0/4</code></pre>
+                  </div>
+                  <p class="refused" data-refused hidden><b>Refused.</b> Trunk ports cannot be used for quick actions. Nothing sent.</p>
+                </div>
+              </li>
+              <li class="step" data-step="confirm">
+                <h3>3. Confirm</h3>
+                <div class="step__body">
+                  <p>The button names the port. Cancel has the focus, so Enter cancels.</p>
+                  <p class="step__btns"><button class="btn btn--quiet" type="button" data-cancel hidden>Cancel</button><button class="btn" type="button" data-apply hidden>Apply to Gi1/0/4</button></p>
+                </div>
+              </li>
+              <li class="step" data-step="result">
+                <h3>4. Check</h3>
+                <div class="step__body">
+                  <dl class="after"><div><dt>Before</dt><dd>VLAN 110</dd></div><div><dt>After</dt><dd>VLAN 130</dd></div></dl>
+                  <p>Not saved: reverts on reload. One line goes in the change log.</p>
+                  <button class="btn btn--quiet" type="button" data-again hidden>Start again</button>
+                </div>
+              </li>
+            </ol>
+            <p class="gate__note">My drawing of that part of the app, on demo data. It sends nothing.</p>
+            <p class="sr-only" role="status" data-gate-says></p>
+          </form>
+          <div class="change__after">
+            <figure class="dialog">
+              <img src="assets/switch-audit-confirm.webp" alt="The Confirm change window in the app. It lists the switch, port, device and exact commands, above two buttons: Apply to Gi1/0/4 and Cancel." width="423" height="339" loading="lazy" decoding="async" />
+              <figcaption><p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p><p>The real window, 3 December 2026.</p></figcaption>
+            </figure>
+            <div class="refuse">
+              <h3 class="title title--s">It says no to</h3>
+              <ul class="ledger ledger--x">
+                <li>Trunk ports and uplinks</li>
+                <li>Ports on the protected list</li>
+                <li>A VLAN the switch does not have</li>
+                <li>Typed-in commands: there is no box for them</li>
+              </ul>
+              <p class="note">A dry run does every check, shows the commands and sends nothing. The command-line version asks too, unless you pass <code>--yes</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="match on-paper" data-scene="match" aria-labelledby="match-title">
+        <p class="line"><span>05 / Compare</span><i class="line__bar" style="--n: 5" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="match-title">Does the list agree?</h2>
+            <p class="lead">ServiceNow keeps a list of devices. The app reads it and looks up each MAC address from the scan.</p>
+          </div>
+          <div class="pairs__heads" aria-hidden="true"><span>The scan</span><span>ServiceNow, fake</span></div>
+          <ul class="pairs" data-pairs>
+            <li class="pair pair--diff"><p class="pair__scan"><b>DEV01013</b><span>SW-01 Gi1/0/2</span><span>02:01:0c:4e:2a:4e</span></p><p class="pair__cmdb"><b>OLD-DEV01013</b><span>Different name</span></p></li>
+            <li class="pair pair--ok"><p class="pair__scan"><b>DEV01001</b><span>SW-01 Gi1/0/4</span><span>02:01:00:4a:84:ba</span></p><p class="pair__cmdb"><b>DEV01001</b><span>Matches</span></p></li>
+            <li class="pair pair--none"><p class="pair__scan"><b>DEV01003</b><span>SW-01 Gi1/0/5</span><span>02:01:02:c4:e9:9f</span></p><p class="pair__cmdb"><b>No record</b><span>Missing</span></p></li>
+            <li class="pair pair--ok"><p class="pair__scan"><b>DEV02001</b><span>SW-02 Gi1/0/1</span><span>02:02:00:78:cf:ef</span></p><p class="pair__cmdb"><b>DEV02001</b><span>Matches</span></p></li>
+            <li class="pair pair--none"><p class="pair__scan"><b>No name</b><span>SW-02 Gi1/0/9</span><span>02:02:0d:db:37:75</span></p><p class="pair__cmdb"><b>No record</b><span>Missing</span></p></li>
+            <li class="pair pair--diff"><p class="pair__scan"><b>DEV02012</b><span>SW-02 Gi1/0/10</span><span>02:02:0b:d1:df:8f</span></p><p class="pair__cmdb"><b>OLD-DEV02012</b><span>Different name</span></p></li>
+          </ul>
+          <p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p>
+          <dl class="sums">
+            <div class="sums__ok"><dt>Match</dt><dd>476</dd></div>
+            <div class="sums__none"><dt>Missing</dt><dd>25</dd></div>
+            <div class="sums__diff"><dt>Different name</dt><dd>25</dd></div>
+          </dl>
+          <div class="share" aria-hidden="true"></div>
+          <p class="note">526 of the 551 rows have a MAC address to look up. The demo plants one missing and one renamed device on each of the 25 switches, so I know what the app should find.</p>
+          <p class="warn">Compare has never run against a real ServiceNow.</p>
+          <figure class="shot">
+            <div class="shot__pan" tabindex="0" role="region" aria-label="Screenshot of the compare results">
+              <img src="assets/switch-audit-compare-app.webp" alt="The Compare tab: 533 compared, 483 OK, 25 not in CMDB, 25 name differs, and a table listing each problem." width="1190" height="539" loading="lazy" decoding="async" />
+            </div>
+            <figcaption><p class="tape">Demo data: 27 fake switches and a fake ServiceNow</p><p>The app itself, 3 December 2026, on the run with 558 rows. It calls the ServiceNow list the CMDB.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="tests" data-scene="tests" aria-labelledby="tests-title">
+        <p class="line"><span>06 / Tests</span><i class="line__bar" style="--n: 6" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <h2 class="title" id="tests-title">Tested on the fakes</h2>
+          <dl class="score">
+            <div><dd data-count>458</dd><dt>tests passed</dt></div>
+            <div><dd data-count>12</dd><dt>more passed against the running fake switches</dt></div>
+          </dl>
+          <p class="note">Last run on 9 December 2026. The same day, every step of my demo script worked in the finished .exe.</p>
+          <h3 class="title title--s">Some of what they check</h3>
+          <ul class="ledger ledger--go">
+                <li>A refused change sends nothing</li>
+                <li>On the command line, the preview lists the exact commands and the default answer is no</li>
+                <li>The change log never holds the password</li>
+                <li>If the connection drops mid-change, the app warns that the change may be live</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="rest on-steel" data-scene="rest" aria-labelledby="rest-title">
+        <p class="line"><span>07 / Limits</span><i class="line__bar" style="--n: 7" aria-hidden="true"></i></p>
+        <div class="wrap">
+          <div class="head">
+            <h2 class="title" id="rest-title">Now without the orange</h2>
+            <p class="lead">The app shows an orange banner in demo mode, so I made this page orange. Here is what the demo does not prove.</p>
+          </div>
+          <div class="limits">
+            <div class="limits__col">
+              <h3 class="title title--s">Not proven</h3>
+              <ul class="ledger ledger--x">
+                <li>Every scan, change and comparison on this page ran on fake data. I have also used the app on real switches, for scans and quick actions, but nothing from that is shown or measured here.</li>
+                <li>Compare never met a real ServiceNow. I had none to test it on.</li>
+                <li>One connection test is flaky. It failed in 2 of 5 full runs on 3 December 2026, and I have not fixed it.</li>
+                <li>I have not checked the .exe on a clean PC without Python.</li>
+              </ul>
+            </div>
+            <div class="limits__col limits__col--next">
+              <h3 class="title title--s">Not built</h3>
+              <ul class="ledger ledger--go">
+                <li>Scanning several switches at once</li>
+                <li>Turning a port off and on again</li>
+                <li>One change on several ports</li>
+                <li>Comparing two scans</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exit on-steel" aria-labelledby="exit-title">
+        <div class="exit__prompt">
+          <h2 class="sr-only" id="exit-title">Exit</h2>
+          <p aria-hidden="true">exit<span class="cursor"></span></p>
+        </div>
+        <ul class="menu">
+          <li>
+            <a class="menu__row" href="index.html#work"><span class="menu__t">Selected work</span><span class="menu__a" aria-hidden="true">←</span></a>
+          </li>
+          <li>
+            <a class="menu__row menu__row--next" href="/work/pkr-uhf2w-radio">
+              <span class="menu__t"><small class="label">Next · 01</small>PKR-UHF2W kart radio</span>
+              <img src="assets/pkr-uhf2w-radio.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+              <span class="menu__a" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
