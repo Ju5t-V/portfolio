@@ -41,7 +41,7 @@ export function mountFlight(hold, calm) {
 
   function release() {
     run.held = false;
-    gsap.killTweensOf(now);
+    window.gsap?.killTweensOf(now);
     hold.classList.remove('is-held');
     hold.style.removeProperty('--run');
     flyer.removeAttribute('style');
@@ -59,13 +59,13 @@ export function mountFlight(hold, calm) {
     Object.assign(run, { held: true, px: view * VIEWS });
   }
 
-  /* The critter glides to where the scroll is; out of sight, or after a jump, it is simply there */
+  /* The critter glides to where the scroll is; out of sight, or after a jump, or before GSAP arrives, it is simply there */
   function render(jump) {
     if (!run.held) return;
     const { top, bottom } = hold.getBoundingClientRect();
     const p = clamp(-top / run.px);
-    if (jump === true || top > innerHeight || bottom < 0) {
-      gsap.killTweensOf(now);
+    if (jump === true || !window.gsap || top > innerHeight || bottom < 0) {
+      window.gsap?.killTweensOf(now);
       now.p = p;
       draw();
     } else gsap.to(now, { p, duration: 0.45, ease: 'power2.out', overwrite: true, onUpdate: draw });
@@ -99,7 +99,7 @@ export function mountFlight(hold, calm) {
     if (!calm.matches) engage();
     size = layoutSize();
     seen = innerHeight;
-    ScrollTrigger.refresh();
+    window.ScrollTrigger?.refresh();
     const kept = reader;
     putBack(kept);
     render(true);
@@ -113,7 +113,11 @@ export function mountFlight(hold, calm) {
     if (wrong || Math.abs(innerHeight - seen) > 120) arrange();
   }
 
+  /* A restored scroll position already counts the held height, so scroll anchoring must not add it again */
+  const root = document.documentElement.style;
+  if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') root.overflowAnchor = 'none';
   arrange();
+  requestAnimationFrame(() => root.removeProperty('overflow-anchor'));
   calm.addEventListener('change', arrange);
   addEventListener('resize', heightChanged);
   new ResizeObserver(() => layoutSize() !== size && arrange()).observe(sections[0]);

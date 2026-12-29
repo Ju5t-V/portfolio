@@ -25,9 +25,15 @@ function tally() {
   }
 }
 
-if (window.gsap && window.ScrollTrigger) {
+/* GSAP only runs as a classic script, not as a module */
+const load = (file) =>
+  new Promise((done, failed) => {
+    const src = new URL(`../vendor/gsap@3.13.0/${file}`, import.meta.url).href;
+    document.head.append(Object.assign(document.createElement('script'), { src, onload: done, onerror: failed }));
+  });
+
+function motion() {
   gsap.registerPlugin(ScrollTrigger);
-  mountFlight($('[data-hold]'), calm);
   gsap.matchMedia().add(moving, () => {
     setBars();
     collection();
@@ -37,3 +43,12 @@ if (window.gsap && window.ScrollTrigger) {
     exitPrompt();
   });
 }
+
+mountFlight($('[data-hold]'), calm);
+/* GSAP waits for the first paint, so it never competes with the hero picture; without it the shot still follows the scroll */
+new PerformanceObserver((_, paint) => {
+  paint.disconnect();
+  load('gsap.min.js')
+    .then(() => load('ScrollTrigger.min.js'))
+    .then(motion, () => {});
+}).observe({ type: 'paint', buffered: true });

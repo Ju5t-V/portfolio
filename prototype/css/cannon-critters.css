@@ -159,7 +159,12 @@ main > section + section::before {
   min-height: calc(42 * var(--u));
 }
 
-.shot > * {
+.shot picture {
+  display: contents;
+}
+
+.shot__smoke,
+.shot img {
   position: absolute;
 }
 

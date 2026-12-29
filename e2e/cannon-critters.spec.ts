@@ -56,6 +56,7 @@ async function open(page: Page, width: number, height: number) {
   await page.goto(URL)
   await page.evaluate(() => document.fonts.ready)
   await expect(page.locator('[data-hold]')).toHaveClass(/is-held/)
+  await page.waitForFunction(() => 'ScrollTrigger' in window)
 }
 
 test('loads with no console or CSP error and says what it is', async ({
@@ -257,6 +258,57 @@ test('keeps the reader in place on a new width', async ({ page }) => {
     expect(after.id).toBe(id)
     expect(Math.abs(after.at - before.at), id).toBeLessThan(0.02)
   }
+})
+
+test('a reload or a trip back keeps the reader in place', async ({ page }) => {
+  for (const [width, height] of SIZES) {
+    await open(page, width, height)
+    for (const id of ['flight', 'collection']) {
+      await page.locator(`[data-scene="${id}"]`).evaluate((el) => {
+        const { top, height } = el.getBoundingClientRect()
+        scrollTo({
+          top: scrollY + top + height * 0.7 - innerHeight / 2,
+          behavior: 'instant',
+        })
+      })
+      await page.waitForTimeout(600)
+      const before = await readerAt(page)
+      if (id === 'flight') await page.reload()
+      else {
+        await page.goto('/how-i-work')
+        await page.goBack()
+      }
+      await page.waitForFunction(() => 'ScrollTrigger' in window)
+      await page.waitForTimeout(600)
+      const after = await readerAt(page)
+      expect(after.id).toBe(id)
+      expect(Math.abs(after.at - before.at), `${id} ${width}`).toBeLessThan(
+        0.02,
+      )
+    }
+  }
+})
+
+test('the shot still follows the scroll when GSAP never arrives', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.route('**/gsap*.js', (r) => r.abort())
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(URL)
+  await expect(page.locator('[data-hold]')).toHaveClass(/is-held/)
+  await inHold(page, 0.7)
+  await expect
+    .poll(() => scene(page))
+    .toMatchObject({ now: 'Land', caught: true })
+  await inHold(page, 0.9)
+  await expect
+    .poll(() => scene(page))
+    .toMatchObject({ now: 'Keep', kept: true })
+  await page.locator('.crew img').last().scrollIntoViewIfNeeded()
+  await expect(page.locator('.crew img').last()).toHaveCSS('opacity', '1')
+  expect(errors).toEqual([])
 })
 
 const cut = (page: Page) =>
