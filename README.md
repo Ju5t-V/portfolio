@@ -65,16 +65,13 @@ Other pieces: scrolling is native. Only in-page anchor jumps glide (CSS `scroll-
 
 ## Built with AI: how
 
-I own the project and every decision. Claude acts as project manager: it writes the briefs, runs the tests and makes the commits. The work is split by cost tier:
-
-- **Codex:** GPT-6.2 Astra for hard work, Sol for routine work.
-- **Claude subagents:** Haiku, Sonnet and Opus, chosen by task difficulty and cost.
+I own the project and every decision. Claude acts as project manager: it writes the briefs, runs the tests and makes the commits. The work goes to Claude subagents, each with a fixed job, model and effort: Haiku reads and searches, Sonnet builds and tests, Opus designs, reviews and takes the risky work. Until 22 December 2026 Codex (GPT-6.2 Astra and Sol) did part of the building and reviewing.
 
 Rules:
 
 - Every brief has a definition of done.
 - One agent owns one file at a time.
-- Cross-review: Codex work is reviewed by Claude, and Claude work by Codex.
+- No agent reviews its own work: a separate reviewer gets only the ticket and the diff.
 - The PM runs the tests and makes the commits, not the builder agents.
 - A security review runs before any push.
 - A content confirm gate means nothing invented ships (see Content).
