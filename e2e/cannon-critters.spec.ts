@@ -298,6 +298,10 @@ test('the shot still follows the scroll when GSAP never arrives', async ({
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(URL)
   await expect(page.locator('[data-hold]')).toHaveClass(/is-held/)
+  await expect(page.locator('#flight-title')).toHaveCSS(
+    'font-family',
+    /^\W?Archivo/,
+  )
   await inHold(page, 0.7)
   await expect
     .poll(() => scene(page))
