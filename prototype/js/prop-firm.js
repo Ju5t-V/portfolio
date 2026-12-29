@@ -138,11 +138,11 @@ function arrange() {
   hold.style.height = '100svh';
   view = hold.offsetHeight;
   hold.style.removeProperty('height');
-  document.body.style.setProperty('--view', `${view}px`);
+  hold.style.setProperty('--view', `${view}px`);
   if (!calm.matches) engage(view);
   size = layoutSize();
   seen = innerHeight;
-  ScrollTrigger.refresh();
+  if (ScrollTrigger.getAll().length) ScrollTrigger.refresh();
   const kept = reader;
   putBack(kept);
   render();
@@ -193,11 +193,14 @@ if (window.gsap && window.ScrollTrigger) {
     },
     { passive: true },
   );
-  gsap.matchMedia().add(moving, () => {
-    setBars();
-    ledgers();
-    exitPrompt();
-    arrivals();
-  });
+  /* In its own task, so a slow phone can answer a tap between the two */
+  setTimeout(() =>
+    gsap.matchMedia().add(moving, () => {
+      setBars();
+      ledgers();
+      exitPrompt();
+      arrivals();
+    }),
+  );
   document.fonts.ready.then(arrange);
 }

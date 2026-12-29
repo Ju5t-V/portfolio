@@ -44,12 +44,10 @@ function motion() {
   });
 }
 
-/* Only titles below the first screen use the display font, so it waits for the hero pictures too */
-document.body.style.setProperty('--font-display', 'Arial, sans-serif');
 mountFlight($('[data-hold]'), calm);
 /* GSAP waits until the hero pictures are in and painted; without it the shot still follows the scroll */
 function later() {
-  document.body.style.removeProperty('--font-display');
+  document.body.classList.remove('is-early');
   load('gsap.min.js')
     .then(() => load('ScrollTrigger.min.js'))
     .then(motion, () => {});

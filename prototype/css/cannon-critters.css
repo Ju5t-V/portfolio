@@ -301,3 +301,15 @@ main > section + section::before {
     transform: scale(0);
   }
 }
+
+/* These two fonts only show below the first screen, so they wait for the hero pictures. In the markup, not set by script: the first layout already asks for fonts */
+@media (scripting: enabled) {
+  .is-early {
+    --font-display: Arial, sans-serif;
+  }
+
+  .is-early .sr-only,
+  .is-early .ledger li::before {
+    font-weight: 400;
+  }
+}
