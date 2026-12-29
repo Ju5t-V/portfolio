@@ -1,0 +1,359 @@
+/* Prop firm research: a hall seen from above. One mark is one rule; it stands with a hard shadow, or lies flat where it stopped */
+.st--pf {
+  color-scheme: light;
+  --floor: #d0bcf2;
+  --pale: #ece4fa;
+  --shade: #a58bd9;
+  --ink: #200a2b;
+  --mid: #66449c;
+  --gate: #ff5c1a;
+  --bg: var(--floor);
+  --tty: var(--floor);
+  --text: var(--ink);
+  --muted: #4b2a63;
+  --green: var(--ink);
+  --red: var(--ink);
+  --line: var(--ink);
+  --seam: var(--ink);
+  --foot: 2.25rem;
+  scroll-padding-block: 1rem 4rem;
+}
+
+html:has(.st--pf) {
+  scroll-padding-block: 1rem 4rem;
+}
+
+.st--pf .line {
+  border-block: 2px solid var(--text);
+  background: none;
+  color: var(--text);
+}
+
+.st--pf .label {
+  color: var(--text);
+}
+
+.st--pf .bios dt::after {
+  border-color: var(--mid);
+}
+
+.title {
+  max-width: 18ch;
+  font-family: var(--font-dot);
+  font-size: clamp(2.5rem, 1.1rem + 5.6vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.title--s {
+  font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+}
+
+.sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.st--pf .copy {
+  align-content: start;
+}
+
+.note {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+/* Always on screen, with every figure on the page */
+.st--pf main > .caveat {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  align-items: center;
+  min-height: var(--foot);
+  padding: 0.3rem var(--gutter);
+  background: var(--ink);
+  color: var(--floor);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* The mark. Its shadow and its fallen body are the same shape, so falling is the head going and the shadow turning into an outline */
+.peg {
+  position: relative;
+  display: block;
+  width: calc(var(--u) * 0.46);
+  aspect-ratio: 1;
+}
+
+.peg::before,
+.peg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 99rem;
+}
+
+.peg::before {
+  width: 235%;
+  border: 2px solid var(--shade);
+  background: var(--shade);
+  transform: rotate(45deg);
+  transform-origin: calc(var(--u) * 0.23) 50%;
+}
+
+.peg::after {
+  background: var(--ink);
+}
+
+.peg.is-out:not(.is-up)::before {
+  border-color: var(--mid);
+  background: transparent;
+}
+
+.peg.is-out:not(.is-up)::after {
+  opacity: 0;
+  transform: translate(95%, 95%);
+}
+
+/* 1. The result */
+.open__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.25rem, 2.4vw, 2.25rem) clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.5rem, 3vw, 3rem) var(--gutter) 0;
+}
+
+.st--pf .hero__title,
+.verdict {
+  font-family: var(--font-dot);
+  font-size: clamp(2.6rem, 5.9vw, 7rem);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.st--pf .hero__title {
+  grid-column: 1 / -1;
+}
+
+.verdict {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-left: calc(var(--gutter) * -1);
+  padding: 0.12em 0.25em 0.16em var(--gutter);
+  background: var(--gate);
+}
+
+.st--pf .hero__tag {
+  max-width: 34ch;
+}
+
+.crowd {
+  --u: calc((100vw - 2 * var(--gutter)) / 24.5);
+  display: grid;
+  grid-template-columns: repeat(24, var(--u));
+  padding: clamp(1.75rem, 3vw, 3rem) var(--gutter) clamp(2rem, 4vw, 4rem);
+}
+
+.crowd .peg {
+  margin: calc(var(--u) * 0.2) 0 calc(var(--u) * 0.34);
+}
+
+/* 2. The question */
+.ask {
+  --tty: var(--pale);
+  background: var(--pale);
+}
+
+.ask .wrap,
+.earn .wrap {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.way {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+}
+
+.way li {
+  display: grid;
+  align-content: space-between;
+  gap: 2.5rem;
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.way li + li {
+  border-left: 2px solid var(--ink);
+}
+
+.way b {
+  font-family: var(--font-dot);
+  font-size: clamp(2rem, 1rem + 3.2vw, 4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.way li:last-child {
+  background: var(--ink);
+  color: var(--floor);
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+
+/* 3. The method */
+.earns {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2.75rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.earns li {
+  display: grid;
+  grid-column: span 2;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.earns li:nth-child(n + 4) {
+  grid-column: span 3;
+  max-width: 34rem;
+}
+
+.earns svg {
+  width: 11rem;
+  margin-bottom: 0.4rem;
+  overflow: visible;
+}
+
+.g-f {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 2;
+}
+
+.g-l {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.g-k {
+  fill: var(--ink);
+}
+
+.g-o {
+  fill: var(--gate);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .peg::before {
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+
+  .peg::after {
+    transition: opacity 0.25s, transform 0.25s var(--ease-out);
+  }
+
+  /* The opening: everyone stands, then all but the last few go down */
+  .crowd .is-out::before {
+    animation: lie 0.3s backwards;
+  }
+
+  .crowd .is-out::after {
+    animation: drop 0.35s var(--ease-out) backwards;
+  }
+
+  .crowd .is-out:nth-child(5n + 1)::before,
+  .crowd .is-out:nth-child(5n + 1)::after {
+    animation-delay: 0.7s;
+  }
+
+  .crowd .is-out:nth-child(5n + 2)::before,
+  .crowd .is-out:nth-child(5n + 2)::after {
+    animation-delay: 1.3s;
+  }
+
+  .crowd .is-out:nth-child(5n + 3)::before,
+  .crowd .is-out:nth-child(5n + 3)::after {
+    animation-delay: 0.95s;
+  }
+
+  .crowd .is-out:nth-child(5n + 4)::before,
+  .crowd .is-out:nth-child(5n + 4)::after {
+    animation-delay: 1.75s;
+  }
+
+  .crowd .is-out:nth-child(5n)::before,
+  .crowd .is-out:nth-child(5n)::after {
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes lie {
+  from {
+    border-color: var(--shade);
+    background: var(--shade);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .open__grid,
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crowd {
+    --u: calc((100vw - 2 * var(--gutter)) / 16.5);
+    grid-template-columns: repeat(16, var(--u));
+  }
+
+  .way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .way li {
+    gap: 0.75rem;
+  }
+
+  .way li + li {
+    border-top: 2px solid var(--ink);
+    border-left: 0;
+  }
+
+  .earns li,
+  .earns li:nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+
+  .earns svg {
+    width: 8.5rem;
+  }
+}
+
+.st--pf .bios dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

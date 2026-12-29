@@ -1,0 +1,348 @@
+/* 5. The unseen years */
+.unseen {
+  --tty: var(--pale);
+  background: var(--pale);
+}
+
+.unseen .wrap,
+.dark .wrap,
+.wrongs .wrap {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+}
+
+.res {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 3vw, 3rem);
+  padding: 1.25rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+.res:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.res__v {
+  font-family: var(--font-dot);
+  font-size: clamp(3rem, 1.4rem + 4vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.res__k {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  padding: 0.1em 0.5em 0.15em;
+  border: 2px solid var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.res--out .tag {
+  background: var(--gate);
+}
+
+.res__d {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.5rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.res__d dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.res__d dd {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.unseen .one {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  padding-top: 0;
+}
+
+.one .title,
+.split,
+.gap {
+  min-width: 0;
+}
+
+.one .title {
+  grid-column: 1 / -1;
+}
+
+.split__r {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 5.5rem;
+}
+
+.split__r i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border: 2px solid var(--mid);
+}
+
+.split__r--one i {
+  background: var(--gate);
+  border-color: var(--ink);
+}
+
+.split__r p {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.split__r:not(.split__r--one) p {
+  padding-left: 3.5rem;
+}
+
+.split b {
+  display: inline-block;
+  margin-right: 0.4rem;
+  font-family: var(--font-dot);
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.gap {
+  margin-top: 2.5rem;
+}
+
+.gap__h {
+  font-weight: 500;
+}
+
+.gap__l {
+  position: relative;
+  height: 2.75rem;
+  margin: 0.6rem 0;
+  border: 2px dashed var(--mid);
+  border-inline: 6px solid var(--ink);
+}
+
+.gap__l i {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: var(--at);
+  width: 6px;
+  background: var(--gate);
+  outline: 2px solid var(--ink);
+}
+
+.gap ul {
+  display: grid;
+  grid-template-columns: var(--at) minmax(0, 1fr);
+  gap: 0.75rem 0;
+  line-height: 1.3;
+}
+
+.gap li:last-child {
+  grid-column: 1 / -1;
+  text-align: right;
+}
+
+.gap li b {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.gap li:last-child b {
+  display: inline;
+}
+
+/* 6. The payouts */
+.st--pf .dark {
+  --text: var(--floor);
+  --green: var(--floor);
+  --tty: var(--ink);
+  background: var(--ink);
+}
+
+.dark .title {
+  max-width: none;
+}
+
+.test {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 1rem clamp(1rem, 3vw, 3rem);
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--floor);
+}
+
+.test__n {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}
+
+.test__n b {
+  font-family: var(--font-dot);
+  font-size: clamp(4.5rem, 2rem + 8vw, 9rem);
+  font-weight: 900;
+  line-height: 0.74;
+}
+
+.test__t {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 0.6rem 0.4rem;
+}
+
+.slots i {
+  max-width: 1.75rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--shade);
+  border-radius: 50%;
+}
+
+.dark .copy {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  max-width: none;
+}
+
+/* 7. The mistakes */
+.st--pf .wrongs {
+  --tty: var(--gate);
+  background: var(--gate);
+}
+
+.failed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+
+.failed__f {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.failed__f p {
+  max-width: 26ch;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.failed__f b {
+  display: block;
+  font-family: var(--font-dot);
+  font-size: min(clamp(3.5rem, 1.5rem + 6.5vw, 7.5rem), 16vw);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.failed__f p:first-child b {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.06em;
+}
+
+.slips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+.slips li {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+
+/* 8. What stays, and the way out */
+.last .title {
+  font-size: clamp(2.25rem, 1.1rem + 3.6vw, 4.5rem);
+}
+
+.st--pf .exit__prompt,
+.st--pf .menu {
+  --text: var(--floor);
+  --line: var(--mid);
+  background: var(--ink);
+  color: var(--floor);
+}
+
+.st--pf .exit__prompt .cursor {
+  background: var(--gate);
+}
+
+.st--pf .menu :focus-visible {
+  outline-color: var(--gate);
+}
+
+.st--pf .menu__row:focus-visible .label {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .st--pf .menu__row:hover .label {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 960px) {
+  .res {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .res__d {
+    grid-column: 1 / -1;
+  }
+
+  .unseen .one,
+  .failed,
+  .dark .copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .test {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .slots {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .res,
+  .test,
+  .slips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .res__d {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -62,11 +62,11 @@ test('has its title, canonical and description, and no console errors', async ({
   expect(problems).toEqual([])
 })
 
-test('leads on to the first project', async ({ page }) => {
+test('leads on to the next project', async ({ page }) => {
   await page.goto(URL)
   const next = page.locator('.menu__row--next')
-  await expect(next).toHaveAttribute('href', '/work/pkr-uhf2w-radio')
-  await expect(next).toContainText('Next · 01')
+  await expect(next).toHaveAttribute('href', '/work/prop-firm-research')
+  await expect(next).toContainText('Next · 12')
 })
 
 for (const width of [320, 390, 768, 1280, 1440]) {

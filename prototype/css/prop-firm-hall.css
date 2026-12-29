@@ -1,0 +1,290 @@
+/* 4. The hall. Laid out finished and in full; when held, it is packed tighter so all of it fits, and only the marks move */
+.hall__h {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  padding: 0 var(--gutter);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: clamp(4rem, 9vw, 7rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.9rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+.steps b {
+  font-family: var(--font-dot);
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.steps p {
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.35;
+}
+
+.steps strong {
+  font-weight: 500;
+}
+
+.floor {
+  --w: min(52vw, 44rem);
+  --u: calc(var(--w) / 16.6);
+}
+
+.ground {
+  width: var(--w);
+}
+
+.room {
+  display: grid;
+  grid-template-columns: repeat(16, var(--u));
+  padding: calc(var(--u) * 0.45) 0 calc(var(--u) * 0.6);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  height: var(--u);
+}
+
+.room--end {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  row-gap: calc(var(--u) * 0.35);
+}
+
+.room--end .cell {
+  position: relative;
+}
+
+.room--end .cell::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 0.86);
+  aspect-ratio: 1;
+  border: 2px dashed var(--mid);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 2.6) calc(var(--u) * 1.2);
+  min-height: 2.75rem;
+}
+
+.bar__t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 0.6em;
+  padding: 0.4rem 0.7rem;
+  background: var(--gate);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.bar__t strong {
+  font-weight: 500;
+}
+
+.bar::after {
+  content: '';
+  background: var(--gate);
+}
+
+.bar__t,
+.bar::after {
+  box-shadow: 7px 7px 0 var(--shade);
+}
+
+.bar--aside .bar__t,
+.bar--aside::after {
+  background: var(--pale);
+}
+
+.bar--shut .bar__door {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 8px, var(--gate) 8px 14px);
+  box-shadow: 7px 7px 0 var(--shade);
+}
+
+.paid {
+  display: grid;
+  place-items: center;
+  height: clamp(5rem, 10vw, 8rem);
+  margin-top: 7px;
+  background: var(--ink);
+  color: var(--floor);
+}
+
+.paid p {
+  font-family: var(--font-dot);
+  font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.small {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.small .ledger {
+  max-width: 62rem;
+}
+
+.small .ledger li {
+  font-size: 1.0625rem;
+}
+
+/* Held by the script, only when it all fits the screen */
+.hold.is-held {
+  height: var(--run);
+}
+
+.is-held > .stage {
+  position: sticky;
+  top: 0;
+  height: calc(min(var(--view), 100svh) - var(--foot));
+  align-items: stretch;
+}
+
+.is-held .steps {
+  display: grid;
+  align-content: center;
+}
+
+.is-held .steps li {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  border: 0;
+  opacity: 0;
+}
+
+.is-held .steps li.is-on {
+  opacity: 1;
+}
+
+.is-held .steps b {
+  font-size: clamp(7rem, 13vw, 12rem);
+  line-height: 0.74;
+}
+
+.is-held .steps p {
+  max-width: 24ch;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.is-held .floor {
+  --u: calc(var(--w) / 24.6);
+  display: grid;
+  align-content: center;
+  min-height: 0;
+}
+
+.is-held .room {
+  grid-template-columns: repeat(24, var(--u));
+  padding: calc(var(--u) * 0.25) 0 calc(var(--u) * 0.3);
+}
+
+.is-held .room--end {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  row-gap: calc(var(--u) * 0.2);
+}
+
+.is-held .bar {
+  min-height: 1.875rem;
+}
+
+.is-held .bar__t {
+  padding-block: 0.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.15;
+}
+
+.is-held .paid {
+  height: clamp(2.75rem, 7svh, 5rem);
+}
+
+.is-held .paid p {
+  font-size: clamp(1.75rem, 5svh, 3.5rem);
+}
+
+.is-held .bar:not(.is-done) .bar__t span {
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .floor {
+    --w: min(100vw - 2 * var(--gutter), 44rem);
+  }
+
+  .is-held .floor {
+    align-content: start;
+  }
+
+  .is-held > .stage {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .is-held .steps {
+    align-content: start;
+    padding: 0.4rem 0 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .is-held .steps li {
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    align-items: center;
+    padding: 0;
+    gap: 0.75rem;
+  }
+
+  .is-held .steps b {
+    font-size: 5.25rem;
+    line-height: 0.8;
+  }
+
+  .is-held .steps p {
+    max-width: none;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 760px) {
+  .is-held .floor {
+    --u: calc(var(--w) / 16.6);
+    align-content: center;
+  }
+
+  .is-held .room {
+    grid-template-columns: repeat(16, var(--u));
+  }
+
+  .is-held .room--end {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}

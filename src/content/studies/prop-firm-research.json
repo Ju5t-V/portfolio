@@ -1,0 +1,125 @@
+{
+  "about": "Figures of the closed prop-firm research project. Every value has a row in claims.md (P14.3) with its source file and line.",
+  "started": "2026-12-15",
+  "closed": "2026-12-29",
+  "target": 25,
+  "rules": 96,
+  "trials": 1019,
+  "aside": { "early": 4, "retestsOrMixes": 3, "droppedUnrun": 1 },
+  "gates": [
+    {
+      "name": "Set aside",
+      "stopped": 8,
+      "what": "were not scored by the final method"
+    },
+    { "name": "Gate 1: the pass mark", "stopped": 73, "what": "stop here" },
+    { "name": "Gate 2: luck", "stopped": 12, "what": "stop here" },
+    { "name": "Gate 3: unseen years", "stopped": 1, "what": "stops here" }
+  ],
+  "luck": {
+    "shuffles": 1000,
+    "passAtMostPct": 1,
+    "stoppedByShuffles": 11,
+    "stoppedOnFreshYears": 1,
+    "shuffleSeedFault": 110
+  },
+  "passMark": { "t": 1.645 },
+  "unseen": {
+    "from": "January 2025",
+    "to": "November 2026",
+    "opened": 3,
+    "results": [
+      {
+        "rule": "noise_vwap_nas",
+        "plain": "Nasdaq day trades",
+        "total": 8.83,
+        "worst": -11.28,
+        "sharpeBefore": 1.44,
+        "sharpe": 0.46,
+        "t": 0.63,
+        "verdict": "Unproven"
+      },
+      {
+        "rule": "overnight_bias",
+        "plain": "Nasdaq, led by the night before",
+        "total": 10.01,
+        "worst": -4.14,
+        "sharpeBefore": 0.73,
+        "sharpe": 0.94,
+        "t": 1.3,
+        "verdict": "Unproven"
+      },
+      {
+        "rule": "turnaround_tuesday",
+        "plain": "Buy after a weak Monday",
+        "total": -1.74,
+        "worst": -5.27,
+        "sharpeBefore": 0.65,
+        "sharpe": -0.2,
+        "t": -0.28,
+        "verdict": "Out"
+      }
+    ],
+    "firstRuleAtCfdCosts": 1.61,
+    "overnightByYear": { "2025": -0.71, "2026": 10.71 },
+    "holdNasdaq": { "total": 29, "worst": -25.26 },
+    "oneTrade": {
+      "day": "9 April 2025",
+      "trade": 9.37,
+      "rest": -0.54,
+      "pricesStop": "13:19",
+      "pricesReturn": "18:05",
+      "mustBeOut": "16:10"
+    }
+  },
+  "payout": [
+    {
+      "name": "A first payout",
+      "within": "65 trading days, about three months",
+      "cases": 27,
+      "passed": 0
+    },
+    {
+      "name": "Repeat payouts",
+      "within": "One payout in 65 trading days and three in 261, on two spans of years",
+      "cases": 30,
+      "passed": 0
+    },
+    {
+      "name": "Only passing the test",
+      "within": "Payouts ignored, on the 2025 and 2026 prices. One case looked good until I corrected it",
+      "cases": 15,
+      "passed": 0
+    }
+  ],
+  "payoutBar": {
+    "pointsOverNoEdge": 10,
+    "firstPayouts": 1,
+    "repeatPayouts": 3,
+    "days": 65,
+    "daysRepeat": 261,
+    "bestShare2025": 3.9
+  },
+  "staleContract": {
+    "looked": 1,
+    "passBefore": 92.2,
+    "passAfter": 59.2,
+    "brokeAfter": 40.8,
+    "helpedBefore2025": 10,
+    "indexBefore": 27500,
+    "indexAfter": 29729
+  },
+  "failedGate": {
+    "years": 7,
+    "needed": 6,
+    "got": 3,
+    "newChecks": 22,
+    "newPassed": 22
+  },
+  "bondClock": { "days": 94, "fundA": 84, "fundB": 60, "neededPct": 80 },
+  "dataFaults": {
+    "missingSessions": 100,
+    "leftOutOnPurpose": 35,
+    "frozenFrom": "4 October 2024"
+  }
+}

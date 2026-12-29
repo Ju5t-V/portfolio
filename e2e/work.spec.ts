@@ -46,6 +46,7 @@ test('every featured case study returns 200', async ({ request }) => {
     'blender-product-video',
     'mouse-shell',
     'switch-audit-tool',
+    'prop-firm-research',
   ]) {
     expect((await request.get('/work/' + slug)).status()).toBe(200)
   }

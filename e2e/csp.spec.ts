@@ -9,6 +9,7 @@ for (const path of [
   '/work/blender-product-video',
   '/work/mouse-shell',
   '/work/switch-audit-tool',
+  '/work/prop-firm-research',
   '/how-i-work',
   '/work/csv-import-engine',
   '/work/xauusd-breakout-systems',

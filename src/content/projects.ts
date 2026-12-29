@@ -350,6 +350,34 @@ const raw: Project[] = [
     ],
     featured: true,
   },
+  {
+    slug: 'prop-firm-research',
+    title: 'Prop firm research',
+    tagline:
+      '96 written-down trading rules, a goal of 25 that hold up, and 2 left, both unproven. Closed, goal not reached.',
+    status: 'experiment',
+    period: 'December 2026',
+    role: 'Solo project, run with Claude agents',
+    stack: ['Rust', 'Python', 'MetaTrader 5', 'NautilusTrader'],
+    problem:
+      'Find 25 simple trading rules that hold up and would get paid by a prop firm, a company that sells a trading test and pays out a share of the profit. I reached neither part of that goal.',
+    built: [
+      'A test that runs every rule in two engines and compares each trade',
+      'A luck check with 1,000 shuffled price histories',
+      'Clock and gap checks for price data',
+      'A calculator for the odds of passing a prop firm test',
+    ],
+    results: [],
+    links: {},
+    media: [
+      {
+        type: 'image',
+        src: '/work/prop-firm-research/results.webp',
+        alt: 'A hall seen from above at its last step: two marks stand in a room with 25 places, above a shut gate and the words "Passed: 0" and "Backtests are not a promise of future results."',
+      },
+    ],
+    featured: true,
+  },
 ]
 
 export const projects: readonly Project[] = raw.map((p) =>

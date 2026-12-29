@@ -15,6 +15,7 @@
         "http://localhost:3100/work/fibonacci-bos-indicator",
         "http://localhost:3100/work/crypto-momentum",
         "http://localhost:3100/work/switch-audit-tool",
+        "http://localhost:3100/work/prop-firm-research",
         "http://localhost:3100/how-i-work"
       ],
       "numberOfRuns": 3,

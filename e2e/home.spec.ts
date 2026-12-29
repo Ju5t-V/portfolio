@@ -15,6 +15,7 @@ const cards = [
   'blender-product-video',
   'mouse-shell',
   'switch-audit-tool',
+  'prop-firm-research',
 ]
 const RADIO = 'https://pkr-uhf2w.vercel.app'
 
@@ -207,7 +208,7 @@ test.describe('gallery', () => {
 test.describe('gallery on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
-  for (const index of [2, 7, 8, 9, 10]) {
+  for (const index of [2, 7, 8, 9, 10, 11]) {
     test(`tapping card ${index + 1} opens its page`, async ({ page }) => {
       await openHome(page)
       const card = page.locator('.card').nth(index)
