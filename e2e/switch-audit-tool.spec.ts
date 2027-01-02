@@ -47,6 +47,7 @@ test('has its title, canonical and description, and no console errors', async ({
   })
   page.on('pageerror', (e) => problems.push(e.message))
   await page.goto(URL)
+  await expect(page.locator('header.top')).toContainText('Work 11 / 13')
   await expect(page.locator('h1')).toHaveText(project.title)
   await expect(page).toHaveTitle(`${project.title} — Voon Shao Zhe`)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
